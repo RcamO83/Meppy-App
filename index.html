@@ -1011,7 +1011,7 @@
     try {
       const savedTimer = JSON.parse(localStorage.getItem(TIMER_KEY) || "null");
       if (savedTimer && typeof savedTimer === "object") timerState = { ...timerState, ...savedTimer };
-    } catch {}
+    } catch (e) {}
 
     const ADVICE_BY_LEVEL = {
       low: {
@@ -1127,8 +1127,8 @@
           const d = new Date(tMs);
           const hhmm = d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
           const temp = Number(hourly.temperature_2m[i]).toFixed(0);
-          const p = Number(hourly.precipitation?.[i] || 0);
-          const w = Math.round(Number(hourly.wind_speed_10m?.[i] || 0));
+          const p = Number(hourly.precipitation && hourly.precipitation[i] ? hourly.precipitation[i] : 0);
+          const w = Math.round(Number(hourly.wind_speed_10m && hourly.wind_speed_10m[i] ? hourly.wind_speed_10m[i] : 0));
           const sub = p >= 0.2 ? `${p.toFixed(1)} mm` : `${w} km/h`;
           cards.push(`
             <div class="hour-box">
@@ -1459,7 +1459,7 @@
     function loadStore() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch {
+      } catch (e) {
         return {};
       }
     }
@@ -1467,7 +1467,7 @@
     function saveStore(store) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-      } catch {}
+      } catch (e) {}
     }
 
     function record30Min(coords, score, level) {
@@ -1572,7 +1572,7 @@
     function saveTimer() {
       try {
         localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
-      } catch {}
+      } catch (e) {}
     }
 
     function renderTimer() {
@@ -1617,12 +1617,12 @@
     const noteStatus = document.getElementById("note-status");
     try {
       noteInput.value = localStorage.getItem(NOTE_KEY) || "";
-    } catch {}
+    } catch (e) {}
     noteInput.addEventListener("input", () => {
       try {
         localStorage.setItem(NOTE_KEY, noteInput.value);
         noteStatus.textContent = "Gespeichert";
-      } catch {}
+      } catch (e) {}
     });
 
     function selectPreset(key) {
@@ -1639,14 +1639,14 @@
           await navigator.share({ title: "Meppy-App · Fruktan & Wetter", url: shareUrl });
           return;
         }
-      } catch {}
+      } catch (e) {}
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(shareUrl);
           alert("Link kopiert – du kannst ihn jetzt einfügen und verschicken.");
           return;
         }
-      } catch {}
+      } catch (e) {}
       alert(`Link: ${shareUrl}`);
     });
 
@@ -1657,6 +1657,7 @@
       try {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,is_day&hourly=temperature_2m,precipitation,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
         const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
         const cur = data.current;
@@ -1709,4 +1710,101 @@
         const isSnowCode = [71, 73, 75, 77, 85, 86].includes(cur.weather_code);
         const isRainCode = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(cur.weather_code);
         const isSnowing = isSnowCode || (precip >= 0.2 && tempNow <= 0);
-        const isRaining = !
+        const isRaining = !isSnowing && (isRainCode || precip >= 0.2);
+        const isFrost = tempNow <= 0 || tempMin <= 0;
+        const isFoggy = [45, 48].includes(cur.weather_code);
+        const isOvercast = !isFoggy && (cur.weather_code === 3 || cloudCover >= 80);
+
+        lastWeatherFlags = {
+          isNight,
+          isTwilight,
+          isOvercast,
+          isFoggy,
+          isRaining,
+          isSnowing,
+          isFrost
+        };
+
+        setVisualState(result.level, result.label, result.headline, result.reason, lastBlanketAdvice, lastWeatherFlags);
+
+        renderHourly(data.hourly);
+        renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind });
+
+        const colicData = evaluateColicWeather({
+          tempNow,
+          tempMin,
+          tempMaxToday,
+          tempMaxYesterday,
+          humidity
+        });
+        renderColicWeather(colicData);
+
+        const pestData = evaluatePests({
+          lat: currentCoords.lat,
+          tempNow,
+          humidity,
+          wind,
+          precip,
+          recentPrecipSum,
+          month
+        });
+        renderPests(pestData);
+
+        const points = record30Min(currentCoords, result.score, result.level);
+        renderChart(points, currentCoords.name);
+
+        ts.textContent = `Stand: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
+      } catch (err) {
+        ts.textContent = `Fehler beim Laden (${err && err.message ? err.message : "Netzwerk/Code"}).`;
+      }
+    }
+
+    document.getElementById("refresh-btn").addEventListener("click", loadWeather);
+
+    document.getElementById("gps-btn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        alert("GPS wird von diesem Browser nicht unterstützt.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          currentCoords = {
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            name: "Aktueller Standort"
+          };
+          loadWeather();
+        },
+        () => alert("Standortfreigabe war nicht möglich.")
+      );
+    });
+
+    document.getElementById("search-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const query = document.getElementById("city-input").value.trim();
+      if (!query) return;
+
+      try {
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=de&format=json`);
+        const geoData = await geoRes.json();
+        if (geoData.results && geoData.results.length > 0) {
+          const place = geoData.results[0];
+          currentCoords = {
+            lat: place.latitude,
+            lon: place.longitude,
+            name: place.name
+          };
+          loadWeather();
+        } else {
+          alert("Ort wurde nicht gefunden.");
+        }
+      } catch (err) {
+        alert("Fehler bei der Ortssuche.");
+      }
+    });
+
+    loadWeather();
+    setInterval(loadWeather, STEP_MS);
+  </script>
+</body>
+</html>
