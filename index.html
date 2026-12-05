@@ -206,8 +206,84 @@
       50% { transform: translateX(10px); }
     }
 
+    @keyframes rainFall {
+      0% { transform: translate(0px, -22px); opacity: 0; }
+      15% { opacity: 0.78; }
+      85% { opacity: 0.78; }
+      100% { transform: translate(-8px, 245px); opacity: 0; }
+    }
+
+    @keyframes snowFall {
+      0% { transform: translate(0px, -16px); opacity: 0; }
+      15% { opacity: 0.92; }
+      50% { transform: translate(6px, 120px); }
+      85% { opacity: 0.92; }
+      100% { transform: translate(-5px, 245px); opacity: 0; }
+    }
+
     .clouds {
       animation: cloudDrift 9s ease-in-out infinite;
+    }
+
+    #rain-layer,
+    #snow-layer,
+    #frost-layer {
+      display: none;
+      pointer-events: none;
+    }
+
+    body.is-raining #rain-layer {
+      display: block;
+    }
+
+    body.is-snowing #snow-layer {
+      display: block;
+    }
+
+    body.is-frost #frost-layer {
+      display: block;
+    }
+
+    .rain-drop {
+      stroke: #bae6fd;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      opacity: 0;
+      animation: rainFall 0.72s linear infinite;
+    }
+
+    .rain-drop:nth-child(2n) {
+      animation-duration: 0.64s;
+      animation-delay: -0.2s;
+    }
+
+    .rain-drop:nth-child(3n) {
+      animation-duration: 0.8s;
+      animation-delay: -0.45s;
+    }
+
+    .rain-drop:nth-child(4n) {
+      animation-delay: -0.12s;
+    }
+
+    .snow-flake {
+      fill: #ffffff;
+      opacity: 0;
+      animation: snowFall 2.9s linear infinite;
+    }
+
+    .snow-flake:nth-child(2n) {
+      animation-duration: 3.4s;
+      animation-delay: -0.9s;
+    }
+
+    .snow-flake:nth-child(3n) {
+      animation-duration: 2.5s;
+      animation-delay: -1.7s;
+    }
+
+    .snow-flake:nth-child(4n) {
+      animation-delay: -0.4s;
     }
 
     #horse-head {
@@ -345,7 +421,7 @@
       margin-top: 2px;
     }
 
-    .pest-card {
+    .info-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 16px;
@@ -355,25 +431,49 @@
       gap: 8px;
     }
 
-    .pest-head {
+    .info-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
-    .pest-title {
+    .info-title {
       font-size: 0.85rem;
       font-weight: 700;
     }
 
-    .pest-badge {
+    .info-badge {
       font-size: 0.74rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
+    }
+
+    .info-badge.state-high {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .info-badge.state-mid {
+      background: rgba(234, 179, 8, 0.18);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+    }
+
+    .info-badge.state-low {
+      background: rgba(56, 183, 100, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(56, 183, 100, 0.45);
+    }
+
+    .info-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.42;
     }
 
     .pest-list {
@@ -399,12 +499,6 @@
     .pest-tag.active-mid {
       border-color: #eab308;
       color: #fde047;
-    }
-
-    .pest-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.4;
     }
 
     .trend-card {
@@ -506,6 +600,19 @@
           <path d="M0 156 Q95 134 195 154 T360 148 L360 245 L0 245 Z" fill="#6ab549" />
           <path d="M0 172 Q130 158 250 174 T360 168 L360 245 L0 245 Z" fill="#579e39" />
 
+          <g id="frost-layer">
+            <path d="M0 156 Q95 134 195 154 T360 148 L360 245 L0 245 Z" fill="#e0f2fe" opacity="0.28" />
+            <path d="M0 172 Q130 158 250 174 T360 168 L360 245 L0 245 Z" fill="#f0f9ff" opacity="0.26" />
+            <g stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.72">
+              <path d="M22 190 L28 190 M25 187 L25 193" />
+              <path d="M92 214 L98 214 M95 211 L95 217" />
+              <path d="M168 188 L174 188 M171 185 L171 191" />
+              <path d="M214 218 L220 218 M217 215 L217 221" />
+              <path d="M286 196 L292 196 M289 193 L289 199" />
+              <path d="M336 220 L342 220 M339 217 L339 223" />
+            </g>
+          </g>
+
           <g id="horse">
             <path d="M54 128 Q26 142 32 188 Q43 176 47 194 Q58 170 60 140 Z" fill="#f5ead0" stroke="#222" stroke-width="2" />
             <rect x="65" y="156" width="10" height="44" rx="4" fill="#1e2226" />
@@ -576,6 +683,43 @@
             <circle cx="312" cy="208" r="6" fill="#ffffff" />
             <circle cx="312" cy="208" r="2.5" fill="#facc15" />
           </g>
+
+          <g id="rain-layer">
+            <line class="rain-drop" x1="30" y1="0" x2="25" y2="14" />
+            <line class="rain-drop" x1="65" y1="0" x2="60" y2="14" />
+            <line class="rain-drop" x1="100" y1="0" x2="95" y2="14" />
+            <line class="rain-drop" x1="135" y1="0" x2="130" y2="14" />
+            <line class="rain-drop" x1="170" y1="0" x2="165" y2="14" />
+            <line class="rain-drop" x1="205" y1="0" x2="200" y2="14" />
+            <line class="rain-drop" x1="240" y1="0" x2="235" y2="14" />
+            <line class="rain-drop" x1="275" y1="0" x2="270" y2="14" />
+            <line class="rain-drop" x1="310" y1="0" x2="305" y2="14" />
+            <line class="rain-drop" x1="342" y1="0" x2="337" y2="14" />
+            <line class="rain-drop" x1="48" y1="0" x2="43" y2="14" />
+            <line class="rain-drop" x1="118" y1="0" x2="113" y2="14" />
+            <line class="rain-drop" x1="188" y1="0" x2="183" y2="14" />
+            <line class="rain-drop" x1="258" y1="0" x2="253" y2="14" />
+            <line class="rain-drop" x1="326" y1="0" x2="321" y2="14" />
+          </g>
+
+          <g id="snow-layer">
+            <circle class="snow-flake" cx="24" cy="0" r="2.6" />
+            <circle class="snow-flake" cx="56" cy="0" r="2.1" />
+            <circle class="snow-flake" cx="88" cy="0" r="3.0" />
+            <circle class="snow-flake" cx="122" cy="0" r="2.2" />
+            <circle class="snow-flake" cx="154" cy="0" r="2.8" />
+            <circle class="snow-flake" cx="186" cy="0" r="2.0" />
+            <circle class="snow-flake" cx="218" cy="0" r="2.7" />
+            <circle class="snow-flake" cx="250" cy="0" r="2.2" />
+            <circle class="snow-flake" cx="282" cy="0" r="3.1" />
+            <circle class="snow-flake" cx="314" cy="0" r="2.3" />
+            <circle class="snow-flake" cx="344" cy="0" r="2.6" />
+            <circle class="snow-flake" cx="40" cy="0" r="1.9" />
+            <circle class="snow-flake" cx="106" cy="0" r="2.5" />
+            <circle class="snow-flake" cx="172" cy="0" r="2.4" />
+            <circle class="snow-flake" cx="236" cy="0" r="2.9" />
+            <circle class="snow-flake" cx="300" cy="0" r="2.1" />
+          </g>
         </svg>
       </div>
 
@@ -616,13 +760,21 @@
       </div>
     </section>
 
-    <section class="pest-card">
-      <div class="pest-head">
-        <span class="pest-title">🦟 Plagegeister &amp; Parasiten-Trend</span>
-        <span class="pest-badge" id="pest-overall">Lade…</span>
+    <section class="info-card">
+      <div class="info-head">
+        <span class="info-title">🩺 Kolik-Wetter &amp; Kreislauf-Check</span>
+        <span class="info-badge state-low" id="colic-badge">Lade…</span>
+      </div>
+      <div class="info-note" id="colic-note">Prüft Temperatursprünge, trockenen Frost und schwüle Kreislaufbelastung.</div>
+    </section>
+
+    <section class="info-card">
+      <div class="info-head">
+        <span class="info-title">🦟 Plagegeister &amp; Parasiten-Trend</span>
+        <span class="info-badge" id="pest-overall">Lade…</span>
       </div>
       <div class="pest-list" id="pest-tags"></div>
-      <div class="pest-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
+      <div class="info-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
     </section>
 
     <section class="trend-card">
@@ -655,6 +807,7 @@
     let currentCoords = { lat: 52.7286, lon: 10.7414, name: "Wittingen" };
     let trendChart = null;
     let lastBlanketAdvice = "Wird anhand der aktuellen Wetterdaten berechnet…";
+    let lastWeatherFlags = { isRaining: false, isSnowing: false, isFrost: false };
 
     const ADVICE_BY_LEVEL = {
       low: {
@@ -719,6 +872,56 @@
       }
 
       return "Keine Decke nötig – angenehme Temperaturen ohne Auskühlungsrisiko.";
+    }
+
+    function evaluateColicWeather({ tempNow, tempMin, tempMaxToday, tempMaxYesterday, humidity }) {
+      const diurnalSwing = Math.max(0, tempMaxToday - tempMin);
+      const dayToDayDrop = tempMaxYesterday != null ? tempMaxYesterday - tempMaxToday : 0;
+
+      if (dayToDayDrop >= 8 || diurnalSwing >= 14) {
+        return {
+          state: "high",
+          badge: "Erhöht (Wetterumschwung)",
+          note: `Starker Temperaturwechsel (${dayToDayDrop >= 8 ? `-${dayToDayDrop.toFixed(1)} °C zum Vortag` : `${diurnalSwing.toFixed(1)} °C Tag/Nacht-Sprung`}): Kreislauf und Darmperistaltik werden gefordert. Auf ausreichend Wasseraufnahme, Bewegung und gut verdauliches Raufutter achten.`
+        };
+      }
+
+      if (tempNow <= -2 || tempMin <= -4) {
+        return {
+          state: "mid",
+          badge: "Beobachten (Frost / Trinkmenge)",
+          note: `Bei Frost (${tempNow.toFixed(1)} °C, Nacht ${tempMin.toFixed(1)} °C) trinken viele Pferde deutlich weniger – erhöhte Gefahr für Verstopfungskoliken. Tränke eisfrei halten und ggf. warmes Wasser/Mash anbieten.`
+        };
+      }
+
+      if (tempNow >= 27 && humidity >= 65) {
+        return {
+          state: "mid",
+          badge: "Beobachten (Schwüle Hitze)",
+          note: `Schwülwarmes Wetter (${tempNow.toFixed(1)} °C, ${humidity} % Luftfeuchte) belastet den Kreislauf älterer oder empfindlicher Pferde. Schatten, Elektrolyte und frisches Wasser sicherstellen.`
+        };
+      }
+
+      if (dayToDayDrop >= 5 || diurnalSwing >= 10) {
+        return {
+          state: "mid",
+          badge: "Leicht erhöht (Temperatursprung)",
+          note: `Spürbare Temperaturschwankung (${diurnalSwing.toFixed(1)} °C Unterschied): Wetterfühlige Pferde, Senioren und Tiere im Fellwechsel heute besonders gut beobachten.`
+        };
+      }
+
+      return {
+        state: "low",
+        badge: "Unauffällig",
+        note: "Stabile Wetterlage ohne abrupte Temperaturstürze – geringes wetterbedingtes Kreislauf- und Kolikrisiko."
+      };
+    }
+
+    function renderColicWeather(colic) {
+      const badge = document.getElementById("colic-badge");
+      badge.textContent = colic.badge;
+      badge.className = `info-badge state-${colic.state}`;
+      document.getElementById("colic-note").textContent = colic.note;
     }
 
     function evaluateFructan({ lat, tempNow, tempMin, cloudCover, precip, recentPrecipSum, month }) {
@@ -840,6 +1043,26 @@
         bremsenState = "mid";
       }
 
+      let wadenstecher = "Inaktiv";
+      let wadenstecherState = "low";
+      if (tempNow >= 17 && effectiveMonth >= 6 && effectiveMonth <= 10 && !isHeavyRain) {
+        wadenstecher = !isWindy ? "Hoch" : "Mäßig";
+        wadenstecherState = !isWindy ? "high" : "mid";
+      } else if (tempNow >= 12 && effectiveMonth >= 5 && effectiveMonth <= 11 && !isHeavyRain) {
+        wadenstecher = "Mäßig";
+        wadenstecherState = "mid";
+      }
+
+      let magendasseln = "Inaktiv";
+      let magendasselnState = "low";
+      if (tempNow >= 15 && effectiveMonth >= 7 && effectiveMonth <= 10 && !isWindy && !isHeavyRain) {
+        magendasseln = "Hoch";
+        magendasselnState = "high";
+      } else if (tempNow >= 12 && [6, 7, 8, 9, 10, 11].includes(effectiveMonth) && !isHeavyRain) {
+        magendasseln = "Vereinzelt";
+        magendasselnState = "mid";
+      }
+
       let gnitzen = "Inaktiv";
       let gnitzenState = "low";
       if (tempNow >= 12 && humidity >= 65 && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) {
@@ -874,6 +1097,8 @@
         { name: "Zecken", status: zecken, state: zeckenState },
         { name: "Hirschlausfliegen", status: hirschlaus, state: hirschlausState },
         { name: "Bremsen", status: bremsen, state: bremsenState },
+        { name: "Wadenstecher", status: wadenstecher, state: wadenstecherState },
+        { name: "Magendasseln", status: magendasseln, state: magendasselnState },
         { name: "Gnitzen / Kriebelmücken", status: gnitzen, state: gnitzenState },
         { name: "Mücken", status: muecken, state: mueckenState },
         { name: "Fliegen", status: fliegen, state: fliegenState }
@@ -887,11 +1112,11 @@
       if (highCount >= 2) {
         overall = "Hoher Plage-Druck";
         note = isWindy
-          ? "Starker Wind bremst Mücken etwas ab, dennoch Schutz (Fliegenmaske/Spray) empfohlen."
-          : "Ideale Bedingungen für Stech- und Lästlinge – Fliegenschutz und Kontrolle nach dem Weidegang ratsam.";
+          ? "Starker Wind bremst Mücken etwas ab, dennoch Schutz (Fliegenmaske/Spray/Beinschutz) empfohlen."
+          : "Ideale Bedingungen für Stech- und Lästlinge – Fliegenschutz, Beinschutz und Kontrolle nach dem Weidegang ratsam.";
       } else if (highCount === 1 || midCount >= 2) {
         overall = "Mäßige Aktivität";
-        note = "Bei milderen Phasen oder in Waldnähe (Hirschlausfliegen/Zecken) Pferd nach dem Ritt absuchen.";
+        note = "Bei milderen Phasen, in Waldnähe oder bei Wadenstechern/Magendasseln auf Beine und Fell achten.";
       }
 
       return { overall, note, items };
@@ -909,9 +1134,17 @@
         .join("");
     }
 
-    function setVisualState(level, label, headline, reason, blanketText = lastBlanketAdvice) {
+    function applyWeatherFlags(flags) {
+      document.body.classList.toggle("is-raining", Boolean(flags.isRaining));
+      document.body.classList.toggle("is-snowing", Boolean(flags.isSnowing));
+      document.body.classList.toggle("is-frost", Boolean(flags.isFrost));
+    }
+
+    function setVisualState(level, label, headline, reason, blanketText = lastBlanketAdvice, flags = lastWeatherFlags) {
       const safeLevel = ADVICE_BY_LEVEL[level] ? level : "mid";
       document.body.className = `level-${safeLevel}`;
+      applyWeatherFlags(flags);
+
       document.getElementById("risk-label").textContent = label;
       document.getElementById("risk-headline").textContent = headline;
       document.getElementById("risk-reason").textContent = reason;
@@ -934,11 +1167,11 @@
 
     function applyPreview(level) {
       if (level === "low") {
-        setVisualState("low", "Fruktan: Gering", "Entspannte Weidebedingungen", "Vorschau: Geringer Fruktangehalt.", lastBlanketAdvice);
+        setVisualState("low", "Fruktan: Gering", "Entspannte Weidebedingungen", "Vorschau: Geringer Fruktangehalt.", lastBlanketAdvice, lastWeatherFlags);
       } else if (level === "mid") {
-        setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Mittlerer Fruktangehalt.", lastBlanketAdvice);
+        setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Mittlerer Fruktangehalt.", lastBlanketAdvice, lastWeatherFlags);
       } else {
-        setVisualState("high", "Fruktan: Hoch / Sehr hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis sehr hoher Fruktangehalt.", lastBlanketAdvice);
+        setVisualState("high", "Fruktan: Hoch / Sehr hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis sehr hoher Fruktangehalt.", lastBlanketAdvice, lastWeatherFlags);
       }
       if (trendChart) {
         const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
@@ -1061,7 +1294,7 @@
       ts.textContent = "Aktualisiere Wetterdaten…";
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m&daily=temperature_2m_min,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
         const res = await fetch(url);
         const data = await res.json();
 
@@ -1069,6 +1302,8 @@
         const tempNow = cur.temperature_2m;
         const todayIdx = data.daily.temperature_2m_min.length - 1;
         const tempMin = data.daily.temperature_2m_min[todayIdx];
+        const tempMaxToday = data.daily.temperature_2m_max[todayIdx];
+        const tempMaxYesterday = todayIdx > 0 ? data.daily.temperature_2m_max[todayIdx - 1] : null;
         const precipSums = data.daily.precipitation_sum || [];
         const recentPrecipSum = precipSums.reduce((acc, val) => acc + (val || 0), 0);
 
@@ -1107,7 +1342,24 @@
           weatherCode: cur.weather_code
         });
 
-        setVisualState(result.level, result.label, result.headline, result.reason, lastBlanketAdvice);
+        const isSnowCode = [71, 73, 75, 77, 85, 86].includes(cur.weather_code);
+        const isRainCode = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(cur.weather_code);
+        const isSnowing = isSnowCode || (precip >= 0.2 && tempNow <= 0);
+        const isRaining = !isSnowing && (isRainCode || precip >= 0.2);
+        const isFrost = tempNow <= 0 || tempMin <= 0;
+
+        lastWeatherFlags = { isRaining, isSnowing, isFrost };
+
+        setVisualState(result.level, result.label, result.headline, result.reason, lastBlanketAdvice, lastWeatherFlags);
+
+        const colicData = evaluateColicWeather({
+          tempNow,
+          tempMin,
+          tempMaxToday,
+          tempMaxYesterday,
+          humidity
+        });
+        renderColicWeather(colicData);
 
         const pestData = evaluatePests({
           lat: currentCoords.lat,
