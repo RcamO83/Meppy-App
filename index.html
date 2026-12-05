@@ -105,8 +105,8 @@
       color: var(--text);
       border: 1px solid #324a40;
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.82rem;
+      padding: 7px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
@@ -120,12 +120,25 @@
       transform: scale(0.98);
     }
 
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      font-size: 0.75rem;
+      padding: 5px 9px;
+      background: #101915;
+    }
+
     .search-bar {
       display: flex;
       gap: 8px;
     }
 
-    .search-bar input {
+    .search-bar input,
+    .note-input {
       flex: 1;
       background: #101915;
       border: 1px solid #2c4037;
@@ -136,7 +149,8 @@
       outline: none;
     }
 
-    .search-bar input:focus {
+    .search-bar input:focus,
+    .note-input:focus {
       border-color: var(--accent);
     }
 
@@ -164,6 +178,10 @@
 
     body.level-high .scene-wrap {
       background: linear-gradient(180deg, #8b9aa6 0%, #cbd3d9 62%, #7a9c54 62%, #567338 100%);
+    }
+
+    body.is-twilight .scene-wrap {
+      background: linear-gradient(180deg, #3b3d7a 0%, #ea8c55 44%, #f4be6a 62%, #598a3e 62%, #3f692b 100%);
     }
 
     body.is-overcast .scene-wrap {
@@ -533,6 +551,53 @@
       line-height: 1.42;
     }
 
+    .hourly-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .hour-box {
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hour-time {
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hour-temp {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .hour-sub {
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
     .pest-list {
       display: flex;
       flex-wrap: wrap;
@@ -630,9 +695,14 @@
           <div class="timestamp" id="timestamp">Lade Wetterdaten…</div>
         </div>
         <div class="btn-group">
+          <button type="button" id="share-btn" title="Link teilen oder kopieren">Teilen</button>
           <button type="button" id="gps-btn" title="Aktuellen Standort nutzen">GPS</button>
           <button type="button" id="refresh-btn" title="Neu laden">↻</button>
         </div>
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="selectPreset('wittingen')">Wittingen</button>
+        <button type="button" class="preset-btn" onclick="selectPreset('trail')">Ausreitgebiet</button>
       </div>
       <form class="search-bar" id="search-form">
         <input type="text" id="city-input" placeholder="Ort eingeben (z. B. Wittingen)…" />
@@ -843,10 +913,33 @@
 
     <section class="info-card">
       <div class="info-head">
+        <span class="info-title">🕒 Tagesverlauf (nächste Stunden)</span>
+        <span class="info-badge" id="wind-hint-badge">Wind ruhig</span>
+      </div>
+      <div class="hourly-strip" id="hourly-strip"></div>
+      <div class="info-note" id="wind-ground-note">Tränke, Boden und Wind werden mit den aktuellen Daten geprüft.</div>
+    </section>
+
+    <section class="info-card">
+      <div class="info-head">
         <span class="info-title">🩺 Kolik-Wetter &amp; Kreislauf-Check</span>
         <span class="info-badge state-low" id="colic-badge">Lade…</span>
       </div>
       <div class="info-note" id="colic-note">Prüft Temperatursprünge, trockenen Frost und schwüle Kreislaufbelastung.</div>
+    </section>
+
+    <section class="info-card">
+      <div class="info-head">
+        <span class="info-title">⏱️ Weidezeit-Timer</span>
+        <span class="info-badge" id="timer-last">Letzte Zeit: --</span>
+      </div>
+      <div class="timer-row">
+        <span class="timer-display" id="timer-display">00:00:00</span>
+        <div class="btn-group">
+          <button type="button" id="timer-toggle-btn">Start</button>
+          <button type="button" id="timer-reset-btn">Reset</button>
+        </div>
+      </div>
     </section>
 
     <section class="info-card">
@@ -868,6 +961,14 @@
       </div>
     </section>
 
+    <section class="info-card">
+      <div class="info-head">
+        <span class="info-title">📝 Stall-Merker</span>
+        <span class="info-badge" id="note-status">Gespeichert</span>
+      </div>
+      <input type="text" class="note-input" id="stall-note-input" placeholder="Z. B. Tränke prüfen, Heu nachfüllen, Hufschmied…" />
+    </section>
+
     <section class="demo-bar">
       <div class="demo-title">Ansicht &amp; Animation testen (Vorschau der 3 Stufen):</div>
       <div class="demo-buttons">
@@ -884,18 +985,33 @@
 
   <script>
     const STORAGE_KEY = "meppy_fruktan_30m_v1";
+    const NOTE_KEY = "meppy_stall_note_v1";
+    const TIMER_KEY = "meppy_pasture_timer_v1";
     const STEP_MS = 30 * 60 * 1000;
-    let currentCoords = { lat: 52.7286, lon: 10.7414, name: "Wittingen" };
+
+    const PRESETS = {
+      wittingen: { lat: 52.7286, lon: 10.7414, name: "Wittingen" },
+      trail: { lat: 52.695, lon: 10.79, name: "Ausreitgebiet" }
+    };
+
+    let currentCoords = { ...PRESETS.wittingen };
     let trendChart = null;
     let lastBlanketAdvice = "Wird anhand der aktuellen Wetterdaten berechnet…";
     let lastWeatherFlags = {
       isNight: false,
+      isTwilight: false,
       isOvercast: false,
       isFoggy: false,
       isRaining: false,
       isSnowing: false,
       isFrost: false
     };
+
+    let timerState = { running: false, startedAt: null, elapsedMs: 0, lastFinishedMs: 0 };
+    try {
+      const savedTimer = JSON.parse(localStorage.getItem(TIMER_KEY) || "null");
+      if (savedTimer && typeof savedTimer === "object") timerState = { ...timerState, ...savedTimer };
+    } catch {}
 
     const ADVICE_BY_LEVEL = {
       low: {
@@ -923,9 +1039,10 @@
       return "Wechselhaft";
     }
 
-    function formatDayPhase(isNight, now) {
+    function formatDayPhase(isNight, isTwilight, now) {
       const timeStr = now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-      return `Uhrzeit: ${timeStr} Uhr · ${isNight ? "Nacht" : "Tag"}`;
+      const phase = isNight ? "Nacht" : isTwilight ? "Dämmerung" : "Tag";
+      return `Uhrzeit: ${timeStr} Uhr · ${phase}`;
     }
 
     function evaluateBlanket({ tempNow, tempMin, precip, wind, weatherCode }) {
@@ -965,6 +1082,64 @@
       }
 
       return "Keine Decke nötig – angenehme Temperaturen ohne Auskühlungsrisiko.";
+    }
+
+    function renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind }) {
+      const badge = document.getElementById("wind-hint-badge");
+      if (wind >= 35) {
+        badge.textContent = "Starke Böen";
+      } else if (wind >= 20) {
+        badge.textContent = "Spürbarer Wind";
+      } else {
+        badge.textContent = "Wind ruhig";
+      }
+
+      let groundText = "Boden: gut begehbar.";
+      if (tempNow <= 0 && recentPrecipSum < 2) {
+        groundText = "Boden: fest/gefroren (auf Trittsicherheit achten).";
+      } else if (precip >= 0.5 || recentPrecipSum >= 8) {
+        groundText = "Boden: feucht bis matschig.";
+      }
+
+      const troughText = tempNow <= 0.5
+        ? "Tränke: Frostgefahr – Wasser & Heizung prüfen!"
+        : "Tränke: frostfrei.";
+
+      const windText = wind >= 25
+        ? "Wind: spürbar/böig – empfindliche Pferde im Blick behalten."
+        : "Wind: unauffällig.";
+
+      document.getElementById("wind-ground-note").textContent = `${troughText} ${groundText} ${windText}`;
+    }
+
+    function renderHourly(hourly) {
+      const strip = document.getElementById("hourly-strip");
+      if (!hourly || !Array.isArray(hourly.time) || !hourly.temperature_2m) {
+        strip.innerHTML = "";
+        return;
+      }
+
+      const now = Date.now();
+      const cards = [];
+      for (let i = 0; i < hourly.time.length && cards.length < 4; i++) {
+        const tMs = new Date(hourly.time[i]).getTime();
+        if (tMs >= now - 15 * 60 * 1000) {
+          const d = new Date(tMs);
+          const hhmm = d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+          const temp = Number(hourly.temperature_2m[i]).toFixed(0);
+          const p = Number(hourly.precipitation?.[i] || 0);
+          const w = Math.round(Number(hourly.wind_speed_10m?.[i] || 0));
+          const sub = p >= 0.2 ? `${p.toFixed(1)} mm` : `${w} km/h`;
+          cards.push(`
+            <div class="hour-box">
+              <span class="hour-time">${hhmm}</span>
+              <span class="hour-temp">${temp} °C</span>
+              <span class="hour-sub">${sub}</span>
+            </div>
+          `);
+        }
+      }
+      strip.innerHTML = cards.join("");
     }
 
     function evaluateColicWeather({ tempNow, tempMin, tempMaxToday, tempMaxYesterday, humidity }) {
@@ -1229,6 +1404,7 @@
 
     function applyWeatherFlags(flags) {
       document.body.classList.toggle("is-night", Boolean(flags.isNight));
+      document.body.classList.toggle("is-twilight", Boolean(flags.isTwilight));
       document.body.classList.toggle("is-overcast", Boolean(flags.isOvercast));
       document.body.classList.toggle("is-foggy", Boolean(flags.isFoggy));
       document.body.classList.toggle("is-raining", Boolean(flags.isRaining));
@@ -1385,12 +1561,101 @@
       }
     }
 
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function saveTimer() {
+      try {
+        localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
+      } catch {}
+    }
+
+    function renderTimer() {
+      const currentMs = timerState.running && timerState.startedAt
+        ? timerState.elapsedMs + (Date.now() - timerState.startedAt)
+        : timerState.elapsedMs;
+      document.getElementById("timer-display").textContent = formatDuration(currentMs);
+      document.getElementById("timer-toggle-btn").textContent = timerState.running ? "Stopp" : "Start";
+      document.getElementById("timer-last").textContent = timerState.lastFinishedMs > 0
+        ? `Letzte Zeit: ${formatDuration(timerState.lastFinishedMs)}`
+        : "Letzte Zeit: --";
+    }
+
+    document.getElementById("timer-toggle-btn").addEventListener("click", () => {
+      if (!timerState.running) {
+        timerState.running = true;
+        timerState.startedAt = Date.now();
+      } else {
+        if (timerState.startedAt) {
+          timerState.elapsedMs += Date.now() - timerState.startedAt;
+        }
+        timerState.running = false;
+        timerState.startedAt = null;
+        timerState.lastFinishedMs = timerState.elapsedMs;
+      }
+      saveTimer();
+      renderTimer();
+    });
+
+    document.getElementById("timer-reset-btn").addEventListener("click", () => {
+      timerState.running = false;
+      timerState.startedAt = null;
+      timerState.elapsedMs = 0;
+      saveTimer();
+      renderTimer();
+    });
+
+    setInterval(renderTimer, 1000);
+    renderTimer();
+
+    const noteInput = document.getElementById("stall-note-input");
+    const noteStatus = document.getElementById("note-status");
+    try {
+      noteInput.value = localStorage.getItem(NOTE_KEY) || "";
+    } catch {}
+    noteInput.addEventListener("input", () => {
+      try {
+        localStorage.setItem(NOTE_KEY, noteInput.value);
+        noteStatus.textContent = "Gespeichert";
+      } catch {}
+    });
+
+    function selectPreset(key) {
+      if (PRESETS[key]) {
+        currentCoords = { ...PRESETS[key] };
+        loadWeather();
+      }
+    }
+
+    document.getElementById("share-btn").addEventListener("click", async () => {
+      const shareUrl = window.location.href;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Meppy-App · Fruktan & Wetter", url: shareUrl });
+          return;
+        }
+      } catch {}
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          alert("Link kopiert – du kannst ihn jetzt einfügen und verschicken.");
+          return;
+        }
+      } catch {}
+      alert(`Link: ${shareUrl}`);
+    });
+
     async function loadWeather() {
       const ts = document.getElementById("timestamp");
       ts.textContent = "Aktualisiere Wetterdaten…";
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,is_day&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,is_day&hourly=temperature_2m,precipitation,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
         const res = await fetch(url);
         const data = await res.json();
 
@@ -1409,7 +1674,9 @@
         const wind = cur.wind_speed_10m;
         const now = new Date();
         const month = now.getMonth() + 1;
-        const isNight = cur.is_day === 0;
+        const hour = now.getHours();
+        const isNight = cur.is_day === 0 || hour >= 17 || hour < 7;
+        const isTwilight = !isNight && ((hour >= 7 && hour < 9) || (hour >= 16 && hour < 17));
 
         document.getElementById("location-name").textContent = currentCoords.name;
         document.getElementById("temp-now").textContent = `${tempNow.toFixed(1)} °C`;
@@ -1419,7 +1686,7 @@
         document.getElementById("precip-now").textContent = `${precip.toFixed(1)} mm`;
         document.getElementById("humidity-now").textContent = `Luftfeuchte: ${humidity} %`;
         document.getElementById("wind-now").textContent = `${Math.round(wind)} km/h`;
-        document.getElementById("day-phase").textContent = formatDayPhase(isNight, now);
+        document.getElementById("day-phase").textContent = formatDayPhase(isNight, isTwilight, now);
 
         const result = evaluateFructan({
           lat: currentCoords.lat,
@@ -1442,97 +1709,4 @@
         const isSnowCode = [71, 73, 75, 77, 85, 86].includes(cur.weather_code);
         const isRainCode = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(cur.weather_code);
         const isSnowing = isSnowCode || (precip >= 0.2 && tempNow <= 0);
-        const isRaining = !isSnowing && (isRainCode || precip >= 0.2);
-        const isFrost = tempNow <= 0 || tempMin <= 0;
-        const isFoggy = [45, 48].includes(cur.weather_code);
-        const isOvercast = !isFoggy && (cur.weather_code === 3 || cloudCover >= 80);
-
-        lastWeatherFlags = {
-          isNight,
-          isOvercast,
-          isFoggy,
-          isRaining,
-          isSnowing,
-          isFrost
-        };
-
-        setVisualState(result.level, result.label, result.headline, result.reason, lastBlanketAdvice, lastWeatherFlags);
-
-        const colicData = evaluateColicWeather({
-          tempNow,
-          tempMin,
-          tempMaxToday,
-          tempMaxYesterday,
-          humidity
-        });
-        renderColicWeather(colicData);
-
-        const pestData = evaluatePests({
-          lat: currentCoords.lat,
-          tempNow,
-          humidity,
-          wind,
-          precip,
-          recentPrecipSum,
-          month
-        });
-        renderPests(pestData);
-
-        const points = record30Min(currentCoords, result.score, result.level);
-        renderChart(points, currentCoords.name);
-
-        ts.textContent = `Stand: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
-      } catch (err) {
-        ts.textContent = "Wetterdaten konnten gerade nicht geladen werden.";
-      }
-    }
-
-    document.getElementById("refresh-btn").addEventListener("click", loadWeather);
-
-    document.getElementById("gps-btn").addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        alert("GPS wird von diesem Browser nicht unterstützt.");
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          currentCoords = {
-            lat: pos.coords.latitude,
-            lon: pos.coords.longitude,
-            name: "Aktueller Standort"
-          };
-          loadWeather();
-        },
-        () => alert("Standortfreigabe war nicht möglich.")
-      );
-    });
-
-    document.getElementById("search-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const query = document.getElementById("city-input").value.trim();
-      if (!query) return;
-
-      try {
-        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=de&format=json`);
-        const geoData = await geoRes.json();
-        if (geoData.results && geoData.results.length > 0) {
-          const place = geoData.results[0];
-          currentCoords = {
-            lat: place.latitude,
-            lon: place.longitude,
-            name: place.name
-          };
-          loadWeather();
-        } else {
-          alert("Ort wurde nicht gefunden.");
-        }
-      } catch {
-        alert("Fehler bei der Ortssuche.");
-      }
-    });
-
-    loadWeather();
-    setInterval(loadWeather, STEP_MS);
-  </script>
-</body>
-</html>
+        const isRaining = !
