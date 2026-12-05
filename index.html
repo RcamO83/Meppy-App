@@ -7,7 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Meppy-App" />
   <title>Meppy-App · Fruktan & Wetter</title>
-<link rel="apple-touch-icon" href="IMG_0664.jpeg">
+  <link rel="apple-touch-icon" href="IMG_0664.jpeg">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <style>
     :root {
@@ -323,6 +324,39 @@
       margin-top: 2px;
     }
 
+    .trend-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trend-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .trend-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .trend-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 160px;
+      width: 100%;
+    }
+
     .demo-bar {
       background: var(--card);
       border: 1px dashed #354d43;
@@ -494,6 +528,16 @@
       </div>
     </section>
 
+    <section class="trend-card">
+      <div class="trend-head">
+        <span class="trend-title">Fruktan-Trend (alle 30 Min.)</span>
+        <span class="trend-sub" id="trend-place">Wittingen</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </section>
+
     <section class="demo-bar">
       <div class="demo-title">Ansicht & Animation testen (Vorschau der 3 Stufen):</div>
       <div class="demo-buttons">
@@ -509,7 +553,10 @@
   </main>
 
   <script>
+    const STORAGE_KEY = "meppy_fruktan_30m_v1";
+    const STEP_MS = 30 * 60 * 1000;
     let currentCoords = { lat: 52.7286, lon: 10.7414, name: "Wittingen" };
+    let trendChart = null;
 
     function weatherCodeToText(code) {
       if (code === 0) return "Klar & sonnig";
@@ -530,6 +577,7 @@
       if (tempMin <= 1 || (tempNow <= 6 && sunny)) {
         return {
           level: "high",
+          score: 85,
           label: "Fruktan: Hoch",
           headline: "Hohes Risiko – Weidegang begrenzen",
           reason: `Kühle/frostige Nacht (${tempMin.toFixed(1)} °C) und viel Licht (${100 - cloudCover} % Sonne) bremsen das Graswachstum – Fruktan reichert sich an.`
@@ -539,6 +587,7 @@
       if ((tempMin <= 5 && (sunny || partlySunny)) || (sunny && morning && tempNow < 12)) {
         return {
           level: "mid",
+          score: 55,
           label: "Fruktan: Mittel",
           headline: "Mittlerer Gehalt – im Blick behalten",
           reason: `Frische Temperaturen (Nacht ${tempMin.toFixed(1)} °C) mit sonnigen Phasen sorgen für mäßige Zuckerbildung im Gras.`
@@ -547,6 +596,7 @@
 
       return {
         level: "low",
+        score: 25,
         label: "Fruktan: Niedrig",
         headline: "Entspannte Weidebedingungen",
         reason: precip > 0.2
@@ -579,6 +629,120 @@
         setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Wechselhaft mit frischer Nacht – Weidezeit etwas beobachten.");
       } else {
         setVisualState("high", "Fruktan: Hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Kalte Nacht + helle Sonne – hohe Fruktananreicherung möglich.");
+      }
+      if (trendChart) {
+        const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
+        trendChart.data.datasets[0].borderColor = accent;
+        trendChart.update();
+      }
+    }
+
+    function getLocationKey(coords) {
+      return `${coords.name.toLowerCase()}_${Number(coords.lat).toFixed(2)}_${Number(coords.lon).toFixed(2)}`;
+    }
+
+    function loadStore() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStore(store) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch {}
+    }
+
+    function record30Min(coords, score, level) {
+      const store = loadStore();
+      const key = getLocationKey(coords);
+      const list = Array.isArray(store[key]) ? store[key] : [];
+      const now = Date.now();
+      const bucket = Math.floor(now / STEP_MS) * STEP_MS;
+      const item = { bucket, score, level };
+      const idx = list.findIndex((x) => x.bucket === bucket);
+      if (idx >= 0) list[idx] = item;
+      else list.push(item);
+
+      const cutoff = now - 24 * 60 * 60 * 1000;
+      const trimmed = list.filter((x) => x.bucket >= cutoff).slice(-48);
+      store[key] = trimmed;
+      saveStore(store);
+      return trimmed;
+    }
+
+    function renderChart(points, placeName) {
+      document.getElementById("trend-place").textContent = placeName;
+      const canvas = document.getElementById("trendChart");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      const labels = points.map((p) => {
+        const d = new Date(p.bucket);
+        return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+      });
+      const values = points.map((p) => p.score);
+      const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#38b764";
+      const muted = getComputedStyle(document.body).getPropertyValue("--muted").trim() || "#9eb2a8";
+
+      if (!trendChart) {
+        trendChart = new Chart(canvas.getContext("2d"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{
+              label: "Fruktan",
+              data: values,
+              borderColor: accent,
+              backgroundColor: "rgba(255, 255, 255, 0.06)",
+              borderWidth: 2,
+              tension: 0.3,
+              pointRadius: 3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const v = ctx.parsed.y;
+                    const txt = v >= 75 ? "Hoch" : v >= 45 ? "Mittel" : "Niedrig";
+                    return `Fruktan: ${txt}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: muted, maxTicksLimit: 6 },
+                grid: { display: false }
+              },
+              y: {
+                min: 0,
+                max: 100,
+                ticks: {
+                  color: muted,
+                  stepSize: 25,
+                  callback: (v) => (v === 25 ? "Niedrig" : v === 55 ? "Mittel" : v === 85 ? "Hoch" : "")
+                },
+                grid: { color: "rgba(158, 178, 168, 0.12)" }
+              }
+            }
+          }
+        });
+      } else {
+        trendChart.data.labels = labels;
+        trendChart.data.datasets[0].data = values;
+        trendChart.data.datasets[0].borderColor = accent;
+        trendChart.options.scales.x.ticks.color = muted;
+        trendChart.options.scales.y.ticks.color = muted;
+        trendChart.update();
       }
     }
 
@@ -613,6 +777,9 @@
 
         const result = evaluateFructan({ tempNow, tempMin, cloudCover, precip, hour });
         setVisualState(result.level, result.label, result.headline, result.reason);
+
+        const points = record30Min(currentCoords, result.score, result.level);
+        renderChart(points, currentCoords.name);
 
         ts.textContent = `Stand: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
       } catch (err) {
@@ -665,6 +832,7 @@
     });
 
     loadWeather();
+    setInterval(loadWeather, STEP_MS);
   </script>
 </body>
 </html>
