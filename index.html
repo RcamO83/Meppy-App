@@ -302,7 +302,7 @@
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       font-size: 0.84rem;
       line-height: 1.4;
     }
@@ -588,6 +588,7 @@
         <div class="advice-box">
           <div class="advice-row" id="advice-risk"><strong>Rehe &amp; gefährdet:</strong> --</div>
           <div class="advice-row" id="advice-safe"><strong>Komplett ungefährdet:</strong> --</div>
+          <div class="advice-row" id="advice-blanket"><strong>Decke / Schutzdecke:</strong> --</div>
         </div>
       </div>
     </section>
@@ -653,6 +654,7 @@
     const STEP_MS = 30 * 60 * 1000;
     let currentCoords = { lat: 52.7286, lon: 10.7414, name: "Wittingen" };
     let trendChart = null;
+    let lastBlanketAdvice = "Wird anhand der aktuellen Wetterdaten berechnet…";
 
     const ADVICE_BY_LEVEL = {
       low: {
@@ -678,6 +680,45 @@
       if ([71, 73, 75, 77, 85, 86].includes(code)) return "Schnee / Frost";
       if ([95, 96, 99].includes(code)) return "Gewitter";
       return "Wechselhaft";
+    }
+
+    function evaluateBlanket({ tempNow, tempMin, precip, wind, weatherCode }) {
+      const isRainy = precip >= 0.2 || [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(weatherCode);
+      const isSnow = [71, 73, 75, 77, 85, 86].includes(weatherCode);
+      const isWindy = wind >= 20;
+
+      if (tempNow <= 0 || tempMin <= -2) {
+        if (isWindy || isRainy || isSnow) {
+          return "Decke empfohlen (gefüttert, z. B. 100–200 g) – Frost und Nässe/Wind; robuste Pferde mit dichtem Winterfell meist nur bei Schutzbedarf.";
+        }
+        return "Für geschorene, ältere oder empfindliche Pferde gefütterte Decke sinnvoll; robuste Pferde mit trockenem Winterfell brauchen meist keine.";
+      }
+
+      if (tempNow <= 8) {
+        if (isRainy && isWindy) {
+          return "Regendecke / leichte Thermodecke (50–100 g) auflegen – nasskaltes Windwetter entzieht schnell Wärme.";
+        }
+        if (isRainy) {
+          return "Ungefütterte Regendecke sinnvoll bei Dauerregen oder für empfindliche/ältere Pferde; trockenes Winterfell hält kurzen Schauern stand.";
+        }
+        if (isWindy) {
+          return "Leichte Wind-/Übergangsdecke für geschorene oder empfindliche Pferde; robuste Pferde mit Winterfell ohne Decke okay.";
+        }
+        return "Trocken & kühl: Robustpferde ohne Decke; geschorene, alte oder dünnfellige Pferde leicht eindecken (0–100 g).";
+      }
+
+      if (tempNow <= 14) {
+        if (isRainy && isWindy) {
+          return "Leichte Regendecke (0 g) bei anhaltendem Regen und Wind für empfindliche oder geschorene Pferde empfehlenswert.";
+        }
+        return "In der Regel keine Decke nötig (höchstens leichter Nässeschutz für geschorene oder sehr empfindliche Pferde bei Dauerregen).";
+      }
+
+      if (tempNow >= 22) {
+        return "Keine Wärmedecke auflegen (Überhitzungsgefahr) – bei starkem Insektendruck ggf. luftige Fliegendecke nutzen.";
+      }
+
+      return "Keine Decke nötig – angenehme Temperaturen ohne Auskühlungsrisiko.";
     }
 
     function evaluateFructan({ lat, tempNow, tempMin, cloudCover, precip, recentPrecipSum, month }) {
@@ -769,7 +810,6 @@
       const isWindy = wind >= 22;
       const isHeavyRain = precip >= 2.0;
 
-      // Zecken: aktiv ab ca. 7 °C (vereinzelt auch an milden Wintertagen > 5 °C)
       let zecken = "Inaktiv";
       let zeckenState = "low";
       if (tempNow >= 10 && effectiveMonth >= 3 && effectiveMonth <= 11) {
@@ -780,7 +820,6 @@
         zeckenState = "mid";
       }
 
-      // Hirschlausfliegen: Schwerpunkt Spätsommer bis Spätherbst (Aug–Nov) & milde Tage bis ca. 5 °C, v. a. Waldrand
       let hirschlaus = "Inaktiv";
       let hirschlausState = "low";
       if ([8, 9, 10, 11].includes(effectiveMonth) && tempNow >= 8 && tempNow <= 24 && !isHeavyRain) {
@@ -791,7 +830,6 @@
         hirschlausState = "mid";
       }
 
-      // Bremsen: heiß, sonnig/schwül (ab 20 °C, Mai–Sept), wenig Wind
       let bremsen = "Inaktiv";
       let bremsenState = "low";
       if (tempNow >= 22 && effectiveMonth >= 5 && effectiveMonth <= 9 && !isWindy && !isHeavyRain) {
@@ -802,7 +840,6 @@
         bremsenState = "mid";
       }
 
-      // Kriebelmücken & Gnitzen: feucht, windstill, Dämmerung/milde Temperaturen (ab 10 °C)
       let gnitzen = "Inaktiv";
       let gnitzenState = "low";
       if (tempNow >= 12 && humidity >= 65 && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) {
@@ -813,7 +850,6 @@
         gnitzenState = "mid";
       }
 
-      // Stechmücken: warm + feucht/Regen in den Vortagen, wenig Wind
       let muecken = "Inaktiv";
       let mueckenState = "low";
       if (tempNow >= 14 && (humidity >= 70 || recentPrecipSum >= 5) && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) {
@@ -824,7 +860,6 @@
         mueckenState = "mid";
       }
 
-      // Weide- & Stallfliegen: warm ab 15 °C (im Stall/Mistbereich auch bei mildem Wetter)
       let fliegen = "Kaum aktiv";
       let fliegenState = "low";
       if (tempNow >= 18 && effectiveMonth >= 4 && effectiveMonth <= 10) {
@@ -874,7 +909,7 @@
         .join("");
     }
 
-    function setVisualState(level, label, headline, reason) {
+    function setVisualState(level, label, headline, reason, blanketText = lastBlanketAdvice) {
       const safeLevel = ADVICE_BY_LEVEL[level] ? level : "mid";
       document.body.className = `level-${safeLevel}`;
       document.getElementById("risk-label").textContent = label;
@@ -884,6 +919,7 @@
       const advice = ADVICE_BY_LEVEL[safeLevel];
       document.getElementById("advice-risk").innerHTML = `<strong>Rehe &amp; gefährdet:</strong> ${advice.risk}`;
       document.getElementById("advice-safe").innerHTML = `<strong>Komplett ungefährdet:</strong> ${advice.safe}`;
+      document.getElementById("advice-blanket").innerHTML = `<strong>Decke / Schutzdecke:</strong> ${blanketText}`;
 
       document.getElementById("horse-mouth-happy").setAttribute("display", safeLevel === "low" ? "inline" : "none");
       document.getElementById("horse-mouth-mid").setAttribute("display", safeLevel === "mid" ? "inline" : "none");
@@ -898,11 +934,11 @@
 
     function applyPreview(level) {
       if (level === "low") {
-        setVisualState("low", "Fruktan: Gering", "Entspannte Weidebedingungen", "Vorschau: Geringer Fruktangehalt.");
+        setVisualState("low", "Fruktan: Gering", "Entspannte Weidebedingungen", "Vorschau: Geringer Fruktangehalt.", lastBlanketAdvice);
       } else if (level === "mid") {
-        setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Mittlerer Fruktangehalt.");
+        setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Mittlerer Fruktangehalt.", lastBlanketAdvice);
       } else {
-        setVisualState("high", "Fruktan: Hoch / Sehr hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis sehr hoher Fruktangehalt.");
+        setVisualState("high", "Fruktan: Hoch / Sehr hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis sehr hoher Fruktangehalt.", lastBlanketAdvice);
       }
       if (trendChart) {
         const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
@@ -1062,7 +1098,16 @@
           recentPrecipSum,
           month
         });
-        setVisualState(result.level, result.label, result.headline, result.reason);
+
+        lastBlanketAdvice = evaluateBlanket({
+          tempNow,
+          tempMin,
+          precip,
+          wind,
+          weatherCode: cur.weather_code
+        });
+
+        setVisualState(result.level, result.label, result.headline, result.reason, lastBlanketAdvice);
 
         const pestData = evaluatePests({
           lat: currentCoords.lat,
