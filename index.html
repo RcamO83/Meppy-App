@@ -592,7 +592,7 @@ function updateUI(weather, forecast, cityName) {
     const wCode = cur.weather_code;
     const cloudCover = cur.cloud_cover;
     const isDay = cur.is_day === 1;
-    const currentRadiation = cur.shortwave_radiation || 0; // W/m²
+    const currentRadiation = cur.shortwave_radiation || 0;
 
     let weatherText = 'Klar';
     let isSunny = false;
@@ -613,8 +613,7 @@ function updateUI(weather, forecast, cityName) {
         sunEl.classList.add('hidden');
     }
 
-    // Rein meteorologische Fruktan-Bewertung (weltweit, ohne festen Monatsfaktor):
-    // Kälte/Froststress in der Nacht + Sonne/Strahlung am Tag -> Fruktananreicherung möglich
+    // Rein meteorologische Fruktan-Bewertung (weltweit, ohne festen Monatsfaktor)
     const coldNight = minTemp <= 5;
     const mildColdNight = minTemp > 5 && minTemp <= 8;
     const strongLight = (isDay && cloudCover <= 40) || currentRadiation >= 250;
@@ -685,4 +684,4 @@ function getLocation() {
 fetchWeatherData(52.6667, 10.7167, 'Wittingen');
 </script>
 </body>
-</html>
+</html> on
