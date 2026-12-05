@@ -569,39 +569,123 @@
       return "Wechselhaft";
     }
 
-    function evaluateFructan({ tempNow, tempMin, cloudCover, precip, hour }) {
-      const sunny = cloudCover < 45;
-      const partlySunny = cloudCover >= 45 && cloudCover <= 75;
-      const morning = hour >= 5 && hour <= 11;
+    // Tabelle "Fruktangehalt und Wetter":
+    // Sommer = Mai bis August (Monate 5..8), Winter = September bis April (Monate 9..12, 1..4)
+    function evaluateFructan({ tempNow, tempMin, cloudCover, precip, month }) {
+      const isSummer = month >= 5 && month <= 8;
+      const isSunny = cloudCover < 50;
+      const isFrost = tempNow < 0 || tempMin < 0;
+      const isDry = precip <= 0.2;
 
-      if (tempMin <= 1 || (tempNow <= 6 && sunny)) {
+      if (!isSummer) {
+        // WINTER (September bis April)
+        if (isFrost) {
+          return {
+            level: "high",
+            score: 95,
+            label: "Fruktan: Extrem hoch",
+            headline: "Frost im Winter – sehr hohes Risiko",
+            reason: `Winter (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) mit Frost (${isSunny ? "sonnig" : "bedeckt"}) – laut Tabelle extrem hoch.`
+          };
+        }
+
+        if (isSunny) {
+          return {
+            level: "high",
+            score: 85,
+            label: "Fruktan: Hoch",
+            headline: "Winter & sonnig – hohes Risiko",
+            reason: `Winter mit Sonnenschein (${100 - cloudCover} % Sonne) bei Tag ${tempNow.toFixed(1)} °C und Nacht ${tempMin.toFixed(1)} °C – laut Tabelle hoch.`
+          };
+        }
+
+        // Winter & bedeckt
+        if (tempNow > 8 && tempMin > 8) {
+          return {
+            level: "mid",
+            score: 55,
+            label: "Fruktan: Mittel",
+            headline: "Winter, bedeckt & mild – mittlerer Gehalt",
+            reason: `Winter, bedeckt und mild (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
+          };
+        }
+
         return {
           level: "high",
           score: 85,
           label: "Fruktan: Hoch",
-          headline: "Hohes Risiko – Weidegang begrenzen",
-          reason: `Kühle/frostige Nacht (${tempMin.toFixed(1)} °C) und viel Licht (${100 - cloudCover} % Sonne) bremsen das Graswachstum – Fruktan reichert sich an.`
+          headline: "Winter, bedeckt & kühl – hohes Risiko",
+          reason: `Winter, bedeckt bei kühlen Temperaturen (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle hoch.`
         };
       }
 
-      if ((tempMin <= 5 && (sunny || partlySunny)) || (sunny && morning && tempNow < 12)) {
+      // SOMMER (Mai bis August)
+      if (isSunny && isDry && tempNow > 8 && tempMin > 8) {
+        return {
+          level: "high",
+          score: 85,
+          label: "Fruktan: Hoch",
+          headline: "Sommer, sonnig & trocken – hohes Risiko",
+          reason: `Sommer, sonnig und trocken (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle hoch.`
+        };
+      }
+
+      if (isSunny && tempNow > 8 && tempMin <= 8) {
+        return {
+          level: "high",
+          score: 85,
+          label: "Fruktan: Hoch",
+          headline: "Sommer, sonnig & kühle Nacht – hohes Risiko",
+          reason: `Sommer, sonnig mit Tag über 8 °C (${tempNow.toFixed(1)} °C) und Nacht unter 8 °C (${tempMin.toFixed(1)} °C) – laut Tabelle hoch.`
+        };
+      }
+
+      if (isSunny && tempNow > 8 && tempMin > 8) {
         return {
           level: "mid",
           score: 55,
           label: "Fruktan: Mittel",
-          headline: "Mittlerer Gehalt – im Blick behalten",
-          reason: `Frische Temperaturen (Nacht ${tempMin.toFixed(1)} °C) mit sonnigen Phasen sorgen für mäßige Zuckerbildung im Gras.`
+          headline: "Sommer, sonnig & warme Nacht – mittlerer Gehalt",
+          reason: `Sommer, sonnig mit Tag über 8 °C (${tempNow.toFixed(1)} °C) und Nacht über 8 °C (${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
+        };
+      }
+
+      if (!isSunny && !isDry && tempNow > 8 && tempMin > 8) {
+        return {
+          level: "low",
+          score: 25,
+          label: "Fruktan: Gering",
+          headline: "Sommer, bedeckt & feucht – geringer Gehalt",
+          reason: `Sommer, bedeckt und feucht (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle gering.`
+        };
+      }
+
+      if (!isSunny && tempNow > 8 && tempMin <= 8) {
+        return {
+          level: "mid",
+          score: 55,
+          label: "Fruktan: Mittel",
+          headline: "Sommer, bedeckt & kühle Nacht – mittlerer Gehalt",
+          reason: `Sommer, bedeckt mit Tag über 8 °C (${tempNow.toFixed(1)} °C) und Nacht unter 8 °C (${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
+        };
+      }
+
+      if (!isSunny && isDry) {
+        return {
+          level: "mid",
+          score: 55,
+          label: "Fruktan: Mittel",
+          headline: "Sommer, bedeckt & trocken – mittlerer Gehalt",
+          reason: `Sommer, bedeckt und trocken (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
         };
       }
 
       return {
         level: "low",
         score: 25,
-        label: "Fruktan: Niedrig",
+        label: "Fruktan: Gering",
         headline: "Entspannte Weidebedingungen",
-        reason: precip > 0.2
-          ? "Feuchtes, mildes Wetter unterstützt gleichmäßiges Graswachstum und hält den Fruktangehalt niedrig."
-          : "Milde Temperaturen und gedämpfte Sonneneinstrahlung lassen das Gras Energie direkt ins Wachstum umsetzen."
+        reason: `Sommerbedingungen (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle gering.`
       };
     }
 
@@ -624,11 +708,11 @@
 
     function applyPreview(level) {
       if (level === "low") {
-        setVisualState("low", "Fruktan: Niedrig", "Entspannte Weidebedingungen", "Vorschau: Mild & bewölkt – das Gras wächst ruhig, kaum Fruktan.");
+        setVisualState("low", "Fruktan: Gering", "Entspannte Weidebedingungen", "Vorschau: Geringer Fruktangehalt.");
       } else if (level === "mid") {
-        setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Wechselhaft mit frischer Nacht – Weidezeit etwas beobachten.");
+        setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Mittlerer Fruktangehalt.");
       } else {
-        setVisualState("high", "Fruktan: Hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Kalte Nacht + helle Sonne – hohe Fruktananreicherung möglich.");
+        setVisualState("high", "Fruktan: Hoch / Extrem hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis extrem hoher Fruktangehalt.");
       }
       if (trendChart) {
         const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
@@ -712,7 +796,7 @@
                 callbacks: {
                   label: (ctx) => {
                     const v = ctx.parsed.y;
-                    const txt = v >= 75 ? "Hoch" : v >= 45 ? "Mittel" : "Niedrig";
+                    const txt = v >= 90 ? "Extrem hoch" : v >= 75 ? "Hoch" : v >= 45 ? "Mittel" : "Gering";
                     return `Fruktan: ${txt}`;
                   }
                 }
@@ -729,7 +813,7 @@
                 ticks: {
                   color: muted,
                   stepSize: 25,
-                  callback: (v) => (v === 25 ? "Niedrig" : v === 55 ? "Mittel" : v === 85 ? "Hoch" : "")
+                  callback: (v) => (v === 25 ? "Gering" : v === 55 ? "Mittel" : v === 85 ? "Hoch" : "")
                 },
                 grid: { color: "rgba(158, 178, 168, 0.12)" }
               }
@@ -763,7 +847,7 @@
         const humidity = cur.relative_humidity_2m;
         const wind = cur.wind_speed_10m;
         const now = new Date();
-        const hour = now.getHours();
+        const month = now.getMonth() + 1;
 
         document.getElementById("location-name").textContent = currentCoords.name;
         document.getElementById("temp-now").textContent = `${tempNow.toFixed(1)} °C`;
@@ -775,7 +859,7 @@
         document.getElementById("wind-now").textContent = `${Math.round(wind)} km/h`;
         document.getElementById("day-phase").textContent = `Uhrzeit: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
 
-        const result = evaluateFructan({ tempNow, tempMin, cloudCover, precip, hour });
+        const result = evaluateFructan({ tempNow, tempMin, cloudCover, precip, month });
         setVisualState(result.level, result.label, result.headline, result.reason);
 
         const points = record30Min(currentCoords, result.score, result.level);
