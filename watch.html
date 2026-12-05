@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Meppy Watch" />
+  <title>Meppy Watch · Kurz-Ansicht</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #121715;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38b764;
+    }
+    body.level-low { --accent: #38b764; }
+    body.level-mid { --accent: #eab308; }
+    body.level-high { --accent: #ef4444; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .watch-card {
+      width: 100%;
+      max-width: 260px;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .reload {
+      background: #1e2924;
+      color: var(--text);
+      border: none;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fruktan-box {
+      border-top: 1px solid #24302b;
+      border-bottom: 1px solid #24302b;
+      padding: 8px 0;
+    }
+    .fruktan-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .fruktan-sub {
+      font-size: 0.78rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .temp-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .temp-main {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .temp-min {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .info-line {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body class="level-low">
+  <main class="watch-card">
+    <div class="meta">
+      <span id="meta-text">📍 Wittingen · --:--</span>
+      <button type="button" class="reload" onclick="loadWatch()">↻</button>
+    </div>
+
+    <div class="fruktan-box">
+      <div class="fruktan-title" id="f-title">🟢 FRUKTAN: LADE…</div>
+      <div class="fruktan-sub" id="f-sub">Wetterdaten werden geprüft</div>
+    </div>
+
+    <div class="temp-row">
+      <span class="temp-main" id="t-now">-- °C</span>
+      <span class="temp-min" id="t-min">Nacht: -- °C</span>
+    </div>
+
+    <div class="info-line" id="frost-line">❄️ Prüfe Frost &amp; Tränke…</div>
+    <div class="info-line" id="blanket-line">🧥 Decke: --</div>
+  </main>
+
+  <script>
+    const LAT = 52.7286;
+    const LON = 10.7414;
+
+    async function loadWatch() {
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,precipitation,weather_code,cloud_cover,wind_speed_10m&daily=temperature_2m_min,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        const cur = data.current;
+        const tempNow = cur.temperature_2m;
+        const tempMin = data.daily.temperature_2m_min[data.daily.temperature_2m_min.length - 1];
+        const recentPrecip = (data.daily.precipitation_sum || []).reduce((a, b) => a + (b || 0), 0);
+        const cloud = cur.cloud_cover;
+        const precip = cur.precipitation;
+        const wind = cur.wind_speed_10m;
+        const month = new Date().getMonth() + 1;
+
+        const isSunny = cloud < 45;
+        const isCold = tempMin <= 2 || tempNow <= 4;
+        const isDry = recentPrecip < 2.0 && tempNow > 12;
+        const isSpringAutumn = [3, 4, 5, 9, 10, 11].includes(month);
+
+        let level = "low";
+        let title = "🟢 FRUKTAN: GERING";
+        let sub = "Weidegang meist gut möglich";
+
+        if ((isCold && isSunny) || (isDry && isSunny)) {
+          level = "high";
+          title = "🔴 FRUKTAN: HOCH";
+          sub = "Weidezeit stark begrenzen";
+        } else if ((isSpringAutumn && isSunny) || (isCold && cloud < 80) || (cloud >= 80 && tempNow <= 8)) {
+          level = "mid";
+          title = "🟡 FRUKTAN: MITTEL";
+          sub = "Weidezeit im Blick behalten";
+        }
+
+        document.body.className = `level-${level}`;
+        document.getElementById("f-title").textContent = title;
+        document.getElementById("f-sub").textContent = sub;
+        document.getElementById("t-now").textContent = `${tempNow.toFixed(1)} °C`;
+        document.getElementById("t-min").textContent = `Nacht: ${tempMin.toFixed(1)} °C`;
+
+        document.getElementById("frost-line").textContent = (tempNow <= 0.5 || tempMin <= -1)
+          ? "❄️ Frost · Tränke & Heizung prüfen"
+          : "💧 Frostfrei · Tränke okay";
+
+        const wetOrWindy = precip >= 0.2 || wind >= 20;
+        let blanket = "Keine Decke nötig";
+        if (tempNow <= 0 || tempMin <= -2) {
+          blanket = wetOrWindy ? "100–200 g (Frost/Nässe)" : "Gefüttert für Empfindliche";
+        } else if (tempNow <= 8) {
+          blanket = wetOrWindy ? "Regen-/Thermodecke (50–100 g)" : "0–100 g nur für Empfindliche";
+        } else if (tempNow <= 14 && wetOrWindy) {
+          blanket = "Leichte Regendecke (0 g)";
+        }
+        document.getElementById("blanket-line").textContent = `🧥 Decke: ${blanket}`;
+
+        const timeStr = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+        document.getElementById("meta-text").textContent = `📍 Wittingen · ${timeStr}`;
+      } catch (e) {
+        document.getElementById("f-sub").textContent = "Fehler beim Laden";
+      }
+    }
+
+    loadWatch();
+    setInterval(loadWatch, 30 * 60 * 1000);
+  </script>
+</body>
+</html>
