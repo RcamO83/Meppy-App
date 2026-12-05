@@ -345,6 +345,68 @@
       margin-top: 2px;
     }
 
+    .pest-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pest-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pest-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .pest-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .pest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pest-tag {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: #101915;
+      border: 1px solid #2c4037;
+      color: var(--text);
+    }
+
+    .pest-tag.active-high {
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .pest-tag.active-mid {
+      border-color: #eab308;
+      color: #fde047;
+    }
+
+    .pest-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     .trend-card {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -553,6 +615,15 @@
       </div>
     </section>
 
+    <section class="pest-card">
+      <div class="pest-head">
+        <span class="pest-title">🦟 Plagegeister &amp; Parasiten-Trend</span>
+        <span class="pest-badge" id="pest-overall">Lade…</span>
+      </div>
+      <div class="pest-list" id="pest-tags"></div>
+      <div class="pest-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
+    </section>
+
     <section class="trend-card">
       <div class="trend-head">
         <span class="trend-title">Fruktan-Trend (alle 30 Min.)</span>
@@ -690,6 +761,117 @@
         headline: "Mittlere Einschätzung – Situation beobachten",
         reason: `Standort (${hemisphere}), ${tempNow.toFixed(1)} °C und ${cloudCover} % Bewölkung sprechen für ein mittleres Vorsorge-Niveau.`
       };
+    }
+
+    function evaluatePests({ lat, tempNow, humidity, wind, precip, recentPrecipSum, month }) {
+      const isSouthern = lat < 0;
+      const effectiveMonth = isSouthern ? ((month + 5) % 12) + 1 : month;
+      const isWindy = wind >= 22;
+      const isHeavyRain = precip >= 2.0;
+
+      // Zecken: aktiv ab ca. 7 °C (vereinzelt auch an milden Wintertagen > 5 °C)
+      let zecken = "Inaktiv";
+      let zeckenState = "low";
+      if (tempNow >= 10 && effectiveMonth >= 3 && effectiveMonth <= 11) {
+        zecken = "Hoch";
+        zeckenState = "high";
+      } else if (tempNow >= 6) {
+        zecken = "Mäßig";
+        zeckenState = "mid";
+      }
+
+      // Hirschlausfliegen: Schwerpunkt Spätsommer bis Spätherbst (Aug–Nov) & milde Tage bis ca. 5 °C, v. a. Waldrand
+      let hirschlaus = "Inaktiv";
+      let hirschlausState = "low";
+      if ([8, 9, 10, 11].includes(effectiveMonth) && tempNow >= 8 && tempNow <= 24 && !isHeavyRain) {
+        hirschlaus = "Hoch (Waldrand)";
+        hirschlausState = "high";
+      } else if (([7, 12].includes(effectiveMonth) && tempNow >= 7) || (tempNow >= 5 && [8, 9, 10, 11].includes(effectiveMonth))) {
+        hirschlaus = "Vereinzelt";
+        hirschlausState = "mid";
+      }
+
+      // Bremsen: heiß, sonnig/schwül (ab 20 °C, Mai–Sept), wenig Wind
+      let bremsen = "Inaktiv";
+      let bremsenState = "low";
+      if (tempNow >= 22 && effectiveMonth >= 5 && effectiveMonth <= 9 && !isWindy && !isHeavyRain) {
+        bremsen = humidity >= 60 ? "Sehr hoch" : "Hoch";
+        bremsenState = "high";
+      } else if (tempNow >= 18 && effectiveMonth >= 5 && effectiveMonth <= 9) {
+        bremsen = "Mäßig";
+        bremsenState = "mid";
+      }
+
+      // Kriebelmücken & Gnitzen: feucht, windstill, Dämmerung/milde Temperaturen (ab 10 °C)
+      let gnitzen = "Inaktiv";
+      let gnitzenState = "low";
+      if (tempNow >= 12 && humidity >= 65 && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) {
+        gnitzen = "Hoch (Dämmerung)";
+        gnitzenState = "high";
+      } else if (tempNow >= 9 && !isWindy && effectiveMonth >= 3 && effectiveMonth <= 11) {
+        gnitzen = "Mäßig";
+        gnitzenState = "mid";
+      }
+
+      // Stechmücken: warm + feucht/Regen in den Vortagen, wenig Wind
+      let muecken = "Inaktiv";
+      let mueckenState = "low";
+      if (tempNow >= 14 && (humidity >= 70 || recentPrecipSum >= 5) && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) {
+        muecken = "Hoch";
+        mueckenState = "high";
+      } else if (tempNow >= 10 && effectiveMonth >= 3 && effectiveMonth <= 11) {
+        muecken = "Mäßig";
+        mueckenState = "mid";
+      }
+
+      // Weide- & Stallfliegen: warm ab 15 °C (im Stall/Mistbereich auch bei mildem Wetter)
+      let fliegen = "Kaum aktiv";
+      let fliegenState = "low";
+      if (tempNow >= 18 && effectiveMonth >= 4 && effectiveMonth <= 10) {
+        fliegen = "Hoch";
+        fliegenState = "high";
+      } else if (tempNow >= 12) {
+        fliegen = "Mäßig";
+        fliegenState = "mid";
+      }
+
+      const items = [
+        { name: "Zecken", status: zecken, state: zeckenState },
+        { name: "Hirschlausfliegen", status: hirschlaus, state: hirschlausState },
+        { name: "Bremsen", status: bremsen, state: bremsenState },
+        { name: "Gnitzen / Kriebelmücken", status: gnitzen, state: gnitzenState },
+        { name: "Mücken", status: muecken, state: mueckenState },
+        { name: "Fliegen", status: fliegen, state: fliegenState }
+      ];
+
+      const highCount = items.filter((i) => i.state === "high").length;
+      const midCount = items.filter((i) => i.state === "mid").length;
+
+      let overall = "Kaum Aktivität";
+      let note = "Kühle Witterung hält Fluginsekten und Parasiten aktuell weitgehend in Winterruhe.";
+      if (highCount >= 2) {
+        overall = "Hoher Plage-Druck";
+        note = isWindy
+          ? "Starker Wind bremst Mücken etwas ab, dennoch Schutz (Fliegenmaske/Spray) empfohlen."
+          : "Ideale Bedingungen für Stech- und Lästlinge – Fliegenschutz und Kontrolle nach dem Weidegang ratsam.";
+      } else if (highCount === 1 || midCount >= 2) {
+        overall = "Mäßige Aktivität";
+        note = "Bei milderen Phasen oder in Waldnähe (Hirschlausfliegen/Zecken) Pferd nach dem Ritt absuchen.";
+      }
+
+      return { overall, note, items };
+    }
+
+    function renderPests(pestData) {
+      document.getElementById("pest-overall").textContent = pestData.overall;
+      document.getElementById("pest-note").textContent = pestData.note;
+      const container = document.getElementById("pest-tags");
+      container.innerHTML = pestData.items
+        .map((item) => {
+          const cls = item.state === "high" ? "pest-tag active-high" : item.state === "mid" ? "pest-tag active-mid" : "pest-tag";
+          return `<span class="${cls}">${item.name}: <strong>${item.status}</strong></span>`;
+        })
+        .join("");
     }
 
     function setVisualState(level, label, headline, reason) {
@@ -881,6 +1063,17 @@
           month
         });
         setVisualState(result.level, result.label, result.headline, result.reason);
+
+        const pestData = evaluatePests({
+          lat: currentCoords.lat,
+          tempNow,
+          humidity,
+          wind,
+          precip,
+          recentPrecipSum,
+          month
+        });
+        renderPests(pestData);
 
         const points = record30Min(currentCoords, result.score, result.level);
         renderChart(points, currentCoords.name);
