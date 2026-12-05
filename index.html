@@ -498,7 +498,7 @@
 
       <div class="status-content">
         <div class="badge-row">
-          <span class="badge"><span class="dot"></span> <span id="risk-label">Fruktan: Niedrig</span></span>
+          <span class="badge"><span class="dot"></span> <span id="risk-label">Fruktan: Gering</span></span>
         </div>
         <div class="status-headline" id="risk-headline">Gute Weidebedingungen</div>
         <div class="status-reason" id="risk-reason">Milde Temperaturen und gedämpftes Licht fördern normales Graswachstum ohne starke Fruktanspeicherung.</div>
@@ -541,9 +541,9 @@
     <section class="demo-bar">
       <div class="demo-title">Ansicht & Animation testen (Vorschau der 3 Stufen):</div>
       <div class="demo-buttons">
-        <button type="button" onclick="applyPreview('low')">🟢 Niedrig</button>
+        <button type="button" onclick="applyPreview('low')">🟢 Gering</button>
         <button type="button" onclick="applyPreview('mid')">🟡 Mittel</button>
-        <button type="button" onclick="applyPreview('high')">🔴 Hoch</button>
+        <button type="button" onclick="applyPreview('high')">🔴 Hoch / Sehr hoch</button>
       </div>
     </section>
 
@@ -569,114 +569,89 @@
       return "Wechselhaft";
     }
 
-    // Tabelle "Fruktangehalt und Wetter":
-    // Sommer = Mai bis August (Monate 5..8), Winter = September bis April (Monate 9..12, 1..4)
-    function evaluateFructan({ tempNow, tempMin, cloudCover, precip, month }) {
-      const isSummer = month >= 5 && month <= 8;
+    // DERBY-Übersicht "Fruktangehalt im Gras":
+    // Wärmere Monate: Mai bis September (5..9)
+    // Kältere Monate: September bis Mai (9..12, 1..5) -> Übergangsmonate Mai & September werden über Temperatur/Wetter sauber eingeordnet
+    function evaluateFructan({ tempNow, tempMin, cloudCover, precip, recentPrecipSum, month }) {
       const isSunny = cloudCover < 50;
-      const isFrost = tempNow < 0 || tempMin < 0;
-      const isDry = precip <= 0.2;
+      const isCloudy = cloudCover >= 50;
+      const isRain = precip > 0.2;
+      const isLongDry = recentPrecipSum < 2.0;
 
-      if (!isSummer) {
-        // WINTER (September bis April)
-        if (isFrost) {
+      // Übergangsmonate Mai (5) und September (9) je nach Temperaturniveau zuordnen
+      const isWarmSeason =
+        (month >= 6 && month <= 8) ||
+        ((month === 5 || month === 9) && tempNow > 14 && tempMin > 8);
+
+      if (!isWarmSeason) {
+        // KÄLTERE MONATE (September bis Mai)
+        if (isSunny) {
           return {
             level: "high",
             score: 95,
-            label: "Fruktan: Extrem hoch",
-            headline: "Frost im Winter – sehr hohes Risiko",
-            reason: `Winter (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) mit Frost (${isSunny ? "sonnig" : "bedeckt"}) – laut Tabelle extrem hoch.`
+            label: "Fruktan: Sehr hoch",
+            headline: "Kältere Monate & Sonne – sehr hohes Risiko",
+            reason: `Tagsüber Sonne (${100 - cloudCover} % Sonne) in den kälteren Monaten (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut DERBY-Übersicht sehr hoch.`
           };
         }
 
-        if (isSunny) {
+        if (tempNow > 8 && tempMin > 8) {
           return {
             level: "high",
             score: 85,
             label: "Fruktan: Hoch",
-            headline: "Winter & sonnig – hohes Risiko",
-            reason: `Winter mit Sonnenschein (${100 - cloudCover} % Sonne) bei Tag ${tempNow.toFixed(1)} °C und Nacht ${tempMin.toFixed(1)} °C – laut Tabelle hoch.`
+            headline: "Tag + Nacht über 8 °C – hohes Risiko",
+            reason: `Tag (${tempNow.toFixed(1)} °C) und Nacht (${tempMin.toFixed(1)} °C) liegen in den kälteren Monaten über 8 °C – laut DERBY-Übersicht hoch.`
           };
         }
 
-        // Winter & bedeckt
-        if (tempNow > 8 && tempMin > 8) {
+        if (tempMin < 8) {
           return {
             level: "mid",
             score: 55,
             label: "Fruktan: Mittel",
-            headline: "Winter, bedeckt & mild – mittlerer Gehalt",
-            reason: `Winter, bedeckt und mild (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
+            headline: "Kühle/frostige Nacht – mittlerer Gehalt",
+            reason: `Nachts unter 8 °C / Frost (${tempMin.toFixed(1)} °C) bei bewölktem Himmel (${cloudCover} % Bewölkung) – laut DERBY-Übersicht mittel.`
           };
         }
 
         return {
-          level: "high",
-          score: 85,
-          label: "Fruktan: Hoch",
-          headline: "Winter, bedeckt & kühl – hohes Risiko",
-          reason: `Winter, bedeckt bei kühlen Temperaturen (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle hoch.`
+          level: "low",
+          score: 25,
+          label: "Fruktan: Gering",
+          headline: "Tagsüber bewölkt – geringer Gehalt",
+          reason: `Tagsüber bewölkt (${cloudCover} % Bewölkung) in den kälteren Monaten ohne starke Strahlung – laut DERBY-Übersicht gering.`
         };
       }
 
-      // SOMMER (Mai bis August)
-      if (isSunny && isDry && tempNow > 8 && tempMin > 8) {
+      // WÄRMERE MONATE (Mai bis September)
+      if (isLongDry) {
         return {
           level: "high",
           score: 85,
           label: "Fruktan: Hoch",
-          headline: "Sommer, sonnig & trocken – hohes Risiko",
-          reason: `Sommer, sonnig und trocken (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle hoch.`
+          headline: "Lange Trockenperiode – hohes Risiko",
+          reason: `Wärmere Monate mit langer Trockenperiode (${recentPrecipSum.toFixed(1)} mm Niederschlag in 5 Tagen) – laut DERBY-Übersicht hoch.`
         };
       }
 
-      if (isSunny && tempNow > 8 && tempMin <= 8) {
-        return {
-          level: "high",
-          score: 85,
-          label: "Fruktan: Hoch",
-          headline: "Sommer, sonnig & kühle Nacht – hohes Risiko",
-          reason: `Sommer, sonnig mit Tag über 8 °C (${tempNow.toFixed(1)} °C) und Nacht unter 8 °C (${tempMin.toFixed(1)} °C) – laut Tabelle hoch.`
-        };
-      }
-
-      if (isSunny && tempNow > 8 && tempMin > 8) {
-        return {
-          level: "mid",
-          score: 55,
-          label: "Fruktan: Mittel",
-          headline: "Sommer, sonnig & warme Nacht – mittlerer Gehalt",
-          reason: `Sommer, sonnig mit Tag über 8 °C (${tempNow.toFixed(1)} °C) und Nacht über 8 °C (${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
-        };
-      }
-
-      if (!isSunny && !isDry && tempNow > 8 && tempMin > 8) {
+      if (isCloudy && isRain) {
         return {
           level: "low",
           score: 25,
           label: "Fruktan: Gering",
-          headline: "Sommer, bedeckt & feucht – geringer Gehalt",
-          reason: `Sommer, bedeckt und feucht (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle gering.`
+          headline: "Bewölkt & Regen – geringer Gehalt",
+          reason: `Tagsüber bewölkt (${cloudCover} %) und Regen (${precip.toFixed(1)} mm) fördern das Wachstum – laut DERBY-Übersicht gering.`
         };
       }
 
-      if (!isSunny && tempNow > 8 && tempMin <= 8) {
+      if (isSunny || tempMin > 8) {
         return {
           level: "mid",
           score: 55,
           label: "Fruktan: Mittel",
-          headline: "Sommer, bedeckt & kühle Nacht – mittlerer Gehalt",
-          reason: `Sommer, bedeckt mit Tag über 8 °C (${tempNow.toFixed(1)} °C) und Nacht unter 8 °C (${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
-        };
-      }
-
-      if (!isSunny && isDry) {
-        return {
-          level: "mid",
-          score: 55,
-          label: "Fruktan: Mittel",
-          headline: "Sommer, bedeckt & trocken – mittlerer Gehalt",
-          reason: `Sommer, bedeckt und trocken (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle mittel.`
+          headline: isSunny ? "Wärmere Monate & Sonne – mittlerer Gehalt" : "Warme Nacht – mittlerer Gehalt",
+          reason: `Wärmere Monate bei ${isSunny ? `Sonnenschein (${100 - cloudCover} %)` : `warmer Nacht (${tempMin.toFixed(1)} °C)`} – laut DERBY-Übersicht mittel.`
         };
       }
 
@@ -685,7 +660,7 @@
         score: 25,
         label: "Fruktan: Gering",
         headline: "Entspannte Weidebedingungen",
-        reason: `Sommerbedingungen (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut Tabelle gering.`
+        reason: `Gedämpftes Licht (${cloudCover} % Bewölkung) und ausreichend Bodenfeuchte halten den Fruktangehalt gering.`
       };
     }
 
@@ -712,7 +687,7 @@
       } else if (level === "mid") {
         setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Mittlerer Fruktangehalt.");
       } else {
-        setVisualState("high", "Fruktan: Hoch / Extrem hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis extrem hoher Fruktangehalt.");
+        setVisualState("high", "Fruktan: Hoch / Sehr hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis sehr hoher Fruktangehalt.");
       }
       if (trendChart) {
         const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
@@ -796,7 +771,7 @@
                 callbacks: {
                   label: (ctx) => {
                     const v = ctx.parsed.y;
-                    const txt = v >= 90 ? "Extrem hoch" : v >= 75 ? "Hoch" : v >= 45 ? "Mittel" : "Gering";
+                    const txt = v >= 90 ? "Sehr hoch" : v >= 75 ? "Hoch" : v >= 45 ? "Mittel" : "Gering";
                     return `Fruktan: ${txt}`;
                   }
                 }
@@ -835,13 +810,17 @@
       ts.textContent = "Aktualisiere Wetterdaten…";
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m&daily=temperature_2m_min&timezone=auto&forecast_days=1`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m&daily=temperature_2m_min,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
         const res = await fetch(url);
         const data = await res.json();
 
         const cur = data.current;
         const tempNow = cur.temperature_2m;
-        const tempMin = data.daily.temperature_2m_min[0];
+        const todayIdx = data.daily.temperature_2m_min.length - 1;
+        const tempMin = data.daily.temperature_2m_min[todayIdx];
+        const precipSums = data.daily.precipitation_sum || [];
+        const recentPrecipSum = precipSums.reduce((acc, val) => acc + (val || 0), 0);
+
         const cloudCover = cur.cloud_cover;
         const precip = cur.precipitation;
         const humidity = cur.relative_humidity_2m;
@@ -859,7 +838,7 @@
         document.getElementById("wind-now").textContent = `${Math.round(wind)} km/h`;
         document.getElementById("day-phase").textContent = `Uhrzeit: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
 
-        const result = evaluateFructan({ tempNow, tempMin, cloudCover, precip, month });
+        const result = evaluateFructan({ tempNow, tempMin, cloudCover, precip, recentPrecipSum, month });
         setVisualState(result.level, result.label, result.headline, result.reason);
 
         const points = record30Min(currentCoords, result.score, result.level);
