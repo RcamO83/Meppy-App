@@ -294,6 +294,27 @@
       line-height: 1.45;
     }
 
+    .advice-box {
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .advice-row {
+      color: var(--text);
+    }
+
+    .advice-row strong {
+      color: var(--accent);
+    }
+
     .weather-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -502,6 +523,10 @@
         </div>
         <div class="status-headline" id="risk-headline">Gute Weidebedingungen</div>
         <div class="status-reason" id="risk-reason">Milde Temperaturen und gedämpftes Licht fördern normales Graswachstum ohne starke Fruktanspeicherung.</div>
+        <div class="advice-box">
+          <div class="advice-row" id="advice-risk"><strong>Rehe &amp; gefährdet:</strong> --</div>
+          <div class="advice-row" id="advice-safe"><strong>Komplett ungefährdet:</strong> --</div>
+        </div>
       </div>
     </section>
 
@@ -512,7 +537,7 @@
         <div class="weather-sub" id="temp-min">Nachttiefstwert: -- °C</div>
       </div>
       <div class="weather-box">
-        <div class="weather-label">Wetterlage & Sonne</div>
+        <div class="weather-label">Wetterlage &amp; Sonne</div>
         <div class="weather-value" id="weather-desc">--</div>
         <div class="weather-sub" id="cloud-cover">Bewölkung: -- %</div>
       </div>
@@ -539,7 +564,7 @@
     </section>
 
     <section class="demo-bar">
-      <div class="demo-title">Ansicht & Animation testen (Vorschau der 3 Stufen):</div>
+      <div class="demo-title">Ansicht &amp; Animation testen (Vorschau der 3 Stufen):</div>
       <div class="demo-buttons">
         <button type="button" onclick="applyPreview('low')">🟢 Gering</button>
         <button type="button" onclick="applyPreview('mid')">🟡 Mittel</button>
@@ -558,6 +583,21 @@
     let currentCoords = { lat: 52.7286, lon: 10.7414, name: "Wittingen" };
     let trendChart = null;
 
+    const ADVICE_BY_LEVEL = {
+      low: {
+        risk: "Weidegang meist gut möglich – trotzdem langsam anweiden und Zustand täglich prüfen.",
+        safe: "Normales Weiden unproblematisch; wie immer auf Bodenverhältnisse und Raufaser achten."
+      },
+      mid: {
+        risk: "Vorsicht: Weidezeit begrenzen (z. B. kurz oder mit Fressbremse) bzw. bei Akutphase/EMS aussetzen.",
+        safe: "In der Regel gut verträglich; bei extremen Futteraufnahmen oder abgefressenen Flächen moderat halten."
+      },
+      high: {
+        risk: "Weidegang meiden oder stark einschränken – stattdessen Heu/Raufaser anbieten und genau beobachten.",
+        safe: "Meist unkritisch, bei sehr verfressenen oder stoffwechselauffälligen Tieren Weidezeit etwas begrenzen."
+      }
+    };
+
     function weatherCodeToText(code) {
       if (code === 0) return "Klar & sonnig";
       if ([1, 2].includes(code)) return "Heiter / leicht bewölkt";
@@ -569,13 +609,9 @@
       return "Wechselhaft";
     }
 
-    // Realitätsnahe, standort- und temperaturbasierte Fruktan-Bewertung:
-    // Berücksichtigt Halbkugel (lat), tatsächliche Temperatur-/Wachstumsbedingungen,
-    // Sonne/Bewölkung, Trockenheit/Niederschlag sowie einen Sicherheits-Puffer bei Rehe-Risiko.
     function evaluateFructan({ lat, tempNow, tempMin, cloudCover, precip, recentPrecipSum, month }) {
       const hemisphere = lat < 0 ? "Südhalbkugel" : "Nordhalbkugel";
 
-      // Meteorologische Jahreszeit an die Halbkugel anpassen
       const isSouthern = lat < 0;
       const effectiveMonth = isSouthern ? ((month + 5) % 12) + 1 : month;
       const isSpringOrAutumn = [3, 4, 5, 9, 10, 11].includes(effectiveMonth);
@@ -587,7 +623,6 @@
       const hasFrostOrColdNight = tempMin <= 2 || tempNow <= 4;
       const isActiveGrowthWeather = tempNow >= 10 && tempMin >= 6 && hasMoisture && !isSunny;
 
-      // 1. Kälte-/Froststress + Sonne = klassischer Zuckerstau (Photosynthese aktiv, Wachstum gebremst)
       if (hasFrostOrColdNight && isSunny) {
         return {
           level: "high",
@@ -598,7 +633,6 @@
         };
       }
 
-      // 2. Trockenstress bei Wärme + Sonne = Wachstumsstopp bei Zuckerbildung
       if (isDryStress && isSunny) {
         return {
           level: "high",
@@ -609,7 +643,6 @@
         };
       }
 
-      // 3. Übergangszeit mit Sonne oder kühlen Nächten -> vorsorglich Mittel
       if ((isSpringOrAutumn && isSunny) || (hasFrostOrColdNight && !isOvercastOrFog)) {
         return {
           level: "mid",
@@ -620,7 +653,6 @@
         };
       }
 
-      // 4. Aktives Graswachstum (warm genug, feucht, keine pralle Sonne) -> Gering
       if (isActiveGrowthWeather) {
         return {
           level: "low",
@@ -631,7 +663,6 @@
         };
       }
 
-      // 5. Trübe/neblige Kälte ohne Sonne: biologisch kaum Photosynthese, aber Sicherheits-Puffer für Rehe-Pferde
       if (isOvercastOrFog && tempNow <= 8) {
         return {
           level: "mid",
@@ -642,7 +673,6 @@
         };
       }
 
-      // 6. Standardfall bei milder/feuchter Witterung ohne Stressfaktoren
       if (hasMoisture && !isSunny) {
         return {
           level: "low",
@@ -663,20 +693,25 @@
     }
 
     function setVisualState(level, label, headline, reason) {
-      document.body.className = `level-${level}`;
+      const safeLevel = ADVICE_BY_LEVEL[level] ? level : "mid";
+      document.body.className = `level-${safeLevel}`;
       document.getElementById("risk-label").textContent = label;
       document.getElementById("risk-headline").textContent = headline;
       document.getElementById("risk-reason").textContent = reason;
 
-      document.getElementById("horse-mouth-happy").setAttribute("display", level === "low" ? "inline" : "none");
-      document.getElementById("horse-mouth-mid").setAttribute("display", level === "mid" ? "inline" : "none");
-      document.getElementById("horse-mouth-sad").setAttribute("display", level === "high" ? "inline" : "none");
+      const advice = ADVICE_BY_LEVEL[safeLevel];
+      document.getElementById("advice-risk").innerHTML = `<strong>Rehe &amp; gefährdet:</strong> ${advice.risk}`;
+      document.getElementById("advice-safe").innerHTML = `<strong>Komplett ungefährdet:</strong> ${advice.safe}`;
 
-      document.getElementById("flower-mouth-happy").setAttribute("display", level === "low" ? "inline" : "none");
-      document.getElementById("flower-mouth-mid").setAttribute("display", level === "mid" ? "inline" : "none");
-      document.getElementById("flower-mouth-sad").setAttribute("display", level === "high" ? "inline" : "none");
+      document.getElementById("horse-mouth-happy").setAttribute("display", safeLevel === "low" ? "inline" : "none");
+      document.getElementById("horse-mouth-mid").setAttribute("display", safeLevel === "mid" ? "inline" : "none");
+      document.getElementById("horse-mouth-sad").setAttribute("display", safeLevel === "high" ? "inline" : "none");
 
-      document.getElementById("sun-glow").setAttribute("opacity", level === "high" ? "0.65" : level === "mid" ? "0.45" : "0.25");
+      document.getElementById("flower-mouth-happy").setAttribute("display", safeLevel === "low" ? "inline" : "none");
+      document.getElementById("flower-mouth-mid").setAttribute("display", safeLevel === "mid" ? "inline" : "none");
+      document.getElementById("flower-mouth-sad").setAttribute("display", safeLevel === "high" ? "inline" : "none");
+
+      document.getElementById("sun-glow").setAttribute("opacity", safeLevel === "high" ? "0.65" : safeLevel === "mid" ? "0.45" : "0.25");
     }
 
     function applyPreview(level) {
