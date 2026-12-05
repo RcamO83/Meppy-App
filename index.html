@@ -569,98 +569,96 @@
       return "Wechselhaft";
     }
 
-    // DERBY-Übersicht "Fruktangehalt im Gras":
-    // Wärmere Monate: Mai bis September (5..9)
-    // Kältere Monate: September bis Mai (9..12, 1..5) -> Übergangsmonate Mai & September werden über Temperatur/Wetter sauber eingeordnet
-    function evaluateFructan({ tempNow, tempMin, cloudCover, precip, recentPrecipSum, month }) {
-      const isSunny = cloudCover < 50;
-      const isCloudy = cloudCover >= 50;
-      const isRain = precip > 0.2;
-      const isLongDry = recentPrecipSum < 2.0;
+    // Realitätsnahe, standort- und temperaturbasierte Fruktan-Bewertung:
+    // Berücksichtigt Halbkugel (lat), tatsächliche Temperatur-/Wachstumsbedingungen,
+    // Sonne/Bewölkung, Trockenheit/Niederschlag sowie einen Sicherheits-Puffer bei Rehe-Risiko.
+    function evaluateFructan({ lat, tempNow, tempMin, cloudCover, precip, recentPrecipSum, month }) {
+      const hemisphere = lat < 0 ? "Südhalbkugel" : "Nordhalbkugel";
 
-      // Übergangsmonate Mai (5) und September (9) je nach Temperaturniveau zuordnen
-      const isWarmSeason =
-        (month >= 6 && month <= 8) ||
-        ((month === 5 || month === 9) && tempNow > 14 && tempMin > 8);
+      // Meteorologische Jahreszeit an die Halbkugel anpassen
+      const isSouthern = lat < 0;
+      const effectiveMonth = isSouthern ? ((month + 5) % 12) + 1 : month;
+      const isSpringOrAutumn = [3, 4, 5, 9, 10, 11].includes(effectiveMonth);
 
-      if (!isWarmSeason) {
-        // KÄLTERE MONATE (September bis Mai)
-        if (isSunny) {
-          return {
-            level: "high",
-            score: 95,
-            label: "Fruktan: Sehr hoch",
-            headline: "Kältere Monate & Sonne – sehr hohes Risiko",
-            reason: `Tagsüber Sonne (${100 - cloudCover} % Sonne) in den kälteren Monaten (Tag ${tempNow.toFixed(1)} °C / Nacht ${tempMin.toFixed(1)} °C) – laut DERBY-Übersicht sehr hoch.`
-          };
-        }
+      const isSunny = cloudCover < 45;
+      const isOvercastOrFog = cloudCover >= 80;
+      const hasMoisture = precip > 0.2 || recentPrecipSum >= 4.0;
+      const isDryStress = recentPrecipSum < 2.0 && tempNow > 12;
+      const hasFrostOrColdNight = tempMin <= 2 || tempNow <= 4;
+      const isActiveGrowthWeather = tempNow >= 10 && tempMin >= 6 && hasMoisture && !isSunny;
 
-        if (tempNow > 8 && tempMin > 8) {
-          return {
-            level: "high",
-            score: 85,
-            label: "Fruktan: Hoch",
-            headline: "Tag + Nacht über 8 °C – hohes Risiko",
-            reason: `Tag (${tempNow.toFixed(1)} °C) und Nacht (${tempMin.toFixed(1)} °C) liegen in den kälteren Monaten über 8 °C – laut DERBY-Übersicht hoch.`
-          };
-        }
-
-        if (tempMin < 8) {
-          return {
-            level: "mid",
-            score: 55,
-            label: "Fruktan: Mittel",
-            headline: "Kühle/frostige Nacht – mittlerer Gehalt",
-            reason: `Nachts unter 8 °C / Frost (${tempMin.toFixed(1)} °C) bei bewölktem Himmel (${cloudCover} % Bewölkung) – laut DERBY-Übersicht mittel.`
-          };
-        }
-
+      // 1. Kälte-/Froststress + Sonne = klassischer Zuckerstau (Photosynthese aktiv, Wachstum gebremst)
+      if (hasFrostOrColdNight && isSunny) {
         return {
-          level: "low",
-          score: 25,
-          label: "Fruktan: Gering",
-          headline: "Tagsüber bewölkt – geringer Gehalt",
-          reason: `Tagsüber bewölkt (${cloudCover} % Bewölkung) in den kälteren Monaten ohne starke Strahlung – laut DERBY-Übersicht gering.`
+          level: "high",
+          score: 95,
+          label: "Fruktan: Sehr hoch",
+          headline: "Kälte/Frost & Sonne – hohes Risiko",
+          reason: `${hemisphere} (${tempNow.toFixed(1)} °C, Tiefstwert ${tempMin.toFixed(1)} °C) mit viel Sonne (${100 - cloudCover} %): Gras kann Zucker bilden, wächst aber durch Kälte kaum – hoher Sicherheits-Puffer.`
         };
       }
 
-      // WÄRMERE MONATE (Mai bis September)
-      if (isLongDry) {
+      // 2. Trockenstress bei Wärme + Sonne = Wachstumsstopp bei Zuckerbildung
+      if (isDryStress && isSunny) {
         return {
           level: "high",
           score: 85,
           label: "Fruktan: Hoch",
-          headline: "Lange Trockenperiode – hohes Risiko",
-          reason: `Wärmere Monate mit langer Trockenperiode (${recentPrecipSum.toFixed(1)} mm Niederschlag in 5 Tagen) – laut DERBY-Übersicht hoch.`
+          headline: "Trockenheit & Sonne – hohes Risiko",
+          reason: `Nur ${recentPrecipSum.toFixed(1)} mm Regen in 5 Tagen bei ${tempNow.toFixed(1)} °C und Sonne (${100 - cloudCover} %): Wachstumsstopp begünstigt Fruktanansammlung.`
         };
       }
 
-      if (isCloudy && isRain) {
-        return {
-          level: "low",
-          score: 25,
-          label: "Fruktan: Gering",
-          headline: "Bewölkt & Regen – geringer Gehalt",
-          reason: `Tagsüber bewölkt (${cloudCover} %) und Regen (${precip.toFixed(1)} mm) fördern das Wachstum – laut DERBY-Übersicht gering.`
-        };
-      }
-
-      if (isSunny || tempMin > 8) {
+      // 3. Übergangszeit mit Sonne oder kühlen Nächten -> vorsorglich Mittel
+      if ((isSpringOrAutumn && isSunny) || (hasFrostOrColdNight && !isOvercastOrFog)) {
         return {
           level: "mid",
           score: 55,
           label: "Fruktan: Mittel",
-          headline: isSunny ? "Wärmere Monate & Sonne – mittlerer Gehalt" : "Warme Nacht – mittlerer Gehalt",
-          reason: `Wärmere Monate bei ${isSunny ? `Sonnenschein (${100 - cloudCover} %)` : `warmer Nacht (${tempMin.toFixed(1)} °C)`} – laut DERBY-Übersicht mittel.`
+          headline: "Wechselhafte / kühle Bedingungen – im Blick behalten",
+          reason: `${hemisphere} bei ${tempNow.toFixed(1)} °C (Nacht ${tempMin.toFixed(1)} °C) und ${cloudCover} % Bewölkung: moderater Sicherheits-Puffer für empfindliche Pferde.`
+        };
+      }
+
+      // 4. Aktives Graswachstum (warm genug, feucht, keine pralle Sonne) -> Gering
+      if (isActiveGrowthWeather) {
+        return {
+          level: "low",
+          score: 25,
+          label: "Fruktan: Gering",
+          headline: "Aktives Graswachstum – geringer Gehalt",
+          reason: `Bei ${tempNow.toFixed(1)} °C (Nacht ${tempMin.toFixed(1)} °C), ${cloudCover} % Bewölkung und ${recentPrecipSum.toFixed(1)} mm Regen in 5 Tagen verbraucht das Gras Zucker für Wachstum.`
+        };
+      }
+
+      // 5. Trübe/neblige Kälte ohne Sonne: biologisch kaum Photosynthese, aber Sicherheits-Puffer für Rehe-Pferde
+      if (isOvercastOrFog && tempNow <= 8) {
+        return {
+          level: "mid",
+          score: 45,
+          label: "Fruktan: Mittel (Sicherheits-Puffer)",
+          headline: "Dicht bewölkt/kalt – kaum Zuckerbildung, Puffer aktiv",
+          reason: `Bei ${cloudCover} % Bewölkung und ${tempNow.toFixed(1)} °C findet kaum Photosynthese statt; die Einstufung bleibt zur Sicherheit für rehegefährdete Pferde auf Mittel.`
+        };
+      }
+
+      // 6. Standardfall bei milder/feuchter Witterung ohne Stressfaktoren
+      if (hasMoisture && !isSunny) {
+        return {
+          level: "low",
+          score: 25,
+          label: "Fruktan: Gering",
+          headline: "Günstige Bedingungen – geringer Gehalt",
+          reason: `Gedämpftes Licht (${cloudCover} % Bewölkung) und ${recentPrecipSum.toFixed(1)} mm Niederschlag in 5 Tagen halten das Fruktanrisiko gering.`
         };
       }
 
       return {
-        level: "low",
-        score: 25,
-        label: "Fruktan: Gering",
-        headline: "Entspannte Weidebedingungen",
-        reason: `Gedämpftes Licht (${cloudCover} % Bewölkung) und ausreichend Bodenfeuchte halten den Fruktangehalt gering.`
+        level: "mid",
+        score: 55,
+        label: "Fruktan: Mittel",
+        headline: "Mittlere Einschätzung – Situation beobachten",
+        reason: `Standort (${hemisphere}), ${tempNow.toFixed(1)} °C und ${cloudCover} % Bewölkung sprechen für ein mittleres Vorsorge-Niveau.`
       };
     }
 
@@ -771,7 +769,7 @@
                 callbacks: {
                   label: (ctx) => {
                     const v = ctx.parsed.y;
-                    const txt = v >= 90 ? "Sehr hoch" : v >= 75 ? "Hoch" : v >= 45 ? "Mittel" : "Gering";
+                    const txt = v >= 90 ? "Sehr hoch" : v >= 75 ? "Hoch" : v >= 40 ? "Mittel" : "Gering";
                     return `Fruktan: ${txt}`;
                   }
                 }
@@ -838,7 +836,15 @@
         document.getElementById("wind-now").textContent = `${Math.round(wind)} km/h`;
         document.getElementById("day-phase").textContent = `Uhrzeit: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
 
-        const result = evaluateFructan({ tempNow, tempMin, cloudCover, precip, recentPrecipSum, month });
+        const result = evaluateFructan({
+          lat: currentCoords.lat,
+          tempNow,
+          tempMin,
+          cloudCover,
+          precip,
+          recentPrecipSum,
+          month
+        });
         setVisualState(result.level, result.label, result.headline, result.reason);
 
         const points = record30Min(currentCoords, result.score, result.level);
