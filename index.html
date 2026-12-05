@@ -1,680 +1,529 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Meppy-App">
-<link rel="apple-touch-icon" href="IMG_0664.jpeg">
-<title>Meppy-App • Fruktan & Wetter</title>
-<style>
-:root {
-    --bg: #0f1714;
-    --card: #17231e;
-    --card-border: #283b33;
-    --text: #f2f6f4;
-    --muted: #9eb2a8;
-    --accent: #38b764;
-    --accent-soft: rgba(56, 183, 100, 0.16);
-}
-body.level-low {
-    --accent: #38b764;
-    --accent-soft: rgba(56, 183, 100, 0.16);
-    --card-border: #283b33;
-}
-body.level-mid {
-    --accent: #eab308;
-    --accent-soft: rgba(234, 179, 8, 0.16);
-    --card-border: #713f12;
-}
-body.level-high {
-    --accent: #ef4444;
-    --accent-soft: rgba(239, 68, 68, 0.16);
-    --card-border: #7f1d1d;
-}
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    margin: 0;
-    padding: 16px;
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
-    box-sizing: border-box;
-}
-.app-container {
-    width: 100%;
-    max-width: 500px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-.search-box {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    padding: 16px;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.input-group {
-    display: flex;
-    gap: 8px;
-}
-input[type="text"] {
-    flex-grow: 1;
-    background: var(--bg);
-    border: 1px solid var(--card-border);
-    color: var(--text);
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 16px;
-    outline: none;
-}
-input[type="text"]:focus {
-    border-color: var(--accent);
-}
-button {
-    background: var(--accent);
-    color: var(--bg);
-    border: none;
-    padding: 12px 20px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 16px;
-    cursor: pointer;
-}
-button:active {
-    opacity: 0.9;
-}
-.location-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.location-info h2 {
-    margin: 0;
-    font-size: 24px;
-}
-.location-info p {
-    margin: 4px 0 0 0;
-    color: var(--muted);
-    font-size: 14px;
-}
-.gps-btn {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--card-border);
-    padding: 10px 16px;
-    border-radius: 12px;
-    font-size: 14px;
-}
-.status-card {
-    background: var(--card);
-    border: 2px solid var(--accent);
-    border-radius: 24px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-.scene-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    background: linear-gradient(to bottom, #87CEEB, #E0F6FF);
-    overflow: hidden;
-}
-.sun {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 60px;
-    height: 60px;
-    background: #FFD700;
-    border-radius: 50%;
-    box-shadow: 0 0 20px #FF8C00;
-    transition: opacity 0.5s ease;
-}
-.sun.hidden {
-    opacity: 0.3;
-}
-.cloud {
-    position: absolute;
-    width: 100px;
-    height: 40px;
-    background: #FFFFFF;
-    border-radius: 20px;
-    opacity: 0.9;
-}
-.cloud::after, .cloud::before {
-    content: '';
-    position: absolute;
-    background: #FFFFFF;
-    border-radius: 50%;
-}
-.cloud::after { width: 50px; height: 50px; top: -25px; left: 15px; }
-.cloud::before { width: 40px; height: 40px; top: -15px; left: 45px; }
-.cloud1 { top: 40px; left: -100px; animation: floatClouds 30s linear infinite; }
-.cloud2 { top: 80px; left: -150px; animation: floatClouds 45s linear infinite 5s; width: 85px; height: 35px; }
-.cloud2::after { width: 40px; height: 40px; top: -20px; left: 15px; }
-.cloud2::before { width: 30px; height: 30px; top: -10px; left: 40px; }
-@keyframes floatClouds {
-    0% { transform: translateX(-150px); }
-    100% { transform: translateX(550px); }
-}
-.landscape {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 40%;
-}
-.grass {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    background: #7CFC00;
-    clip-path: ellipse(150% 100% at 50% 100%);
-}
-.flower {
-    position: absolute;
-    bottom: 45px;
-    transform-origin: bottom center;
-}
-.flower.f1 { left: 20%; transform: scale(0.8); }
-.flower.f2 { left: 40%; transform: scale(0.9); }
-.flower.f3 { left: 75%; transform: scale(0.7); }
-.flower.f4 { left: 88%; transform: scale(1); }
-.flower-stem { width: 4px; height: 45px; background: #228B22; margin: 0 auto; }
-.flower-center {
-    width: 24px;
-    height: 24px;
-    background: #8B4513;
-    border-radius: 50%;
-    margin: -12px auto 0 auto;
-    position: relative;
-    border: 2px solid #5d2e0c;
-}
-.flower-petals {
-    position: absolute;
-    width: 56px;
-    height: 56px;
-    top: -16px;
-    left: -16px;
-}
-.petal {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background: #FFD700;
-    border-radius: 50%;
-}
-.petal:nth-child(1) { top: 0px; left: 18px; }
-.petal:nth-child(2) { top: 9px; left: 37px; }
-.petal:nth-child(3) { top: 27px; left: 37px; }
-.petal:nth-child(4) { top: 36px; left: 18px; }
-.petal:nth-child(5) { top: 27px; left: -1px; }
-.petal:nth-child(6) { top: 9px; left: -1px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Meppy-App">
+    <title>Meppy-App · Fruktan & Wetter</title>
+    <link rel="apple-touch-icon" href="IMG_0664.jpeg">
+    <style>
+        :root {
+            --bg: #0f1714;
+            --card: #17231e;
+            --card-border: #283b33;
+            --text: #f2f6f4;
+            --muted: #9eb2a8;
+            --accent: #38b764;
+            --accent-soft: rgba(56, 183, 100, 0.16);
+        }
 
-/* Sad Flower Animation (Head Down) */
-.body-level-high .flower-center {
-    background: #555555;
-    border-color: #333333;
-}
-.body-level-high .flower-petals {
-    animation: droopPetals 3s ease-in-out infinite alternate;
-}
-@keyframes droopPetals {
-    0% { transform: translateY(0) rotate(0deg); }
-    100% { transform: translateY(8px) rotate(-10deg); }
-}
-.body-level-high .petal {
-    background: #A9A9A9;
-}
-.body-level-high .face {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-}
-.body-level-high .eye {
-    position: absolute;
-    width: 4px;
-    height: 12px;
-    background: #333;
-    border-radius: 2px;
-    top: 4px;
-    animation: sadEye 3s ease-in-out infinite alternate;
-}
-@keyframes sadEye {
-    0%, 100% { height: 12px; transform: rotate(0deg); }
-    50% { height: 8px; transform: rotate(20deg); }
-}
-.body-level-high .eye.left { left: 6px; }
-.body-level-high .eye.right { right: 6px; }
-.body-level-high .mouth {
-    position: absolute;
-    width: 12px;
-    height: 6px;
-    border-bottom: 2px solid #333;
-    border-radius: 50%;
-    bottom: 0px;
-    left: 50%;
-    transform: translateX(-50%);
-}
+        .body-level-low {
+            --accent: #38b764;
+            --accent-soft: rgba(56, 183, 100, 0.16);
+        }
 
-.horse-wrapper {
-    position: absolute;
-    bottom: 25px;
-    left: 10%;
-    width: 220px;
-    height: 160px;
-}
+        .body-level-high {
+            --accent: #e34444;
+            --accent-soft: rgba(227, 68, 68, 0.16);
+        }
 
-/* Horse SVG Base Styles */
-.horse-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-/* Base Movement (Breathing) for All States */
-.horse-body, .horse-legs, .horse-head-group {
-    transform-origin: center;
-    animation: horseBreathing 4s ease-in-out infinite;
-}
-@keyframes horseBreathing {
-    0%, 100% { transform: translateY(0) scaleY(1); }
-    50% { transform: translateY(-2px) scaleY(1.01); }
-}
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 24px;
+            padding-top: env(safe-area-inset-top, 24px);
+            padding-bottom: env(safe-area-inset-bottom, 24px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
 
-/* LOW RISK: Calm Grazing Horse */
-.body-level-low .horse-head-group {
-    animation: grazingMotion 6s ease-in-out infinite;
-}
-@keyframes grazingMotion {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    30%, 40% { transform: translate(5px, 15px) rotate(10deg); } /* Head down eating */
-    70% { transform: translate(-2px, 2px) rotate(-2deg); }
-}
-.body-level-low .tail-group {
-    animation: gentleTail 3s ease-in-out infinite alternate;
-}
-@keyframes gentleTail {
-    0% { transform: rotate(-5deg); }
-    100% { transform: rotate(15deg); }
-}
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
 
-/* MID RISK: Neutral/Alert Horse */
-.body-level-mid .horse-head-group {
-    animation: alertMotion 4s ease-in-out infinite alternate;
-}
-@keyframes alertMotion {
-    0% { transform: rotate(0deg); }
-    50% { transform: rotate(-5deg); }
-    100% { transform: rotate(3deg); }
-}
-.body-level-mid .ear.left {
-    animation: earTwitch 2s ease-in-out infinite;
-}
-@keyframes earTwitch {
-    0%, 100% { transform: rotate(0deg); }
-    20% { transform: rotate(-15deg); }
-    40% { transform: rotate(5deg); }
-}
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-/* HIGH RISK: Sad/Drooping Horse (Always active loop) */
-.body-level-high .horse-head-group {
-    animation: sadDroopLoop 6s ease-in-out infinite !important;
-}
-@keyframes sadDroopLoop {
-    0%, 100% { 
-        transform: translate(15px, 28px) rotate(22deg); 
-    }
-    50% { 
-        transform: translate(18px, 32px) rotate(25deg); 
-    }
-}
-.body-level-high .mane-lock {
-    animation: sadMane 3s ease-in-out infinite alternate;
-}
-@keyframes sadMane {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(2px); }
-}
-.body-level-high .horse-eye {
-    rx: 6px;
-    ry: 2px;
-}
-.body-level-high .horse-mouth {
-    d: path("M 10 32 Q 18 36 26 32"); /* Sad downturned mouth */
-}
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
 
-/* Common Horse Animations */
-@keyframes hoofTap {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-}
-.front-leg-back { animation: hoofTap 1.5s ease-in-out infinite; }
+        .timestamp {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
 
-/* Dynamic Horse Color Styling via CSS Variables */
-.horse-body, .horse-legs { fill: #2C3E50; transition: fill 0.5s ease; }
-.horse-mane, .horse-tail { fill: #E0E6ED; transition: fill 0.5s ease; }
-.body-level-high .horse-body, .body-level-high .horse-legs { fill: #34495E; } /* Slightly duller tone */
+        .btn-group {
+            display: flex;
+            gap: 6px;
+        }
 
-.status-info {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-.badge-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.risk-badge {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.status-dot {
-    width: 10px;
-    height: 10px;
-    background-color: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--accent);
-}
-.status-text h3 {
-    margin: 0;
-    font-size: 28px;
-    line-height: 1.2;
-}
-.status-text p {
-    margin: 8px 0 0 0;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.4;
-}
-.weather-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-.weather-card {
-    background: var(--bg);
-    border: 1px solid var(--card-border);
-    padding: 16px;
-    border-radius: 16px;
-}
-.weather-card .label {
-    color: var(--muted);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-.weather-card .value {
-    font-size: 20px;
-    font-weight: 700;
-    margin-top: 4px;
-}
-.weather-card .subtext {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 2px;
-}
-</style>
+        button {
+            background: #22332c;
+            color: var(--text);
+            border: 1px solid #324a40;
+            border-radius: 10px;
+            padding: 7px 11px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background: #2b4037;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .visual-card {
+            background-color: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+        }
+
+        .badge {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .svg-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .horse-svg, .flower-svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .status-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .status-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .status-text p {
+            margin: 8px 0 0 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .weather-card {
+            background-color: var(--card);
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            border-radius: 16px;
+        }
+
+        .weather-card .label {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .weather-card .value {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: #101915;
+            border: 1px solid #2c4037;
+            border-radius: 10px;
+            padding: 8px 11px;
+            color: var(--text);
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--accent);
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #283b33;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Standard Animations */
+        @keyframes graze {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(4px) rotate(2deg); }
+        }
+
+        @keyframes flowerWave {
+            0%, 100% { transform: skewX(0deg); }
+            50% { transform: skewX(-2deg); }
+        }
+
+        @keyframes snortHeadShake {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            10%, 30%, 50% { transform: translateY(-2px) rotate(-1deg); }
+            20%, 40%, 60% { transform: translateY(2px) rotate(1deg); }
+            70% { transform: translateY(-1px) rotate(0deg); }
+            80% { transform: translateY(1px) rotate(0deg); }
+        }
+
+        @keyframes flowerDroop {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            50% { transform: rotate(4deg) translateY(2px); }
+        }
+
+        /* Dynamic Horse Colors via CSS Variables */
+        .horse-body, .horse-legs {
+            fill: #2C3E50; transition: fill 0.5s ease;
+        }
+        .horse-mane, .horse-tail {
+            fill: #E0E6ED; transition: fill 0.5s ease;
+        }
+    </style>
 </head>
-<body class="body-level-high">
-<div class="app-container">
-    <div class="search-box">
-        <div class="location-header">
-            <div class="location-info">
-                <h2 id="location-name">Wittingen</h2>
-                <p id="update-time">Stand: 11:08 Uhr</p>
-            </div>
-            <button class="gps-btn" onclick="getLocation()">GPS</button>
+<body class="body-level-low">
+
+    <div class="container">
+        <header>
+            <h1>Meppy</h1>
+            <div class="timestamp" id="last-update">Lade Daten...</div>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" id="city-input" placeholder="Ort eingeben...">
+            <button id="search-btn">Suchen</button>
+            <button id="refresh-btn">Aktualisieren</button>
+            <button id="gps-btn">GPS</button>
         </div>
-        <div class="input-group">
-            <input type="text" id="city-input" placeholder="Ort eingeben (z. B. Wittingen)..." onkeydown="if(event.key==='Enter') searchLocation()">
-            <button onclick="searchLocation()">Suchen</button>
-        </div>
-    </div>
-    <div class="status-card">
-        <div class="scene-container" id="scene-bg">
-            <div class="sun" id="weather-sun"></div>
-            <div class="cloud cloud1"></div>
-            <div class="cloud cloud2"></div>
-            <div class="landscape">
-                <div class="grass"></div>
-                <!-- Flowers -->
-                <div class="flower f1">
-                    <div class="flower-petals"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div></div>
-                    <div class="flower-center"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div>
-                    <div class="flower-stem"></div>
-                </div>
-                <div class="flower f2">
-                    <div class="flower-petals"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div></div>
-                    <div class="flower-center"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div>
-                    <div class="flower-stem"></div>
-                </div>
-                <div class="flower f3">
-                    <div class="flower-petals"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div></div>
-                    <div class="flower-center"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div>
-                    <div class="flower-stem"></div>
-                </div>
-                <div class="flower f4">
-                    <div class="flower-petals"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div></div>
-                    <div class="flower-center"><div class="face"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div></div>
-                    <div class="flower-stem"></div>
-                </div>
+
+        <div class="visual-card">
+            <div class="loading-overlay" id="loading-overlay">
+                <div class="spinner"></div>
             </div>
-            <!-- Horse SVG Container -->
-            <div class="horse-wrapper">
-                <svg class="horse-svg" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Tail Group -->
-                    <g class="tail-group" transform="translate(150, 60)">
-                        <path d="M 0 0 Q 30 20 50 60 Q 20 40 -10 30 Z" fill="#E0E6ED"/>
-                        <path d="M 10 10 Q 35 25 45 55" stroke="#B0C4DE" stroke-width="4" stroke-linecap="round"/>
-                    </g>
-                    <!-- Back Legs -->
-                    <g class="horse-legs">
-                        <rect x="35" y="90" width="12" height="50" rx="4"/>
-                        <rect x="135" y="90" width="12" height="50" rx="4"/>
-                    </g>
-                    <!-- Body -->
-                    <rect class="horse-body" x="25" y="55" width="130" height="70" rx="35"/>
-                    <!-- Front Legs -->
-                    <g class="horse-legs front-leg-back">
-                        <rect x="55" y="90" width="12" height="50" rx="4"/>
-                    </g>
-                    <g class="horse-legs">
-                        <rect x="145" y="90" width="12" height="50" rx="4"/>
-                    </g>
-                    <!-- Mane Group -->
-                    <g class="mane-lock">
-                        <path d="M 40 45 C 30 35 25 20 35 10 C 25 20 30 35 40 45 Z" fill="#E0E6ED"/>
-                        <path d="M 30 35 Q 20 25 35 15" stroke="#B0C4DE" stroke-width="3" stroke-linecap="round"/>
-                    </g>
-                    <!-- Head & Neck Group -->
-                    <g class="horse-head-group" transform="translate(30, 0)">
+            
+            <div class="badge" id="risk-badge">Fruktan: Niedrig</div>
+
+            <div class="svg-container">
+                <svg viewBox="0 0 500 300" class="horse-svg" id="horse-svg">
+                    <defs>
+                        <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#283b33"/>
+                            <stop offset="100%" stop-color="#141f1a"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Background Ground -->
+                    <rect x="0" y="240" width="500" height="60" fill="url(#grassGrad)"/>
+
+                    <!-- Horse Group -->
+                    <g id="horse-group" style="animation: graze 4s ease-in-out infinite;">
+                        <!-- Back Legs -->
+                        <rect class="horse-legs" x="180" y="160" width="16" height="85" rx="8"/>
+                        <rect class="horse-legs" x="300" y="160" width="16" height="85" rx="8"/>
+                        
+                        <!-- Body -->
+                        <rect class="horse-body" x="140" y="110" width="220" height="90" rx="45"/>
+                        
                         <!-- Neck -->
-                        <path d="M 20 60 L 50 20 L 70 30 L 40 70 Z" fill="#2C3E50" class="horse-body"/>
+                        <path class="horse-body" d="M 320 130 L 370 70 L 400 90 L 330 150 Z" />
+
                         <!-- Head -->
-                        <rect class="horse-body" x="40" y="5" width="55" height="35" rx="15" transform="rotate(-15 40 5)"/>
-                        <!-- Snout -->
-                        <path d="M 85 20 L 105 25 L 100 35 L 80 32 Z" fill="#2C3E50" class="horse-body"/>
-                        <!-- Nostril -->
-                        <circle cx="95" cy="27" r="2" fill="#1A252F"/>
-                        <!-- Eye -->
-                        <ellipse class="horse-eye" cx="65" cy="18" rx="5" ry="5" fill="#1A252F"/>
-                        <!-- Ear -->
-                        <path d="M 50 5 Q 45 -10 52 -12 Q 58 -5 55 5 Z" fill="#2C3E50" class="horse-body"/>
+                        <g id="horse-head">
+                            <ellipse class="horse-body" cx="390" cy="60" rx="35" ry="25" transform="rotate(-15 390 60)"/>
+                            <!-- Eye -->
+                            <circle cx="400" cy="55" r="4" fill="#141f1a"/>
+                            <!-- Nostril -->
+                            <circle id="horse-nostril" cx="415" cy="65" r="3" fill="#141f1a" opacity="0"/>
+                        </g>
+
+                        <!-- Front Legs -->
+                        <rect class="horse-legs" x="170" y="170" width="16" height="80" rx="8"/>
+                        <rect class="horse-legs" x="290" y="170" width="16" height="80" rx="8"/>
+
+                        <!-- Mane -->
+                        <path class="horse-mane" d="M 330 100 Q 310 120 330 140 Z"/>
+                        <path class="horse-mane" d="M 350 80 Q 330 100 350 120 Z"/>
+                        
+                        <!-- Tail -->
+                        <path class="horse-tail" d="M 140 120 Q 110 150 120 200 Q 130 160 150 140 Z"/>
                     </g>
                 </svg>
             </div>
         </div>
+
+        <div class="visual-card">
+            <svg viewBox="0 0 200 150" class="flower-svg" id="flower-svg">
+                <g id="flower-group" style="animation: flowerWave 3s ease-in-out infinite;">
+                    <!-- Stem -->
+                    <path d="M 100 150 Q 100 75 100 30" stroke="#38b764" stroke-width="6" fill="none"/>
+                    
+                    <!-- Leaves -->
+                    <path d="M 100 120 Q 70 100 80 80 Q 100 100 100 120 Z" fill="#38b764"/>
+                    <path d="M 100 110 Q 130 90 120 70 Q 100 90 100 110 Z" fill="#38b764"/>
+                    
+                    <!-- Petals -->
+                    <g id="flower-petals">
+                        <circle cx="100" cy="10" r="15" fill="#f2f6f4"/>
+                        <circle cx="70" cy="20" r="15" fill="#f2f6f4"/>
+                        <circle cx="70" cy="50" r="15" fill="#f2f6f4"/>
+                        <circle cx="100" cy="60" r="15" fill="#f2f6f4"/>
+                        <circle cx="130" cy="50" r="15" fill="#f2f6f4"/>
+                        <circle cx="130" cy="20" r="15" fill="#f2f6f4"/>
+                    </g>
+                    
+                    <!-- Center (Face) -->
+                    <circle cx="100" cy="35" r="18" fill="#e67e22"/>
+                    
+                    <!-- Face Expressions -->
+                    <g id="flower-face">
+                        <!-- Eyes -->
+                        <circle cx="90" cy="30" r="3" fill="#141f1a"/>
+                        <circle cx="110" cy="30" r="3" fill="#141f1a"/>
+                        <!-- Mouth (Happy) -->
+                        <path id="flower-mouth-happy" d="M 90 42 Q 100 50 110 42" stroke="#141f1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <!-- Mouth (Sad) -->
+                        <path id="flower-mouth-sad" d="M 90 46 Q 100 38 110 46" stroke="#141f1a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+
         <div class="status-info">
-            <div class="badge-row">
-                <div class="risk-badge">
-                    <div class="status-dot"></div>
-                    <span id="fruktan-level-text">Fruktan: Hoch</span>
-                </div>
-            </div>
+            <div class="status-title" id="status-title">Optimale Bedingungen</div>
             <div class="status-text">
-                <h3 id="status-title">Hohes Risiko – Weidegang begrenzen</h3>
-                <p id="status-desc">Kühle/frostige Nacht (-2.1 °C) und viel Licht (0 % Sonne) bremsen das Graswachstum – Fruktan reichert sich an.</p>
+                <p id="status-desc">Das Gras produziert wenig Fruktan. Dein Pferd kann entspannt grasen.</p>
             </div>
-            <div class="weather-grid">
-                <div class="weather-card">
-                    <div class="label">Aktuelle Temperatur</div>
-                    <div class="value" id="temp-value">-1.0 °C</div>
-                    <div class="subtext" id="temp-night">Nachttiefstwert: -2.1 °C</div>
-                </div>
-                <div class="weather-card">
-                    <div class="label">Wetterlage & Sonne</div>
-                    <div class="value" id="weather-desc">Nebel</div>
-                    <div class="subtext" id="sun-hours">Bewölkung: 100 %</div>
-                </div>
+        </div>
+
+        <div class="weather-grid">
+            <div class="weather-card">
+                <div class="label">Temperatur</div>
+                <div class="value" id="temp-val">-- °C</div>
+            </div>
+            <div class="weather-card">
+                <div class="label">Sonnenschein (24h)</div>
+                <div class="value" id="sun-val">-- h</div>
             </div>
         </div>
     </div>
-</div>
 
-<script>
-let currentCarbsLevel = 'high';
+    <script>
+        const DEFAULT_LAT = 52.6667;
+        const DEFAULT_LON = 10.7167;
+        const DEFAULT_CITY = 'Wittingen';
 
-async function fetchWeatherData(lat, lon, cityName) {
-    try {
-        const [weatherRes, forecastRes] = await Promise.all([
-            fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m`),
-            fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,shortwave_radiation_sum,sunshine_duration&timezone=Europe/Berlin`)
-        ]);
-        
-        if (!weatherRes.ok || !forecastRes.ok) throw new Error('Wetterdaten konnten nicht geladen werden.');
-        
-        const weatherData = await weatherRes.json();
-        const forecastData = await forecastRes.json();
-        
-        updateUI(weatherData, forecastData, cityName);
-    } catch (error) {
-        console.error(error);
-        alert('Fehler beim Abrufen der Wetterdaten.');
-    }
-}
+        async function fetchWeatherData(lat, lon, cityName) {
+            const overlay = document.getElementById('loading-overlay');
+            overlay.classList.add('active');
+            try {
+                const [weatherRes, sunshineRes] = await Promise.all([
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m`),
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,shortwave_radiation_sum,sunshine_duration&timezone=Europe/Berlin`)
+                ]);
 
-function updateUI(weather, forecast, cityName) {
-    const cur = weather.current;
-    const daily = forecast.daily;
-    
-    document.getElementById('location-name').textContent = cityName;
-    const now = new Date();
-    document.getElementById('update-time').textContent = `Stand: ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} Uhr`;
-    
-    const temp = cur.temperature_2m;
-    document.getElementById('temp-value').textContent = `${temp.toFixed(1)} °C`;
-    
-    const minTemp = daily.temperature_2m_min[0];
-    document.getElementById('temp-night').textContent = `Nachttiefstwert: ${minTemp.toFixed(1)} °C`;
-    
-    const wCode = cur.weather_code;
-    let weatherText = 'Klar';
-    let isSunny = true;
-    if (wCode === 0 || wCode === 1) { weatherText = 'Klar / Sonnig'; isSunny = true; }
-    else if (wCode === 2) { weatherText = 'Leicht bewölkt'; isSunny = true; }
-    else if (wCode === 3) { weatherText = 'Bewölkt'; isSunny = false; }
-    else if (wCode >= 51 && wCode <= 67) { weatherText = 'Regen'; isSunny = false; }
-    else if (wCode >= 71 && wCode <= 77) { weatherText = 'Schnee'; isSunny = false; }
-    else { weatherText = 'Nebel / Trüb'; isSunny = false; }
-    
-    document.getElementById('weather-desc').textContent = weatherText;
-    document.getElementById('sun-hours').textContent = `Bewölkung: ${cur.cloud_cover}%`;
-    
-    const sunEl = document.getElementById('weather-sun');
-    if (isSunny && cur.cloud_cover < 50) {
-        sunEl.classList.remove('hidden');
-    } else {
-        sunEl.classList.add('hidden');
-    }
+                if (!weatherRes.ok || !sunshineRes.ok) throw new Error('Wetterdaten konnten nicht geladen werden.');
 
-    const radiation = daily.shortwave_radiation_sum[0] || 0; // MJ/m²
-    const sunshineHours = (daily.sunshine_duration[0] || 0) / 3600;
-    
-    let riskLevel = 'low';
-    let title = '';
-    let desc = '';
-    
-    if (minTemp < 6 && (sunshineHours > 4 || radiation > 10)) {
-        riskLevel = 'high';
-        title = 'Hohes Risiko – Weidegang begrenzen';
-        desc = `Kühle/frostige Nacht (${minTemp.toFixed(1)} °C) und viel Licht (${sunshineHours.toFixed(0)} Std. Sonne) bremsen das Graswachstum – Fruktan reichert sich an.`;
-    } else if (minTemp < 6 || sunshineHours > 5) {
-        riskLevel = 'mid';
-        title = 'Erhöhtes Risiko – Vorsicht geboten';
-        desc = `Wechselhafte Bedingungen. Das Gras steht unter Stress durch Kälte oder starke Einstrahlung.`;
-    } else {
-        riskLevel = 'low';
-        title = 'Entspannte Weidebedingungen';
-        desc = 'Milde Temperaturen und gedämpfte Sonneneinstrahlung lassen das Gras Energie direkt ins Wachstum umsetzen.';
-    }
-    
-    const body = document.body;
-    body.classList.remove('body-level-low', 'body-level-mid', 'body-level-high');
-    body.classList.add(`body-level-${riskLevel}`);
-    
-    const badgeText = document.getElementById('fruktan-level-text');
-    badgeText.textContent = `Fruktan: ${riskLevel === 'high' ? 'Hoch' : riskLevel === 'mid' ? 'Mittel' : 'Niedrig'}`;
-    
-    document.getElementById('status-title').textContent = title;
-    document.getElementById('status-desc').textContent = desc;
-}
+                const weatherData = await weatherRes.json();
+                const sunshineData = await sunshineRes.json();
 
-async function searchLocation() {
-    const input = document.getElementById('city-input').value.trim();
-    if (!input) return;
-    try {
-        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(input)}&count=1`);
-        const data = await res.json();
-        if (!data.results || data.results.length === 0) {
-            alert('Ort nicht gefunden.');
-            return;
+                updateUI(weatherData, sunshineData, cityName);
+            } catch (error) {
+                console.error(error);
+                alert('Fehler bei der Ortssuche.');
+            } finally {
+                overlay.classList.remove('active');
+            }
         }
-        const loc = data.results[0];
-        fetchWeatherData(loc.latitude, loc.longitude, loc.name);
-    } catch {
-        alert('Fehler bei der Ortssuche.');
-    }
-}
 
-function getLocation() {
-    if (!navigator.geolocation) {
-        alert('Geolocation wird von deinem Gerät nicht unterstützt.');
-        return;
-    }
-    navigator.geolocation.getCurrentPosition(
-        (pos) => {
-            fetchWeatherData(pos.coords.latitude, pos.coords.longitude, 'Aktueller Standort');
-        },
-        () => {
-            alert('Standort konnte nicht ermittelt werden.');
+        function updateUI(weather, sunshine, cityName) {
+            const cur = weather.current;
+            const daily = sunshine.daily;
+
+            const temp = cur.temperature_2m;
+            const sunSeconds = daily.sunshine_duration[0] || 0;
+            const sunHours = (sunSeconds / 3600).toFixed(1);
+
+            document.getElementById('temp-val').innerText = `${temp} °C`;
+            document.getElementById('sun-val').innerText = `${sunHours} h`;
+            document.getElementById('last-update').innerText = `Stand: ${new Date().toLocaleTimeString('de-DE', {hour: '2-digit', minute:'2-digit'})} Uhr (${cityName})`;
+
+            const isColdNight = daily.temperature_2m_min[0] < 6;
+            const isSunny = sunHours > 5;
+            const isHighRisk = isColdNight && isSunny;
+
+            const bodyEl = document.body;
+            const badge = document.getElementById('risk-badge');
+            const title = document.getElementById('status-title');
+            const desc = document.getElementById('status-desc');
+            const horseGroup = document.getElementById('horse-group');
+            const horseHead = document.getElementById('horse-head');
+            const horseNostril = document.getElementById('horse-nostril');
+            const flowerGroup = document.getElementById('flower-group');
+            const flowerMouthHappy = document.getElementById('flower-mouth-happy');
+            const flowerMouthSad = document.getElementById('flower-mouth-sad');
+
+            if (isHighRisk) {
+                bodyEl.className = 'body-level-high';
+                badge.innerText = 'Fruktan: Hoch';
+                title.innerText = 'Erhöhtes Fruktanrisiko!';
+                desc.innerText = 'Durch sonniges Wetter bei kühlen Temperaturen steigt der Fruktangehalt im Gras stark an.';
+
+                horseGroup.style.animation = 'snortHeadShake 2s ease-in-out infinite';
+                horseNostril.style.opacity = '1';
+                flowerGroup.style.animation = 'flowerDroop 3s ease-in-out infinite';
+                flowerMouthHappy.style.opacity = '0';
+                flowerMouthSad.style.opacity = '1';
+            } else {
+                bodyEl.className = 'body-level-low';
+                badge.innerText = 'Fruktan: Niedrig';
+                title.innerText = 'Optimale Bedingungen';
+                desc.innerText = 'Das Gras produziert wenig Fruktan. Dein Pferd kann entspannt grasen.';
+
+                horseGroup.style.animation = 'graze 4s ease-in-out infinite';
+                horseNostril.style.opacity = '0';
+                flowerGroup.style.animation = 'flowerWave 3s ease-in-out infinite';
+                flowerMouthHappy.style.opacity = '1';
+                flowerMouthSad.style.opacity = '0';
+            }
         }
-    );
-}
 
-// Initial default location
-fetchWeatherData(52.6667, 10.7167, 'Wittingen');
-</script>
+        async function searchCity() {
+            const input = document.getElementById('city-input').value.trim();
+            if(!input) return;
+
+            const overlay = document.getElementById('loading-overlay');
+            overlay.classList.add('active');
+
+            try {
+                const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(input)}&count=1&language=de&format=json`);
+                const data = await res.json();
+
+                if(!data.results || data.results.length === 0) {
+                    alert('Stadt nicht gefunden.');
+                    return;
+                }
+                const loc = data.results[0];
+                fetchWeatherData(loc.latitude, loc.longitude, loc.name);
+            } catch(e) {
+                alert('Fehler bei der Ortssuche.');
+            } finally {
+                overlay.classList.remove('active');
+            }
+        }
+
+        function getLocation() {
+            if(!navigator.geolocation) {
+                alert('GPS wird von diesem Browser nicht unterstützt.');
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    fetchWeatherData(lat, lon, 'GPS-Standort');
+                },
+                () => {
+                    alert('Standort konnte nicht ermittelt werden.');
+                }
+            );
+        }
+
+        document.getElementById('search-btn').addEventListener('click', searchCity);
+        document.getElementById('refresh-btn').addEventListener('click', () => {
+            fetchWeatherData(DEFAULT_LAT, DEFAULT_LON, DEFAULT_CITY);
+        });
+        document.getElementById('gps-btn').addEventListener('click', getLocation);
+
+        fetchWeatherData(52.6667, 10.7167, 'Wittingen');
+    </script>
 </body>
 </html>
