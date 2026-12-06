@@ -1,8 +1,14 @@
+<!--
+  Meppy-App · Fruktan & Wetter
+  Copyright (c) 2026 Rocco Campagna. Alle Rechte vorbehalten.
+-->
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="author" content="Rocco Campagna" />
+  <meta name="copyright" content="Copyright (c) 2026 Rocco Campagna" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Meppy-App" />
@@ -731,8 +737,15 @@
       font-size: 0.74rem;
       color: var(--muted);
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
       padding: 0 6px;
+    }
+
+    .copyright-line {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
     }
   </style>
 </head>
@@ -1053,11 +1066,13 @@
     </section>
 
     <p class="disclaimer">
+      <span class="copyright-line">© 2026 Rocco Campagna · Meppy-App · Alle Rechte vorbehalten.</span>
       Hinweis: Wetterbasierte Orientierungshilfe – ersetzt keine Beurteilung von Grasart, Weidezustand oder individueller Pferdeempfindlichkeit.
     </p>
   </main>
 
   <script>
+    /* Copyright (c) 2026 Rocco Campagna - Alle Rechte vorbehalten */
     const STORAGE_KEY = "meppy_fruktan_30m_v1";
     const NOTE_KEY = "meppy_stall_note_v1";
     const TIMER_KEY = "meppy_pasture_timer_v1";
