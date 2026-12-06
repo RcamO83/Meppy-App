@@ -99,6 +99,7 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .btn-group {
@@ -461,6 +462,7 @@
       font-size: 0.76rem;
       color: var(--muted);
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .info-card {
@@ -517,6 +519,12 @@
       font-size: 0.78rem;
       color: var(--muted);
       line-height: 1.42;
+    }
+
+    .fact-text {
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.45;
     }
 
     .ride-thumb-row {
@@ -755,7 +763,10 @@
       <div class="location-row">
         <div>
           <div class="location-title">📍 <span id="location-name">Wittingen</span></div>
-          <div class="timestamp" id="timestamp">Lade Wetterdaten…</div>
+          <div class="timestamp">
+            <span id="timestamp">Lade Wetterdaten…</span>
+            <span id="place-clock"> · Ortszeit: --:--:-- Uhr</span>
+          </div>
         </div>
         <div class="btn-group">
           <button type="button" id="share-btn" title="Link teilen oder kopieren">Teilen</button>
@@ -983,10 +994,18 @@
         <div class="weather-sub" id="humidity-now">Luftfeuchte: -- %</div>
       </div>
       <div class="weather-box">
-        <div class="weather-label">Wind</div>
+        <div class="weather-label">Wind &amp; Ortszeit</div>
         <div class="weather-value" id="wind-now">-- km/h</div>
-        <div class="weather-sub" id="day-phase">Uhrzeit: --</div>
+        <div class="weather-sub" id="day-phase">Ortszeit: --:-- Uhr</div>
       </div>
+    </section>
+
+    <section class="info-card">
+      <div class="info-head">
+        <span class="info-title">💡 Wusstest du schon?</span>
+        <button type="button" id="next-fact-btn" style="padding: 3px 9px; font-size: 0.74rem;">Nächster Fakt ↻</button>
+      </div>
+      <div class="fact-text" id="horse-fact-text">Lade Pferdewissen…</div>
     </section>
 
     <section class="info-card">
@@ -1083,6 +1102,64 @@
       trail: { lat: 52.695, lon: 10.79, name: "Ausreitgebiet" }
     };
 
+    const HORSE_FACTS = [
+      "Wusstest du, dass Pferde nicht erbrechen können? Ein starker Schließmuskel am Mageneingang verhindert das – deshalb sind Koliken und verdorbenes Futter so gefährlich.",
+      "Wusstest du, dass der Huf wie eine Blutpumpe wirkt? Beim Auftreten weitet sich die Hufkapsel und unterstützt das Herz beim Rücktransport des Blutes aus den Beinen.",
+      "Wusstest du, dass der Strahl im Huf als Stoßdämpfer arbeitet? Bei jedem Schritt federt er Stöße ab und sorgt für Grip auf weichem oder unebenem Untergrund.",
+      "Wusstest du, dass Pferde im Stehen dösen, aber zum Träumen liegen müssen? Dank der Spannsäge in den Beinen stehen sie ermüdungsfrei, brauchen für den REM-Tiefschlaf aber die Seitenlage.",
+      "Wusstest du, dass Pferde einen fast 350-Grad-Rundumblick haben? Nur direkt vor der Nase und unmittelbar hinter der Kruppe liegt ein blinder Fleck.",
+      "Wusstest du, dass Pferde Farben sehen können, aber anders als wir? Gelb-, Blau- und Grüntöne erkennen sie gut, während Rot eher gedämpft wirkt.",
+      "Wusstest du, dass Pferde in der Dämmerung oft besser sehen als wir? Ihr Augenhintergrund besitzt ein Tapetum lucidum, das einfallendes Licht reflektiert.",
+      "Wusstest du, dass Pferdeohren sich unabhängig voneinander um bis zu 180 Grad drehen können? So orten sie Geräusche, ohne den Kopf zu bewegen.",
+      "Wusstest du, dass Pferde durch die Nüstern atmen und nicht durch das Maul? Eine reguläre Maul- oder Nasenatmung wie beim Menschen gibt es nicht.",
+      "Wusstest du, dass Pferdezähne über viele Jahre nachschieben? Durch den Abrieb beim Kauen wachsen sie langsam nach – regelmäßige Zahnkontrollen sind darum wichtig.",
+      "Wusstest du, dass Pferde auch mit den Lippen und dem Maul sehr fein tasten können? Die Tasthaare an Maul und Augen helfen ihnen, Futter und Umgebung einzuschätzen.",
+      "Wusstest du, dass Pferde einen extrem feinen Geruchssinn haben? Sie riechen andere Pferde, Menschen, Futterveränderungen und Stimmungen oft schon auf Distanz.",
+      "Wusstest du, dass Pferde unseren Herzschlag und unsere Körperspannung fein wahrnehmen? Ruhige Atmung hilft ihnen beim Einordnen neuer Situationen.",
+      "Wusstest du, dass Fellfarben und Genetik spannend zusammenhängen können? Manche Farbvarianten bringen eigene Besonderheiten bei Haut, Sonne oder Gesundheit mit.",
+      "Wusstest du, dass Pferde nur beim Kauen Speichel produzieren? Der Speichel puffert die ständig gebildete Magensäure ab.",
+      "Wusstest du, dass Pferde keine Gallenblase haben? Die Galle fließt dauerhaft in kleinen Mengen in den Dünndarm – viele kleine Raufutterportionen sind ideal.",
+      "Wusstest du, dass der Pferdemagen im Verhältnis zum Körper ziemlich klein ist? Er fasst meist nur rund 10 bis 15 Liter und leert sich entsprechend schnell.",
+      "Wusstest du, dass im Dickdarm Milliarden Mikroorganismen für die Faserverdauung arbeiten? Plötzliche Futterwechsel bringen diese Flora schnell aus dem Takt.",
+      "Wusstest du, dass Winterheu deutlich weniger Wasser enthält als frisches Gras? Frisches Gras hat oft 70–80 % Wasser, Heu meist nur 10–15 %.",
+      "Wusstest du, dass Pferde bei Frost oft weniger trinken, wenn das Wasser eiskalt ist? Frostfreies, gut zugängliches Wasser hilft gegen Verstopfungskoliken.",
+      "Wusstest du, dass manche Pferde warmes Wasser oder Mash bei Kälte lieber trinken? Das kann helfen, die Trinkmenge bei Frost hochzuhalten.",
+      "Wusstest du, dass getrocknete Giftpflanzen im Heu nicht automatisch ungefährlich sind? Manche Gifte bleiben erhalten, andere bauen sich beim Trocknen ab.",
+      "Wusstest du, dass Pferde vor allem ein Kaubedürfnis haben? Raufutter sorgt für Beschäftigung, Speichelfluss und eine gesunde Verdauung.",
+      "Wusstest du, dass zu lange Fresspausen den Magen belasten können? Kontinuierliches Raufutterangebot schützt die Magenschleimhaut.",
+      "Wusstest du, dass sonnige Frosttage im Gras besonders viel Fruktan anreichern können? Die Sonne bildet Zucker, während Kälte das Wachstum bremst.",
+      "Wusstest du, dass auch gestresstes Gras bei Trockenheit mehr Zucker einlagern kann? Wenn das Wachstum stockt, staut sich der Zucker im Halm.",
+      "Wusstest du, dass die Wohlfühltemperatur vieler Pferde deutlich niedriger liegt als unsere? Mit trockenem Winterfell kommen viele bei Kälte bestens klar.",
+      "Wusstest du, dass Nässe plus Wind für Pferde deutlich unangenehmer ist als trockene Kälte? Feuchtigkeit nimmt dem Fell die isolierende Luftschicht.",
+      "Wusstest du, dass eine Decke bei unpassender Dicke eher schaden als nützen kann? Zu viel Wärme lässt Pferde schwitzen, was beim Auskühlen problematisch wird.",
+      "Wusstest du, dass abgefressene oder extrem kurze Weiden oft tückisch sind? In unteren Halmbereichen und bei gestresstem Gras kann der Zuckergehalt hoch sein.",
+      "Wusstest du, dass plötzliche Wetterumschwünge manchen Pferden auf Kreislauf und Verdauung schlagen? Gerade beim Wechsel zwischen mild und frostig lohnt sich ein genauer Blick.",
+      "Wusstest du, dass verschiedene Insekten ganz eigene Wetterfenster bevorzugen? Bremsen mögen schwüle Wärme, Gnitzen eher Dämmerung und Windstille.",
+      "Wusstest du, dass Pferde als Fluchttiere auf kleinste Veränderungen achten? Neue Schatten oder raschelnde Zweige fallen ihnen sofort auf.",
+      "Wusstest du, dass in einer Herde meist das erfahrenste Tier führt? Oft übernimmt ein souveränes, aufmerksames Pferd die Orientierung.",
+      "Wusstest du, dass gegenseitiges Kraulen in der Herde Stress abbaut? Das Knabbern an Mähnenkamm und Widerrist senkt oft die Herzfrequenz.",
+      "Wusstest du, dass Pferde ein starkes Orts- und Situationsgedächtnis haben? Wege, Höfe und Erfahrungen merken sie sich oft über lange Zeit.",
+      "Wusstest du, dass Pferde auch untereinander feine Rangordnungen über Körpersprache regeln? Meist reichen schon Blicke, Ohrenspiel oder ein leichtes Verlegen des Gewichts.",
+      "Wusstest du, dass Langeweile auf Paddock oder Weide schneller zu Unfug führt als gedacht? Struktur und Beschäftigung helfen, gerade in ruhigeren Zeiten.",
+      "Wusstest du, dass Jungpferde im Wachstum körperlich und mental schnell ermüden? Kurze, klare Einheiten mit Pausen helfen beim Verarbeiten.",
+      "Wusstest du, dass Schrittarbeit im Gelände viel mehr ist als nur Aufwärmen? Sie schult Gleichgewicht, Trittsicherheit und Konzentration.",
+      "Wusstest du, dass Pferde über Körperhaltung, Ohren und Schweif ständig kommunizieren? Ein lockerer Hals und ein weiches Auge zeigen Losgelassenheit.",
+      "Wusstest du, dass ein abgesenkter Hals und ein weiches Kauen oft ein Zeichen von Entspannung sind? Viele Pferde lösen sich so nach konzentrierter Arbeit.",
+      "Wusstest du, dass ein gleichmäßiger Grundrhythmus vielen Pferden Sicherheit gibt? Besonders im Gelände hilft ein ruhiges, konstantes Tempo.",
+      "Wusstest du, dass eine ruhige Stimme und ein tiefes Ausatmen oft ansteckend wirken? Pferde spüren die innere Ruhe ihres Menschen sehr deutlich.",
+      "Wusstest du, dass jedes Pferd seinen eigenen Charakter hat? Vom neugierigen Entdecker bis zum vorsichtigen Beobachter tickt jedes Pferd anders.",
+      "Wusstest du, dass Pferde beim Wälzen nicht nur Fellpflege betreiben? Es hilft auch beim Lösen von Verspannungen und beim Abstreifen von Schmutz oder Insekten.",
+      "Wusstest du, dass der Schweif für Pferde mehr ist als nur ein Fliegenwedel? Er zeigt auch Stimmung, Anspannung und Gleichgewicht an.",
+      "Wusstest du, dass Pferde in unbekanntem Gelände oft erst sichern, bevor sie entspannt gehen? Ein kurzer Moment zum Gucken spart oft spätere Schreckreaktionen.",
+      "Wusstest du, dass klare, faire Regeln für Pferde Sicherheit bedeuten? Verlässlichkeit schafft Vertrauen – besonders bei jungen oder unsicheren Pferden.",
+      "Wusstest du, dass Übergänge zwischen Gangarten und Tempi für das Gleichgewicht Gold wert sind? Sie schulen Durchlässigkeit und Aufmerksamkeit, ohne zu ermüden.",
+      "Wusstest du, dass viele Pferde nach der Arbeit erst einmal schnauben? Dieses Schnauben ist oft ein gutes Zeichen für ein freieres Atem- und Körpergefühl.",
+      "Wusstest du, dass ein gründliches Putzen nach dem Reiten auch ein Gesundheits-Check ist? Scheuerstellen, Wärme, kleine Kratzer oder Zecken fallen dabei sofort auf.",
+      "Wusstest du, dass Pferde beim Fressen von Gras seitlich mit den Backenzähnen mahlen? Dadurch wird das Futter gut zerkleinert und mit Speichel vermischt.",
+      "Wusstest du, dass auch ältere Pferde mit guter Zahnpflege und passendem Raufutter noch lange fit bleiben können? Aufmerksame Beobachtung von Futteraufnahme und Kondition zahlt sich aus.",
+      "Wusstest du, dass der beste Ratgeber am Pferd oft ein waches Auge und gesunder Menschenverstand sind? Jedes Pferd zeigt im Alltag, was ihm guttut und wo es Unterstützung braucht."
+    ];
+
     const HORSE_PLANTS = [
       { name: "Eibe", months: [1,2,3,4,5,6,7,8,9,10,11,12], risk: "extreme", riskLabel: "Extrem", symptoms: "Unruhe, Zittern, Taumeln, Pulsabfall, Atemnot, Kreislaufversagen" },
       { name: "Bergahorn (Samen / Keimlinge)", months: [1,2,3,4,5,9,10,11,12], risk: "extreme", riskLabel: "Extrem", symptoms: "Muskelschwäche, steifer Gang, Zittern, Schwitzen, dunkler Urin, Festliegen" },
@@ -1114,8 +1191,11 @@
     const MONTH_NAMES = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
     let currentCoords = { ...PRESETS.wittingen };
+    let currentTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin";
     let trendChart = null;
+    let lastFactIndex = -1;
     let lastBlanketAdvice = "Wird anhand der aktuellen Wetterdaten berechnet…";
+    let lastDayPhaseLabel = "Tag";
     let lastWeatherFlags = {
       isNight: false,
       isTwilight: false,
@@ -1147,6 +1227,68 @@
       }
     };
 
+    function getPlaceTimeParts(tz) {
+      const now = new Date();
+      try {
+        const parts = new Intl.DateTimeFormat("de-DE", {
+          timeZone: tz,
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).formatToParts(now);
+
+        const map = {};
+        for (const p of parts) {
+          if (p.type !== "literal") map[p.type] = p.value;
+        }
+        const hourNum = parseInt(map.hour, 10) % 24;
+        const monthNum = parseInt(map.month, 10);
+        return {
+          hhmm: `${String(hourNum).padStart(2, "0")}:${map.minute}`,
+          hhmmss: `${String(hourNum).padStart(2, "0")}:${map.minute}:${map.second}`,
+          hour: hourNum,
+          month: monthNum
+        };
+      } catch (e) {
+        return {
+          hhmm: now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
+          hhmmss: now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          hour: now.getHours(),
+          month: now.getMonth() + 1
+        };
+      }
+    }
+
+    function updatePlaceClock() {
+      const info = getPlaceTimeParts(currentTimezone);
+      const clockEl = document.getElementById("place-clock");
+      if (clockEl) {
+        clockEl.textContent = ` · Ortszeit: ${info.hhmmss} Uhr`;
+      }
+      const phaseEl = document.getElementById("day-phase");
+      if (phaseEl) {
+        phaseEl.textContent = `Ortszeit: ${info.hhmm} Uhr · ${lastDayPhaseLabel}`;
+      }
+    }
+
+    setInterval(updatePlaceClock, 1000);
+    updatePlaceClock();
+
+    function showRandomFact() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * HORSE_FACTS.length);
+      } while (idx === lastFactIndex && HORSE_FACTS.length > 1);
+      lastFactIndex = idx;
+      document.getElementById("horse-fact-text").textContent = HORSE_FACTS[idx];
+    }
+
+    document.getElementById("next-fact-btn").addEventListener("click", showRandomFact);
+
     function weatherCodeToText(code) {
       if (code === 0) return "Klar";
       if ([1, 2].includes(code)) return "Heiter / leicht bewölkt";
@@ -1156,12 +1298,6 @@
       if ([71, 73, 75, 77, 85, 86].includes(code)) return "Schnee / Frost";
       if ([95, 96, 99].includes(code)) return "Gewitter";
       return "Wechselhaft";
-    }
-
-    function formatDayPhase(isNight, isTwilight, now) {
-      const timeStr = now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-      const phase = isNight ? "Nacht" : isTwilight ? "Dämmerung" : "Tag";
-      return `Uhrzeit: ${timeStr} Uhr · ${phase}`;
     }
 
     function evaluateRideRecommendation({ tempNow, precip, wind, weatherCode, month }) {
@@ -1309,32 +1445,31 @@
       document.getElementById("wind-ground-note").textContent = `${troughText} ${groundText} ${windText}`;
     }
 
-    function renderHourly(hourly) {
+    function renderHourly(hourly, currentIsoTime) {
       const strip = document.getElementById("hourly-strip");
       if (!hourly || !Array.isArray(hourly.time) || !hourly.temperature_2m) {
         strip.innerHTML = "";
         return;
       }
 
-      const now = Date.now();
+      const startHourPrefix = currentIsoTime ? currentIsoTime.slice(0, 13) : "";
+      let startIndex = hourly.time.findIndex((t) => t.slice(0, 13) >= startHourPrefix);
+      if (startIndex < 0) startIndex = 0;
+
       const cards = [];
-      for (let i = 0; i < hourly.time.length && cards.length < 4; i++) {
-        const tMs = new Date(hourly.time[i]).getTime();
-        if (tMs >= now - 15 * 60 * 1000) {
-          const d = new Date(tMs);
-          const hhmm = d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-          const temp = Number(hourly.temperature_2m[i]).toFixed(0);
-          const p = Number(hourly.precipitation && hourly.precipitation[i] ? hourly.precipitation[i] : 0);
-          const w = Math.round(Number(hourly.wind_speed_10m && hourly.wind_speed_10m[i] ? hourly.wind_speed_10m[i] : 0));
-          const sub = p >= 0.2 ? `${p.toFixed(1)} mm` : `${w} km/h`;
-          cards.push(`
-            <div class="hour-box">
-              <span class="hour-time">${hhmm}</span>
-              <span class="hour-temp">${temp} °C</span>
-              <span class="hour-sub">${sub}</span>
-            </div>
-          `);
-        }
+      for (let i = startIndex; i < hourly.time.length && cards.length < 4; i++) {
+        const hhmm = hourly.time[i].slice(11, 16);
+        const temp = Number(hourly.temperature_2m[i]).toFixed(0);
+        const p = Number(hourly.precipitation && hourly.precipitation[i] ? hourly.precipitation[i] : 0);
+        const w = Math.round(Number(hourly.wind_speed_10m && hourly.wind_speed_10m[i] ? hourly.wind_speed_10m[i] : 0));
+        const sub = p >= 0.2 ? `${p.toFixed(1)} mm` : `${w} km/h`;
+        cards.push(`
+          <div class="hour-box">
+            <span class="hour-time">${hhmm}</span>
+            <span class="hour-temp">${temp} °C</span>
+            <span class="hour-sub">${sub}</span>
+          </div>
+        `);
       }
       strip.innerHTML = cards.join("");
     }
@@ -1692,7 +1827,7 @@
 
       const labels = points.map((p) => {
         const d = new Date(p.bucket);
-        return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+        return d.toLocaleTimeString("de-DE", { timeZone: currentTimezone, hour: "2-digit", minute: "2-digit" });
       });
       const values = points.map((p) => p.score);
       const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#38b764";
@@ -1857,6 +1992,10 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
+        if (data.timezone) {
+          currentTimezone = data.timezone;
+        }
+
         const cur = data.current;
         const tempNow = cur.temperature_2m;
         const todayIdx = data.daily.temperature_2m_min.length - 1;
@@ -1870,11 +2009,13 @@
         const precip = cur.precipitation;
         const humidity = cur.relative_humidity_2m;
         const wind = cur.wind_speed_10m;
-        const now = new Date();
-        const month = now.getMonth() + 1;
-        const hour = now.getHours();
+
+        const placeTime = getPlaceTimeParts(currentTimezone);
+        const month = placeTime.month;
+        const hour = placeTime.hour;
         const isNight = cur.is_day === 0 || hour >= 17 || hour < 7;
         const isTwilight = !isNight && ((hour >= 7 && hour < 9) || (hour >= 16 && hour < 17));
+        lastDayPhaseLabel = isNight ? "Nacht" : isTwilight ? "Dämmerung" : "Tag";
 
         document.getElementById("location-name").textContent = currentCoords.name;
         document.getElementById("temp-now").textContent = `${tempNow.toFixed(1)} °C`;
@@ -1884,7 +2025,7 @@
         document.getElementById("precip-now").textContent = `${precip.toFixed(1)} mm`;
         document.getElementById("humidity-now").textContent = `Luftfeuchte: ${humidity} %`;
         document.getElementById("wind-now").textContent = `${Math.round(wind)} km/h`;
-        document.getElementById("day-phase").textContent = formatDayPhase(isNight, isTwilight, now);
+        updatePlaceClock();
 
         const result = evaluateFructan({
           lat: currentCoords.lat,
@@ -1933,7 +2074,7 @@
         }));
         renderSeasonalPlants(month);
 
-        renderHourly(data.hourly);
+        renderHourly(data.hourly, cur.time);
         renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind });
 
         const colicData = evaluateColicWeather({
@@ -1959,7 +2100,7 @@
         const points = record30Min(currentCoords, result.score, result.level);
         renderChart(points, currentCoords.name);
 
-        ts.textContent = `Stand: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
+        ts.textContent = `Stand: ${placeTime.hhmm} Uhr`;
       } catch (err) {
         ts.textContent = `Fehler beim Laden (${err && err.message ? err.message : "Netzwerk/Code"}).`;
       }
@@ -2009,6 +2150,7 @@
       }
     });
 
+    showRandomFact();
     renderSeasonalPlants(new Date().getMonth() + 1);
     loadWeather();
     setInterval(loadWeather, STEP_MS);
