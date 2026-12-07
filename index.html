@@ -592,6 +592,103 @@
       line-height: 1.42;
     }
 
+    /* Kolik-Symptome & Risiko-Check */
+    .colic-check-box {
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .colic-check-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .colic-check-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .colic-sublabel {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .colic-symptom-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .colic-chip {
+      font-size: 0.72rem;
+      padding: 5px 8px;
+      background: #17231e;
+      border: 1px solid #2c4037;
+      border-radius: 9px;
+      color: var(--text);
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .colic-chip.selected-red {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .colic-chip.selected-yellow {
+      background: rgba(234, 179, 8, 0.2);
+      border-color: #eab308;
+      color: #fde047;
+    }
+
+    .colic-action-banner {
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      border: 1px solid #2c4037;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .colic-action-banner.verdict-red {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fee2e2;
+    }
+
+    .colic-action-banner.verdict-yellow {
+      background: rgba(234, 179, 8, 0.14);
+      border-color: rgba(234, 179, 8, 0.55);
+      color: #fef9c3;
+    }
+
+    .colic-action-banner.verdict-green {
+      background: rgba(56, 183, 100, 0.12);
+      border-color: rgba(56, 183, 100, 0.45);
+      color: #dcfce7;
+    }
+
+    .colic-action-title {
+      font-weight: 800;
+      font-size: 0.83rem;
+      margin-bottom: 3px;
+      display: block;
+    }
+
     .fact-text {
       font-size: 0.83rem;
       color: var(--text);
@@ -716,15 +813,41 @@
       margin-bottom: 1px;
     }
 
-    /* Bodenarbeit & Longieren */
+    /* Bodenarbeit & Longieren (30 Übungen + Filter) */
+    .gw-cat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .gw-cat-btn {
+      font-size: 0.71rem;
+      padding: 4px 8px;
+      background: #101915;
+      border-radius: 999px;
+    }
+
+    .gw-random-btn {
+      font-size: 0.71rem;
+      padding: 4px 9px;
+      background: #1e3128;
+      border-color: var(--accent);
+      color: var(--accent);
+      margin-left: auto;
+    }
+
     .gw-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
+      max-height: 132px;
+      overflow-y: auto;
+      padding-right: 2px;
     }
 
     .gw-tab-btn {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       padding: 5px 8px;
       background: #101915;
     }
@@ -852,20 +975,22 @@
       color: var(--text);
     }
 
-    .plant-list {
+    .plant-list,
+    .disease-list {
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .plant-item {
+    .plant-item,
+    .disease-item {
       background: #101915;
       border: 1px solid #2c4037;
       border-radius: 12px;
       padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .plant-item.risk-extreme {
@@ -876,7 +1001,8 @@
       border-color: rgba(234, 179, 8, 0.55);
     }
 
-    .plant-top {
+    .plant-top,
+    .disease-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -908,10 +1034,47 @@
       color: #86efac;
     }
 
-    .plant-sym {
+    .pill-vax-yes {
+      background: rgba(56, 183, 100, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(56, 183, 100, 0.45);
+    }
+
+    .pill-vax-no {
+      background: rgba(158, 178, 168, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(158, 178, 168, 0.3);
+    }
+
+    .plant-sym,
+    .disease-desc {
       font-size: 0.74rem;
       color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .disease-protect {
+      font-size: 0.73rem;
+      color: var(--text);
       line-height: 1.35;
+    }
+
+    .disease-protect strong {
+      color: var(--accent);
+    }
+
+    .core-vax-banner {
+      background: rgba(56, 183, 100, 0.1);
+      border: 1px solid rgba(56, 183, 100, 0.38);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .core-vax-banner strong {
+      color: #86efac;
     }
 
     .hourly-strip {
@@ -1414,9 +1577,10 @@
           <span class="chevron">▾</span>
           <span class="info-title">🎯 Bodenarbeit &amp; Longieren</span>
         </div>
-        <span class="info-badge state-low" id="gw-count-badge">9 Übungen</span>
+        <span class="info-badge state-low" id="gw-count-badge">30 Übungen</span>
       </div>
       <div class="card-body">
+        <div class="gw-cat-row" id="gw-cat-row"></div>
         <div class="gw-tabs" id="gw-tabs"></div>
         <div class="gw-card" id="gw-detail"></div>
       </div>
@@ -1446,6 +1610,21 @@
       </div>
       <div class="card-body">
         <div class="info-note" id="colic-note">Prüft Temperatursprünge, trockenen Frost und schwüle Kreislaufbelastung.</div>
+
+        <div class="colic-check-box">
+          <div class="colic-check-top">
+            <span class="colic-check-title">🔍 Kolik-Symptome &amp; Risiko-Check (anklicken)</span>
+            <button type="button" onclick="clearColicSelections()" style="padding: 3px 8px; font-size: 0.71rem;">Auswahl leeren</button>
+          </div>
+
+          <div class="colic-sublabel">Starke Schmerz- / Notfallzeichen</div>
+          <div class="colic-symptom-grid" id="colic-red-chips"></div>
+
+          <div class="colic-sublabel">Frühe Verhaltenszeichen &amp; Kolik-Gefahr</div>
+          <div class="colic-symptom-grid" id="colic-yellow-chips"></div>
+
+          <div class="colic-action-banner verdict-green" id="colic-action-banner"></div>
+        </div>
       </div>
     </section>
 
@@ -1453,13 +1632,20 @@
       <div class="collapsible-head" onclick="toggleSection('pests')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">🦟 Plagegeister &amp; Parasiten-Trend</span>
+          <span class="info-title">🦟 Plagegeister, Krankheiten &amp; Impfschutz</span>
         </div>
         <span class="info-badge" id="pest-overall">Lade…</span>
       </div>
       <div class="card-body">
         <div class="pest-list" id="pest-tags"></div>
         <div class="info-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
+
+        <div class="colic-sublabel" style="margin-top: 2px;">Übertragene Krankheiten &amp; Impf-Check</div>
+        <div class="disease-list" id="pest-disease-list"></div>
+
+        <div class="core-vax-banner">
+          <strong>💉 Pferdesachkunde Core-Impfungen (StIKo Vet):</strong> Unabhängig von Insekten zählen <strong>Tetanus</strong> (Wundstarrkrampf), <strong>Equine Influenza</strong> und <strong>Equine Herpesviren (EHV)</strong> zum Basis-Impfschutz – kleinste Weide- oder Stallverletzungen reichen für Tetanus aus.
+        </div>
       </div>
     </section>
 
@@ -1574,9 +1760,80 @@
     const TIMER_KEY = "meppy_pasture_timer_v1";
     const COLLAPSE_KEY = "meppy_collapsed_sections_v1";
     const PROFILE_KEY = "meppy_horse_profile_v1";
-    const GW_KEY = "meppy_groundwork_tab_v1";
+    const GW_KEY = "meppy_groundwork_tab_v2";
+    const GW_CAT_KEY = "meppy_groundwork_cat_v1";
     const HAY_KEY = "meppy_hay_calc_v1";
+    const COLIC_KEY = "meppy_colic_check_v1";
     const STEP_MS = 30 * 60 * 1000;
+
+    const COLIC_RED_SIGNS = [
+      { id: "rolling", label: "🌀 Starkes Wälzen / Hinwerfen" },
+      { id: "kicking", label: "🦵 Scharren / Schlagen gegen Bauch" },
+      { id: "updown", label: "↕️ Ständiges Aufstehen & Hinlegen" },
+      { id: "sweat", label: "💦 Schweißausbruch / Kreislauf / Puls" },
+      { id: "apathy", label: "😶 Teilnahmslosigkeit / Apathie" },
+      { id: "no_manure", label: "🚫 Kein Kotabsatz / Pressen" }
+    ];
+
+    const COLIC_YELLOW_SIGNS = [
+      { id: "restless", label: "🚶 Unruhe / Hin- & Hertreten" },
+      { id: "flank_look", label: "👀 Umschauen zu Flanke / Bauch" },
+      { id: "flehmen", label: "🐴 Flehmen / Lippe hochziehen" },
+      { id: "off_feed", label: "🍽️ Futter verweigert / weniger getrunken" },
+      { id: "lying_odd", label: "🛌 Unruhiges Liegen ohne Entspannung" },
+      { id: "risk_trigger", label: "❄️ Futterwechsel / Frost / lange Pause" }
+    ];
+
+    const PEST_DISEASES = [
+      {
+        pest: "🦟 Stechmücken (v. a. Culex)",
+        disease: "West-Nil-Virus (WNV)",
+        hasVax: true,
+        vaxBadge: "Impfung verfügbar",
+        desc: "Meist mild, kann aber neurologische Ausfälle (Taumeln/Ataxie, Zittern, Lähmungen, Festliegen) mit teils schwerem Verlauf auslösen.",
+        protect: "WNV-Impfung (StIKo Vet Empfehlung in betroffenen/angrenzenden Regionen; Grundimmunisierung + jährliche Auffrischung im Frühjahr), stehendes Wasser meiden & Fliegenschutz."
+      },
+      {
+        pest: "🦟 Gnitzen / Kriebelmücken",
+        disease: "Sommerekzem & Hautreizungen",
+        hasVax: false,
+        vaxBadge: "Keine Impfung",
+        desc: "Allergische Überempfindlichkeit auf den Speichel der Gnitzen: starker Juckreiz, Scheuern an Mähnenkamm, Schweifrübe und Bauchnaht.",
+        protect: "Ekzemerdecke rechtzeitig vor der Saison, Weidegang in Dämmerung/Windstille anpassen, Hautpflege & Repellentien."
+      },
+      {
+        pest: "🕷️ Zecken",
+        disease: "Anaplasmose & Borreliose (selten Babesiose)",
+        hasVax: false,
+        vaxBadge: "Keine Impfung",
+        desc: "Anaplasmose verursacht Fieber, Mattigkeit, Beinödeme und Bewegungsstörungen; Borreliose zeigt oft unspezifische Steifheit oder Gelenkbeschwerden.",
+        protect: "In Deutschland kein zugelassener Pferde-Impfstoff – tägliches Absuchen nach Weide/Wald, Zecken zeitnah entfernen & Repellentien."
+      },
+      {
+        pest: "🪰 Magendasseln (Gasterophilus)",
+        disease: "Magenschleimhautreizung & Kolikrisiko",
+        hasVax: false,
+        vaxBadge: "Keine Impfung",
+        desc: "Gelbliche Eier an Vorderbeinen/Fell werden abgeleckt; Larven wandern in Maul und Magen-Darm-Trakt und reizen die Schleimhaut.",
+        protect: "Eier regelmäßig mit Dasselmesser/Striegel entfernen und im Spätherbst (nach dem ersten Frost) gezielt entwurmen."
+      },
+      {
+        pest: "🐝 Bremsen, Wadenstecher & Stallfliegen",
+        disease: "Stichreaktionen, Stress & Sekundärinfektionen",
+        hasVax: false,
+        vaxBadge: "Keine Impfung",
+        desc: "Schmerzhafte Bisse an Beinen und Bauch, Unruhe, Blutverlust und Entzündungen/Mauke-Reizung an offenen Stichstellen.",
+        protect: "Schattige Unterstände, Fliegendecke/Beinschutz, sauberes Mistmanagement und Fliegenschutzmittel."
+      },
+      {
+        pest: "🪰 Hirschlausfliegen",
+        disease: "Massiver Abwehrstress & Hautquaddeln",
+        hasVax: false,
+        vaxBadge: "Keine Impfung",
+        desc: "Krallen sich im Spätsommer/Herbst in Waldnähe fest im Fell fest und lösen starkes Scheuen, Kopfschlagen und Juckreiz aus.",
+        protect: "Nach Waldrand-Ritten gründlich ausbürsten, absuchen und Tiere mechanisch absammeln."
+      }
+    ];
 
     const PRESETS = {
       wittingen: { lat: 52.7286, lon: 10.7414, name: "Wittingen" },
@@ -1634,292 +1891,631 @@
       }
     };
 
+    const GW_CATEGORIES = [
+      { id: "all", label: "Alle (30)" },
+      { id: "basis", label: "Basis" },
+      { id: "seitwaerts", label: "Schulter/Seitwärts" },
+      { id: "longieren", label: "Longieren" },
+      { id: "stangen", label: "Stangen" },
+      { id: "gelassenheit", label: "Gelassenheit" }
+    ];
+
+    const SVG_TEMPLATES = {
+      lead: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <line x1="56" y1="95" x2="262" y2="95" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
+          <polygon points="268,95 258,90 258,100" fill="#38b764" />
+          <g transform="translate(146,95)">
+            <ellipse cx="0" cy="0" rx="23" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+            <circle cx="24" cy="0" r="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+          </g>
+          <circle cx="152" cy="70" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <path d="M156 75 Q163 86 170 93" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Mensch auf Schulterhöhe · Seil hängt locker durch</text>
+          <text x="16" y="164" fill="#86efac" font-size="9">Ausatmen &amp; Körperspannung = ruhiges Anhalten ohne Zug</text>
+        </svg>`,
+      backup: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <rect x="68" y="64" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <rect x="68" y="114" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <line x1="145" y1="91" x2="218" y2="91" stroke="#eab308" stroke-width="2.6" stroke-dasharray="5 4" />
+          <polygon points="224,91 214,86 214,96" fill="#eab308" />
+          <g transform="translate(132,91)">
+            <ellipse cx="0" cy="0" rx="24" ry="8.5" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+            <ellipse cx="-26" cy="0" rx="8.5" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+          </g>
+          <circle cx="82" cy="91" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <line x1="90" y1="91" x2="104" y2="91" stroke="#e2e8f0" stroke-width="1.5" />
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Gerade Linie / Gasse · Feine Körpersprache</text>
+          <text x="72" y="150" fill="#86efac" font-size="9">1. Ausatmen &amp; aufrichten · 2. Seil-Schwingung · 3. Pause</text>
+        </svg>`,
+      cloverleaf: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <path d="M160 92 C110 35, 55 45, 72 86 C88 122, 145 100, 160 92 C175 84, 232 62, 248 98 C265 139, 210 149, 160 92 Z"
+                fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
+          <polygon points="96,54 89,69 103,69" fill="#f97316" stroke="#fff" stroke-width="1" />
+          <polygon points="224,54 217,69 231,69" fill="#f97316" stroke="#fff" stroke-width="1" />
+          <polygon points="96,122 89,137 103,137" fill="#f97316" stroke="#fff" stroke-width="1" />
+          <polygon points="224,122 217,137 231,137" fill="#f97316" stroke="#fff" stroke-width="1" />
+          <g transform="translate(115,44) rotate(18)">
+            <ellipse cx="0" cy="0" rx="14" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+            <circle cx="14" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+          </g>
+          <circle cx="110" cy="64" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Pylonen-Parcours · Biegung &amp; Richtungswechsel</text>
+          <text x="16" y="170" fill="#86efac" font-size="9">Blick voraus · Mensch bleibt auf der inneren Spur</text>
+        </svg>`,
+      forehand: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <path d="M128 84 A 62 62 0 0 1 196 138" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
+          <polygon points="198,142 190,134 201,132" fill="#eab308" />
+          <circle cx="128" cy="84" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
+          <g transform="translate(152,84)">
+            <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+            <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+          </g>
+          <circle cx="148" cy="55" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <line x1="152" y1="60" x2="174" y2="78" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Vorderhand bleibt fast auf der Stelle · Hinterhand kreuzt</text>
+          <text x="72" y="112" fill="#86efac" font-size="9">Drehpunkt</text>
+        </svg>`,
+      hindquarter: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <path d="M188 94 A 62 62 0 0 0 116 44" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
+          <polygon points="113,41 122,42 116,50" fill="#eab308" />
+          <circle cx="188" cy="94" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
+          <g transform="translate(162,94)">
+            <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+            <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+          </g>
+          <circle cx="118" cy="126" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <line x1="123" y1="121" x2="140" y2="104" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Hinterhand ruht · Schulter tritt seitlich herum</text>
+          <text x="196" y="114" fill="#86efac" font-size="9">Drehpunkt</text>
+        </svg>`,
+      sideways: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <rect x="55" y="96" width="210" height="6" rx="2.5" fill="#f97316" stroke="#fff" stroke-width="0.9" />
+          <g transform="translate(158,76)">
+            <ellipse cx="0" cy="0" rx="23" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+            <ellipse cx="-25" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+          </g>
+          <line x1="120" y1="84" x2="120" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
+          <polygon points="120,116 116,109 124,109" fill="#eab308" />
+          <line x1="194" y1="84" x2="194" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
+          <polygon points="194,116 190,109 198,109" fill="#eab308" />
+          <circle cx="158" cy="52" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Seitwärts / Schulter- &amp; Kruppekontrolle</text>
+          <text x="64" y="164" fill="#86efac" font-size="9">Vorhand &amp; Hinterhand gleichmäßig führen</text>
+        </svg>`,
+      lunging: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <circle cx="160" cy="94" r="66" fill="none" stroke="#38b764" stroke-width="2.2" stroke-dasharray="5 4" />
+          <path d="M160 28 C184 58, 136 130, 160 160" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
+          <rect x="210" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <rect x="78" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <circle cx="160" cy="94" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <line x1="160" y1="94" x2="160" y2="28" stroke="#e2e8f0" stroke-width="1.4" />
+          <g transform="translate(160,28)">
+            <ellipse cx="0" cy="0" rx="15" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+            <circle cx="15" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+          </g>
+          <text x="16" y="21" fill="#9eb2a8" font-size="9.5" font-weight="700">Großer Zirkel (14–18 m) · Takt &amp; Übergänge</text>
+          <text x="172" y="109" fill="#fde047" font-size="8.8">Regelmäßiger Handwechsel</text>
+        </svg>`,
+      circleSize: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <circle cx="160" cy="96" r="64" fill="none" stroke="#38b764" stroke-width="2" stroke-dasharray="5 4" />
+          <circle cx="160" cy="96" r="34" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4 4" />
+          <line x1="160" y1="62" x2="160" y2="34" stroke="#eab308" stroke-width="2" />
+          <polygon points="160,30 156,37 164,37" fill="#eab308" />
+          <circle cx="160" cy="96" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+          <text x="16" y="22" fill="#9eb2a8" font-size="9.5" font-weight="700">Spiralen: innen enger führen · außen wieder weiten</text>
+          <text x="172" y="100" fill="#fde047" font-size="8.8">Mensch geht leicht mit</text>
+        </svg>`,
+      poles: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <rect x="52" y="42" width="110" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <rect x="52" y="76" width="76" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <rect x="157" y="42" width="5" height="98" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <rect x="123" y="76" width="5" height="64" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+          <path d="M44 61 L142 61 L142 146" fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
+          <polygon points="142,152 137,143 147,143" fill="#38b764" />
+          <g transform="translate(226,118)">
+            <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(-28)" />
+            <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(0)" />
+            <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(28)" />
+            <path d="M-32 -32 Q0 -44 34 -30" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+          </g>
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Stangenarbeit · Takt, Koordination &amp; Trittsicherheit</text>
+          <text x="16" y="166" fill="#86efac" font-size="9">Ruhiges Tempo · Erst gucken lassen, dann locker übertreten</text>
+        </svg>`,
+      desensitize: `
+        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+          <rect x="122" y="76" width="76" height="46" rx="4" fill="rgba(56, 189, 248, 0.24)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 2" />
+          <line x1="78" y1="46" x2="242" y2="46" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4" />
+          <g transform="translate(88,100)">
+            <ellipse cx="0" cy="0" rx="18" ry="7" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+            <circle cx="18" cy="0" r="5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+          </g>
+          <circle cx="66" cy="100" r="5.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
+          <line x1="72" y1="100" x2="82" y2="100" stroke="#e2e8f0" stroke-width="1.3" />
+          <path d="M112 100 L122 100" stroke="#38b764" stroke-width="2.2" />
+          <polygon points="126,100 119,96 119,104" fill="#38b764" />
+          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Reize dosiert anbieten · Neugier &amp; Ruhe belohnen</text>
+          <text x="16" y="164" fill="#86efac" font-size="9">Kein Zwingen – Abstand vergrößern, wenn das Pferd sich spannt</text>
+        </svg>`
+    };
+
     const GROUNDWORK_EXERCISES = [
+      // 1. Basis, Vertrauen & Führarbeit (Nr. 1–6)
       {
-        id: "cloverleaf",
-        tab: "🍀 Kleeblatt",
-        title: "Kleeblatt gehen (4 Pylonen)",
-        goal: "Biegung, Aufmerksamkeit, Handwechsel & Schulterkontrolle",
-        level: "Basis · 10–15 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <path d="M160 92 C110 35, 55 45, 72 86 C88 122, 145 100, 160 92 C175 84, 232 62, 248 98 C265 139, 210 149, 160 92 Z"
-                  fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
-            <path d="M160 92 C210 35, 265 45, 248 86 C232 122, 175 100, 160 92 C145 84, 88 62, 72 98 C55 139, 110 149, 160 92 Z"
-                  fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4 4" opacity="0.88" />
-            <circle cx="160" cy="92" r="4" fill="#9eb2a8" opacity="0.5" />
-            <polygon points="96,54 89,69 103,69" fill="#f97316" stroke="#fff" stroke-width="1" />
-            <polygon points="224,54 217,69 231,69" fill="#f97316" stroke="#fff" stroke-width="1" />
-            <polygon points="96,122 89,137 103,137" fill="#f97316" stroke="#fff" stroke-width="1" />
-            <polygon points="224,122 217,137 231,137" fill="#f97316" stroke="#fff" stroke-width="1" />
-            <g transform="translate(115,44) rotate(18)">
-              <ellipse cx="0" cy="0" rx="14" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-              <circle cx="14" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-            </g>
-            <circle cx="110" cy="64" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
-            <line x1="114" y1="61" x2="124" y2="50" stroke="#e2e8f0" stroke-width="1.3" />
-            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">4 Pylonen im Quadrat (ca. 6–8 m Abstand)</text>
-            <text x="16" y="170" fill="#86efac" font-size="9">Mitte = gerader Wechsel · Bögen = Biegung um Pylone</text>
-          </svg>
-        `,
+        id: "ex1",
+        cat: "basis",
+        tab: "1. Führen & Halt",
+        title: "1. Führen auf Schulterhöhe & Anhalten ohne Zug",
+        goal: "Respektvoller Abstand, Fokus auf Körpersprache & feines Anhalten",
+        level: "Basis · 8–10 Min.",
+        svgKey: "lead",
         steps: [
-          "4 Pylonen im Quadrat aufstellen (Abstand ca. 6 bis 8 Meter). Du führst dein Pferd auf Schulterhöhe am lockeren Leitseil.",
-          "Umrunde die erste Pylone in einer ruhigen Volte, richte das Pferd in der Mitte kurz gerade und wechsle diagonal zur nächsten Pylone.",
-          "Nach 2 bis 3 Schleifen ruhig anhalten, loben und das Kleeblatt andersherum (linker/rechter Handwechsel) gehen."
+          "Stelle dich auf Schulterhöhe neben dein Pferd; das Führseil hängt locker in einem Bogen durch.",
+          "Gehe mit klarer, ruhiger Energie los. Zum Anhalten atmest du tief aus, spannst den Bauch leicht an und bleibst stehen – ohne am Strick zu ziehen.",
+          "Steht das Pferd ruhig neben dir, folgt sofort ein Lob oder eine kurze Pause."
         ],
-        tip: "Mensch geht immer innen auf der kleineren Spur; schau selbst schon zur nächsten Pylone, damit deine Körpersprache die Richtung vorgibt."
+        tip: "Läuft dein Pferd einen Schritt an dir vorbei, korrigiere sanft mit einem Schritt rückwärts, statt dauerhaft gegen das Halfter zu ziehen."
       },
       {
-        id: "forehand",
-        tab: "🔄 Vorderhand",
-        title: "Vorderhandwendung",
-        goal: "Weichen der Hinterhand, Nachgiebigkeit & Vorbereitung fürs Reiten",
-        level: "Basis · 5–10 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <path d="M128 84 A 62 62 0 0 1 196 138" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
-            <polygon points="198,142 190,134 201,132" fill="#eab308" />
-            <circle cx="128" cy="84" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
-            <g transform="translate(152,84)">
-              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-              <circle cx="-14" cy="-5" r="2.2" fill="#38b764" />
-              <circle cx="-14" cy="5" r="2.2" fill="#38b764" />
-            </g>
-            <g transform="translate(142,106) rotate(52)" opacity="0.45">
-              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-            </g>
-            <circle cx="148" cy="55" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-            <line x1="152" y1="60" x2="174" y2="78" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
-            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Vorderhand bleibt fast auf der Stelle · Hinterhand kreuzt</text>
-            <text x="72" y="112" fill="#86efac" font-size="9">Drehpunkt</text>
-            <text x="182" y="69" fill="#fdba74" font-size="9">Impuls Richtung Kruppe</text>
-          </svg>
-        `,
-        steps: [
-          "Pferd ruhig gerade hinstellen. Du stehst auf Höhe der Schulter/Gurtlage seitlich neben dem Pferd.",
-          "Kopf leicht zu dir stellen (nur minimale Stellung), dann mit deiner Hand oder dem Stick rhythmisch Richtung Hinterhand/Flanke zeigen.",
-          "Sobald das innere Hinterbein vor dem äußeren vorbeikreuzt: Druck sofort wegnehmen, 2–3 Schritte reichen am Anfang völlig aus!"
-        ],
-        tip: "Läuft das Pferd nach vorn weg, kurz über das Halfter sanft nach oben/hinten begrenzen, bis die Vorderhand wieder ruht."
-      },
-      {
-        id: "hindquarter",
-        tab: "↪️ Hinterhand",
-        title: "Hinterhandwendung",
-        goal: "Schulterkontrolle, Balance & Vorbereitung auf Spin / Wendungen",
-        level: "Fortgeschritten · 5–10 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <path d="M188 94 A 62 62 0 0 0 116 44" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
-            <polygon points="113,41 122,42 116,50" fill="#eab308" />
-            <circle cx="188" cy="94" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
-            <g transform="translate(162,94)">
-              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-              <circle cx="16" cy="-5" r="2.2" fill="#38b764" />
-              <circle cx="16" cy="5" r="2.2" fill="#38b764" />
-            </g>
-            <g transform="translate(174,71) rotate(52)" opacity="0.45">
-              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-            </g>
-            <circle cx="118" cy="126" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-            <line x1="123" y1="121" x2="140" y2="104" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
-            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Hinterhand bleibt ruhend · Schulter tritt seitlich herum</text>
-            <text x="196" y="114" fill="#86efac" font-size="9">Drehpunkt</text>
-            <text x="64" y="146" fill="#fdba74" font-size="9">Impuls an Schulter / Brust</text>
-          </svg>
-        `,
-        steps: [
-          "Du stehst schräg vor der Schulter deines Pferdes und gibst mit deiner Körperenergie ein sanftes Signal auf Schulterhöhe.",
-          "Die Hinterhand bildet den Ruhepunkt, während das Pferd mit dem inneren Vorderbein vor dem äußeren übertritt.",
-          "Nach einer Vierteldrehung (90°) sofort Pause geben, loben und ruhig durchatmen lassen."
-        ],
-        tip: "Achte darauf, dass dein Pferd nicht rückwärts ausweicht – der Impuls geht seitwärts durch die Schulter."
-      },
-      {
-        id: "sideways",
-        tab: "↔️ Seitwärts",
-        title: "Seitwärts über / entlang der Stange",
-        goal: "Seitengänge vorbereiten, Körperkoordination & Feinabstimmung",
-        level: "Aufbau · 8–12 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <rect x="55" y="96" width="210" height="6" rx="2.5" fill="#f97316" stroke="#fff" stroke-width="0.9" />
-            <g transform="translate(158,76)">
-              <ellipse cx="0" cy="0" rx="23" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-              <ellipse cx="-25" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-            </g>
-            <line x1="120" y1="84" x2="120" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
-            <polygon points="120,116 116,109 124,109" fill="#eab308" />
-            <line x1="194" y1="84" x2="194" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
-            <polygon points="194,116 190,109 198,109" fill="#eab308" />
-            <circle cx="158" cy="52" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Parallel zur Bodenstange ausrichten · Vor- &amp; Hinterhand gleichmäßig</text>
-            <text x="64" y="164" fill="#86efac" font-size="9">Vorhand &amp; Hinterhand kreuzen gleichzeitig seitwärts</text>
-          </svg>
-        `,
-        steps: [
-          "Lege eine Bodenstange gerade aus und führe dein Pferd parallel daneben (ca. 30–50 cm Abstand).",
-          "Gib mit deiner Position und leichter Handführung ein Signal, sodass Vor- und Hinterhand gleichzeitig seitwärts zur Stange treten.",
-          "Lobe nach 2–3 sauberen Kreuzschritten – erst danach bei Bedarf über die Stange hinweg treten lassen."
-        ],
-        tip: "Eilt nur die Vorhand oder nur die Hinterhand voraus, kurz anhalten, ausrichten und neu ansetzen."
-      },
-      {
-        id: "lunging",
-        tab: "⭕ Longieren",
-        title: "Longieren mit Handwechsel & Stange",
-        goal: "Rhythmus, Losgelassenheit, Zuhören & aktive Hinterhand",
-        level: "Basis · 15–20 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <circle cx="160" cy="94" r="66" fill="none" stroke="#38b764" stroke-width="2.2" stroke-dasharray="5 4" />
-            <path d="M160 28 C184 58, 136 130, 160 160" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
-            <rect x="210" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <rect x="78" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <circle cx="160" cy="94" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-            <line x1="160" y1="94" x2="160" y2="28" stroke="#e2e8f0" stroke-width="1.4" />
-            <g transform="translate(160,28)">
-              <ellipse cx="0" cy="0" rx="15" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-              <circle cx="15" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-            </g>
-            <text x="16" y="21" fill="#9eb2a8" font-size="9.5" font-weight="700">Großer Zirkel (14–18 m) · Stangen auf 3 &amp; 9 Uhr</text>
-            <text x="172" y="109" fill="#fde047" font-size="8.8">Handwechsel durch Zirkel</text>
-          </svg>
-        `,
-        steps: [
-          "Auf großem Zirkel (mind. 14–18 m) im ruhigen Schritt beginnen. Du bildest mit Longe und Longierpeitsche ein entspanntes Dreieck.",
-          "Zwei Stangen auf 3 und 9 Uhr (oder als V-Gasse) einbauen, damit dein Pferd aufmerksam den Rücken aufwölbt.",
-          "Alle 4 bis 5 Minuten über das Durch-den-Zirkel-Wechseln die Hand wechseln, damit beide Seiten gleichmäßig gymnastiziert werden."
-        ],
-        tip: "Bei jungen Pferden lieber viele ruhige Übergänge (Schritt–Trab–Schritt) statt langem Dauerkreisen einbauen."
-      },
-      {
-        id: "circle-size",
-        tab: "🎯 Zirkel-Größe",
-        title: "Zirkel verkleinern & vergrößern",
-        goal: "Durchlässigkeit, Lastaufnahme hinten & feine Stimm-/Körperhilfen",
-        level: "Aufbau · 10–12 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <circle cx="160" cy="96" r="64" fill="none" stroke="#38b764" stroke-width="2" stroke-dasharray="5 4" />
-            <circle cx="160" cy="96" r="34" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4 4" />
-            <line x1="160" y1="62" x2="160" y2="34" stroke="#eab308" stroke-width="2" />
-            <polygon points="160,30 156,37 164,37" fill="#eab308" />
-            <line x1="160" y1="130" x2="160" y2="156" stroke="#38b764" stroke-width="2" />
-            <polygon points="160,160 156,153 164,153" fill="#38b764" />
-            <circle cx="160" cy="96" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-            <text x="16" y="22" fill="#9eb2a8" font-size="9.5" font-weight="700">Spiralen: innen enger führen · außen wieder ausladen lassen</text>
-            <text x="172" y="100" fill="#fde047" font-size="8.8">Mensch geht leicht mit</text>
-          </svg>
-        `,
-        steps: [
-          "Auf dem großen Zirkel im ruhigen Takt beginnen und dann über 2–3 Runden spiralförmig enger werden (ca. 8–10 m Durchmesser).",
-          "Beim Verkleinern das Tempo nicht fallen lassen, sondern über ruhige Führung die Biegung erhalten.",
-          "Danach wieder auf den großen Zirkel vergrößern und das Pferd locker vorwärts-abwärts dehnen lassen."
-        ],
-        tip: "Zu enge Kreise auf Dauer vermeiden – immer nur kurz verkleinern und bald wieder weiten."
-      },
-      {
-        id: "poles",
-        tab: "🪵 Stangen-L",
-        title: "Stangen-L & Mikado-Fächer",
-        goal: "Trittsicherheit, Koordination, Konzentration & Takt",
-        level: "Alle Stufen · 10–15 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <rect x="52" y="42" width="110" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <rect x="52" y="76" width="76" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <rect x="157" y="42" width="5" height="98" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <rect x="123" y="76" width="5" height="64" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <path d="M44 61 L142 61 L142 146" fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
-            <polygon points="142,152 137,143 147,143" fill="#38b764" />
-            <g transform="translate(226,118)">
-              <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(-28)" />
-              <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(0)" />
-              <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(28)" />
-              <path d="M-32 -32 Q0 -44 34 -30" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
-            </g>
-            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Links: Stangen-L (Abstand ca. 1,10 m) · Rechts: Fächer</text>
-            <text x="184" y="156" fill="#fde047" font-size="9">Fächer = Schrittlänge variieren</text>
-          </svg>
-        `,
-        steps: [
-          "Stangen-L: Zwei Stangen-Paare im 90°-Winkel mit ca. 1,00–1,20 m Gassenbreite legen. Im langsamen Schritt durchreiten oder führen – kurz vor der Ecke in Stellung denken.",
-          "Stangen-Fächer: 3 bis 4 Stangen fächerförmig auslegen (innen ca. 60 cm, Mitte ca. 85 cm, außen ca. 110 cm Abstand).",
-          "In Ruhe darüberführen: Innen geht dein Pferd kürzer und biegt sich, außen tritt es fleißiger vor."
-        ],
-        tip: "Schaut dein Pferd die Stangen erst einmal genau an: kurz stehen lassen, schnuppern erlauben und dann ruhig weiterführen."
-      },
-      {
-        id: "backup",
-        tab: "⬅️ Rückwärts",
-        title: "Rückwärtsrichten & Anhalten",
-        goal: "Respekt, feine Hilfen, Lastaufnahme & Vertrauen",
+        id: "ex2",
+        cat: "basis",
+        tab: "2. Rückwärtsrichten",
+        title: "2. Rückwärtsrichten & gerades Anhalten",
+        goal: "Feine Hilfen, Lastaufnahme hinten & Aufmerksamkeit",
         level: "Basis · 5–8 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <rect x="68" y="64" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <rect x="68" y="114" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-            <line x1="145" y1="91" x2="218" y2="91" stroke="#eab308" stroke-width="2.6" stroke-dasharray="5 4" />
-            <polygon points="224,91 214,86 214,96" fill="#eab308" />
-            <g transform="translate(132,91)">
-              <ellipse cx="0" cy="0" rx="24" ry="8.5" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-              <ellipse cx="-26" cy="0" rx="8.5" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-            </g>
-            <circle cx="82" cy="91" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-            <line x1="90" y1="91" x2="104" y2="91" stroke="#e2e8f0" stroke-width="1.5" />
-            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Gerade Gasse (ca. 1,10 m breit) · Feine Körpersprache</text>
-            <text x="72" y="150" fill="#86efac" font-size="9">1. Ausatmen &amp; aufrichten · 2. Seil-Schwingung · 3. Pause</text>
-          </svg>
-        `,
+        svgKey: "backup",
         steps: [
-          "Pferd gerade in die Stangengasse führen und anhalten. Du stehst mit Abstand vor oder schräg vor der Brust.",
+          "Pferd gerade hinstellen und anhalten. Du stehst mit Abstand vor oder schräg vor der Brust.",
           "Erst nur deine eigene Körperspannung aufrichten und ausatmen; reagiert es nicht, das Seil leicht schwingen lassen oder sanft auf die Brust zeigen.",
-          "Nach 3 bis 4 geraden Schritten rückwärts sofort entspannen, streicheln und anschließend ruhig wieder vorwärts heraustreten."
+          "Nach 3–4 geraden Schritten rückwärts sofort entspannen, streicheln und anschließend ruhig wieder vorwärts treten."
         ],
         tip: "Immer erst mit der kleinstmöglichen Hilfe beginnen – weicht das Pferd schon auf deine Körpersprache zurück, sofort loben."
       },
       {
-        id: "desensitize",
-        tab: "☂️ Gelassenheit",
-        title: "Gelassenheit: Plane, Flatterband & Schirm",
-        goal: "Selbstvertrauen, Reizverarbeitung & Orientierung am Menschen",
-        level: "Alle Stufen · 8–12 Min.",
-        svg: `
-          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-            <rect x="122" y="76" width="76" height="46" rx="4" fill="rgba(56, 189, 248, 0.24)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 2" />
-            <line x1="78" y1="46" x2="242" y2="46" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4" />
-            <g transform="translate(88,100)">
-              <ellipse cx="0" cy="0" rx="18" ry="7" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-              <circle cx="18" cy="0" r="5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-            </g>
-            <circle cx="66" cy="100" r="5.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
-            <line x1="72" y1="100" x2="82" y2="100" stroke="#e2e8f0" stroke-width="1.3" />
-            <path d="M112 100 L122 100" stroke="#38b764" stroke-width="2.2" />
-            <polygon points="126,100 119,96 119,104" fill="#38b764" />
-            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Reize dosiert anbieten · Neugier &amp; Ruhe belohnen</text>
-            <text x="16" y="164" fill="#86efac" font-size="9">Kein Zwingen – Abstand vergrößern, wenn das Pferd sich spannt</text>
-          </svg>
-        `,
+        id: "ex3",
+        cat: "basis",
+        tab: "3. Parken / Stehen",
+        title: "3. Parken / Ruhiges Stehenbleiben (auch mit Abstand)",
+        goal: "Geduld, innere Ruhe & Verlässlichkeit beim Warten",
+        level: "Basis · 5–10 Min.",
+        svgKey: "lead",
         steps: [
-          "Reiz (Plane, Flatterband oder Regenschirm) zunächst auf Abstand ruhig halten oder flach auf den Boden legen.",
-          "Lass dein Pferd in seinem eigenen Tempo gucken und schnuppern; jede entspannte Annäherung wird sofort mit Ruhe oder Lob belohnt.",
-          "Erst wenn das Pferd locker bleibt, einen Schritt näher gehen oder vorsichtig mit einem Huf testen lassen."
+          "Halte dein Pferd auf einem festen Punkt an und gib ihm ein ruhiges Stimm- oder Handsignal zum Stehenbleiben.",
+          "Entferne dich zunächst nur ein bis zwei Schritte auf Seillänge, atme ruhig und kehre nach 10–15 Sekunden wieder zur Schulter zurück.",
+          "Steigere Dauer und Abstand langsam; macht das Pferd einen Schritt nach vorn, führe es ruhig auf exakt denselben Punkt zurück."
         ],
-        tip: "Niemals ein verunsichertes Pferd mit Gewalt über oder auf eine Plane ziehen – Ruhe und Schritt-für-Schritt-Abbau bauen echtes Vertrauen auf."
+        tip: "Besonders wertvoll für Jungpferde vor dem Aufsteigen, Satteln oder Hufschmied."
+      },
+      {
+        id: "ex4",
+        cat: "basis",
+        tab: "4. Hufe & Berührung",
+        title: "4. Hufe geben & Berührung am ganzen Körper",
+        goal: "Vertrauen, Balance & Entspannung bei Pflege und Ausrüstung",
+        level: "Basis · 8–10 Min.",
+        svgKey: "desensitize",
+        steps: [
+          "Streiche mit ruhiger Hand oder dem Ende des Führseils von Hals und Schulter über Rücken und Flanke bis zur Kruppe.",
+          "Bitte jedes Bein einzeln um kurzes Anheben, halte den Huf ruhig auf geringer Höhe und setze ihn kontrolliert wieder ab.",
+          "Bleibt das Pferd bei einer Stelle angespannt, verweile dort ruhig, bis es abschnaubt oder den Hals senkt, und nimm erst dann die Hand weg."
+        ],
+        tip: "Erst wenn das Pferd entspannt ist, aufhören – so lernt es, dass Ruhe die Situation auflöst."
+      },
+      {
+        id: "ex5",
+        cat: "basis",
+        tab: "5. Tempowechsel",
+        title: "5. Tempowechsel an der Hand (Schritt – flott – Halt)",
+        goal: "Synchronisation zwischen Mensch und Pferd ohne Drängeln",
+        level: "Basis · 8–12 Min.",
+        svgKey: "lead",
+        steps: [
+          "Starte im ruhigen Schlenderschritt und beschleunige dann über deine eigene Schrittlänge in ein fleißiges, aktives Gehen.",
+          "Dein Pferd passt sein Tempo deinem Körper an, ohne die Schulter zu überholen oder zurückzubleiben.",
+          "Wechsle alle 10–15 Meter zwischen langsamem Schritt, flottem Schritt und komplettem Halt."
+        ],
+        tip: "Deine eigene Schrittfrequenz gibt den Takt vor – nicht das Ziehen am Strick."
+      },
+      {
+        id: "ex6",
+        cat: "basis",
+        tab: "6. Pylonen-Slalom",
+        title: "6. Slalom & Kleeblatt um Pylonen führen",
+        goal: "Biegung, Aufmerksamkeit & Richtungswechsel an der Hand",
+        level: "Basis · 10–15 Min.",
+        svgKey: "cloverleaf",
+        steps: [
+          "Stelle 4–5 Pylonen in einer Reihe oder im Quadrat (ca. 4–6 m Abstand) auf und führe dein Pferd in weichen Bögen hindurch.",
+          "Schau immer schon zur nächsten Lücke, damit deine Schulter und Blickrichtung den Weg klar vorgeben.",
+          "Wechsle die Führseite (links und rechts führen), damit dein Pferd auf beiden Händen gleich sicher folgt."
+        ],
+        tip: "Mensch geht auf der engeren Innenspur, damit das Pferd außen Platz für eine weiche Biegung hat."
+      },
+
+      // 2. Schulter-, Hinterhand- & Körperkontrolle (Nr. 7–12)
+      {
+        id: "ex7",
+        cat: "seitwaerts",
+        tab: "7. Vorderhandwendung",
+        title: "7. Vorderhandwendung",
+        goal: "Weichen der Hinterhand & Vorbereitung auf Schenkelhilfen",
+        level: "Basis · 5–10 Min.",
+        svgKey: "forehand",
+        steps: [
+          "Pferd gerade hinstellen. Du stehst auf Höhe der Schulter/Gurtlage seitlich neben dem Pferd.",
+          "Kopf minimal zu dir stellen, dann mit der Hand oder dem Stick rhythmisch Richtung Hinterhand/Flanke zeigen.",
+          "Sobald das innere Hinterbein vor dem äußeren vorbeikreuzt: Druck sofort wegnehmen, 2–3 Schritte loben."
+        ],
+        tip: "Läuft das Pferd nach vorn weg, kurz über das Halfter sanft nach oben/hinten begrenzen, bis die Vorderhand ruht."
+      },
+      {
+        id: "ex8",
+        cat: "seitwaerts",
+        tab: "8. Hinterhandwendung",
+        title: "8. Hinterhandwendung",
+        goal: "Schulterkontrolle, Balance & Vorbereitung auf Wendungen / Spin",
+        level: "Aufbau · 5–10 Min.",
+        svgKey: "hindquarter",
+        steps: [
+          "Du stehst schräg vor der Schulter deines Pferdes und gibst mit deiner Körperenergie ein sanftes Signal auf Schulterhöhe.",
+          "Die Hinterhand bildet den Ruhepunkt, während das Pferd mit dem inneren Vorderbein vor dem äußeren übertritt.",
+          "Nach einer Vierteldrehung (90°) sofort Pause geben, loben und durchatmen lassen."
+        ],
+        tip: "Achte darauf, dass dein Pferd nicht rückwärts ausweicht – der Impuls geht seitwärts durch die Schulter."
+      },
+      {
+        id: "ex9",
+        cat: "seitwaerts",
+        tab: "9. Seitwärts an Stange",
+        title: "9. Seitwärts entlang der Bodenstange",
+        goal: "Gleichmäßiges Kreuzen von Vor- und Hinterhand",
+        level: "Aufbau · 8–12 Min.",
+        svgKey: "sideways",
+        steps: [
+          "Lege eine Bodenstange gerade aus und stelle dein Pferd parallel daneben (ca. 30–50 cm Abstand).",
+          "Gib mit deiner Position auf Höhe der Gurtlage ein Signal, sodass Vor- und Hinterhand gleichzeitig seitwärts zur Stange treten.",
+          "Nach 2–3 sauberen Kreuzschritten anhalten, loben und anschließend zur anderen Seite üben."
+        ],
+        tip: "Eilt nur die Vorhand oder nur die Hinterhand voraus, kurz anhalten, ausrichten und neu ansetzen."
+      },
+      {
+        id: "ex10",
+        cat: "seitwaerts",
+        tab: "10. Seitwärts über Stange",
+        title: "10. Seitwärts über die Bodenstange",
+        goal: "Koordination, Achtsamkeit für die Hufe & Körperbewusstsein",
+        level: "Fortgeschritten · 8–10 Min.",
+        svgKey: "sideways",
+        steps: [
+          "Sobald das Seitwärts entlang der Stange ruhig klappt, positionierst du dein Pferd direkt parallel über oder knapp vor der Stange.",
+          "Führe einen ruhigen Seitwärtsschritt nach dem anderen über die Stange hinweg – erst die Vorderbeine, dann die Hinterbeine.",
+          "Jeden kontrollierten Schritt ohne Hektik mit Stimme und Pause belohnen."
+        ],
+        tip: "Mit einer einzelnen flachen Stange beginnen, niemals mit hohen Cavalettis."
+      },
+      {
+        id: "ex11",
+        cat: "seitwaerts",
+        tab: "11. Schulter vor / herein",
+        title: "11. Schulter vor / Schulter herein an der Hand",
+        goal: "Biegung im Brustkorb, Geraderichten & Lastaufnahme",
+        level: "Fortgeschritten · 8–12 Min.",
+        svgKey: "sideways",
+        steps: [
+          "Führe dein Pferd an der Bande oder entlang einer geraden Linie im ruhigen Schritt.",
+          "Führe die Schulter leicht nach innen (ca. 1 Hufschlag breit), während die Hinterhand auf der äußeren Linie bleibt.",
+          "Nach wenigen Metern wieder geradeaus richten und das Pferd locker vorwärts schreiten lassen."
+        ],
+        tip: "Nicht nur den Hals abknicken – die ganze Schulterpartie soll leicht nach innen geführt werden."
+      },
+      {
+        id: "ex12",
+        cat: "seitwaerts",
+        tab: "12. Kruppe herein",
+        title: "12. Kruppe herein / Hinterhand nach innen führen",
+        goal: "Aktivierung des inneren Hinterbeins & Geschmeidigkeit",
+        level: "Fortgeschritten · 8–10 Min.",
+        svgKey: "forehand",
+        steps: [
+          "Gehe auf einer großen Zirkellinie oder an der Bande und behalte die Vorhand auf der Spur.",
+          "Gib mit dem Stick oder der Hand einen sanften Impuls auf Höhe der Flanke/Kruppe, sodass die Hinterhand leicht nach innen tritt.",
+          "Nach 3–4 Schritten wieder auf die normale Spur entlassen und loben."
+        ],
+        tip: "Kleine Dosierung reicht völlig – schon ein leichtes Nach-innen-Treten gymnastiziert spürbar."
+      },
+
+      // 3. Longieren & Zirkelarbeit (Nr. 13–18)
+      {
+        id: "ex13",
+        cat: "longieren",
+        tab: "13. Handwechsel Zirkel",
+        title: "13. Longieren mit Handwechsel durch den Zirkel",
+        goal: "Gleichmäßige Gymnastizierung beider Seiten & Zuhören",
+        level: "Basis · 15–20 Min.",
+        svgKey: "lunging",
+        steps: [
+          "Auf großem Zirkel (14–18 m) im ruhigen Takt longieren; Longe und Peitsche bilden ein ruhiges Dreieck.",
+          "Zum Handwechsel das Pferd auf die Mitte einladen, in der Zirkelmitte kurz anhalten oder durchparieren und die Longe umsortieren.",
+          "Danach ruhig auf die neue Hand hinausschicken – alle 4–5 Minuten wechseln."
+        ],
+        tip: "Saubere Handwechsel verhindern einseitiges Kreisen und halten die Aufmerksamkeit wach."
+      },
+      {
+        id: "ex14",
+        cat: "longieren",
+        tab: "14. Zirkel-Spiralen",
+        title: "14. Zirkel verkleinern & vergrößern (Spiralen)",
+        goal: "Durchlässigkeit, Balance & Lastaufnahme der Hinterhand",
+        level: "Aufbau · 10–12 Min.",
+        svgKey: "circleSize",
+        steps: [
+          "Auf dem großen Zirkel im ruhigen Takt beginnen und über 2–3 Runden spiralförmig auf ca. 8–10 m verkleinern.",
+          "Beim Verkleinern den Takt halten und das Pferd durch ruhige Körperhaltung leicht gebogen lassen.",
+          "Danach wieder auf den großen Zirkel vergrößern und das Pferd vorwärts-abwärts dehnen lassen."
+        ],
+        tip: "Zu enge Kreise auf Dauer vermeiden – immer nur kurz verkleinern und bald wieder weiten."
+      },
+      {
+        id: "ex15",
+        cat: "longieren",
+        tab: "15. Zirkel-Übergänge",
+        title: "15. Übergänge auf dem Zirkel (Schritt – Trab – Galopp)",
+        goal: "Feine Stimm- und Körpersignale statt Dauerkreisen",
+        level: "Basis · 12–15 Min.",
+        svgKey: "lunging",
+        steps: [
+          "Lege dir klare Stimmkommandos für Schritt, Trab, Galopp und Halt zurecht und kombiniere sie mit deiner Körperspannung.",
+          "Reite/longiere alle halbe bis ganze Runde einen sauberen Übergang (z. B. Schritt – Trab – Schritt).",
+          "Beim Durchparieren zuerst deine eigene Körperspannung herausnehmen und tief ausatmen, bevor du an der Longe zupfst."
+        ],
+        tip: "Viele Übergänge stärken die Hinterhand weit mehr als 15 Minuten eintöniges Traben."
+      },
+      {
+        id: "ex16",
+        cat: "longieren",
+        tab: "16. Stangen 3 & 9 Uhr",
+        title: "16. Longieren mit zwei Stangen auf 3 und 9 Uhr",
+        goal: "Taktgefühl, Aufmerksamkeit & Aufwölben des Rückens",
+        level: "Basis · 12–15 Min.",
+        svgKey: "lunging",
+        steps: [
+          "Lege zwei Bodenstangen gegenüberliegend auf die Zirkellinie (3 Uhr und 9 Uhr).",
+          "Führe dein Pferd zunächst im Schritt darüber, damit es die Stangen in Ruhe taxieren kann.",
+          "Longiere anschließend im lockeren Trab darüber – das Pferd hebt die Beine bewusster und schwingt im Rücken."
+        ],
+        tip: "Die Stangen mittig überqueren lassen, nicht an den spitzen Enden."
+      },
+      {
+        id: "ex17",
+        cat: "longieren",
+        tab: "17. V-Gasse / Tunnel",
+        title: "17. Longieren mit V-Gasse / Stangentunnel",
+        goal: "Geraderichten auf dem Zirkel & Spurtreue",
+        level: "Aufbau · 12–15 Min.",
+        svgKey: "poles",
+        steps: [
+          "Lege zwei Stangen auf der Zirkellinie parallel oder leicht V-förmig (ca. 1,20 m Abstand) als Spur-Tunnel aus.",
+          "Lass dein Pferd mittig durch diese Gasse schreiten oder traben, ohne nach innen oder außen auszubrechen.",
+          "Nach 3–4 Durchgängen Hand wechseln und beide Richtungen gleichmäßig arbeiten."
+        ],
+        tip: "Hilft besonders Pferden, die auf dem Zirkel gern über die Schulter nach außen driften."
+      },
+      {
+        id: "ex18",
+        cat: "longieren",
+        tab: "18. Kappzaum & Dehnung",
+        title: "18. Longieren am Kappzaum (Vorwärts-Abwärts)",
+        goal: "Lockeres Genick, Dehnungshaltung & Losgelassenheit",
+        level: "Aufbau · 12–15 Min.",
+        svgKey: "lunging",
+        steps: [
+          "Longe mittig am Nasenring des Kappzaums einschnallen, damit keine einseitige Hebelwirkung entsteht.",
+          "Im ruhigen Arbeitstempo longieren und jede Tendenz, den Hals locker fallen zu lassen, mit ruhiger Stimme bestätigen.",
+          "Einheit beenden, sobald das Pferd zufrieden abschnaubt und sich über den Rücken dehnt."
+        ],
+        tip: "Ein entspanntes Vorwärts-Abwärts entsteht über Takt und Ruhe, nicht über enges Zusammenschnüren."
+      },
+
+      // 4. Stangen-, Cavaletti- & Balance-Übungen (Nr. 19–24)
+      {
+        id: "ex19",
+        cat: "stangen",
+        tab: "19. Stangen-L (90°)",
+        title: "19. Stangen-L (90°-Winkel)",
+        goal: "Präzise Führung, Wendung & Körperkontrolle",
+        level: "Basis · 10–12 Min.",
+        svgKey: "poles",
+        steps: [
+          "Lege zwei Stangen-Paare im rechten Winkel (90°) mit ca. 1,00–1,20 m Gassenbreite.",
+          "Führe dein Pferd im langsamen Schritt hinein, bereite die Ecke kurz vorher mit leichter Stellung vor und wende ruhig herum.",
+          "Nach dem Durchqueren kurz anhalten, loben und anschließend andersherum durch das L gehen."
+        ],
+        tip: "Je langsamer der Schritt, desto besser lernt das Pferd, seine Hinterhand sauber nachzuführen."
+      },
+      {
+        id: "ex20",
+        cat: "stangen",
+        tab: "20. Mikado-Fächer",
+        title: "20. Mikado- / Stangen-Fächer",
+        goal: "Schrittlänge variieren, Biegung & Koordination",
+        level: "Alle Stufen · 10–15 Min.",
+        svgKey: "poles",
+        steps: [
+          "Lege 3–4 Stangen fächerförmig aus (innen ca. 60 cm, Mitte ca. 85 cm, außen ca. 110 cm Abstand).",
+          "Führe oder longiere dein Pferd darüber: Innen geht es kürzer und biegt sich, außen tritt es fleißiger vor.",
+          "Variiere den Weg (mal weiter innen, mal weiter außen) und wechsle regelmäßig die Hand."
+        ],
+        tip: "Schaut das Pferd die Stangen erst genau an: kurz stehen lassen, schnuppern erlauben und dann ruhig weitergehen."
+      },
+      {
+        id: "ex21",
+        cat: "stangen",
+        tab: "21. Stangen in Reihe",
+        title: "21. Schritt- & Trabstangen in Reihe",
+        goal: "Rhythmus, Trittsicherheit & gleichmäßige Fußfolge",
+        level: "Basis · 10–15 Min.",
+        svgKey: "poles",
+        steps: [
+          "Lege 3–4 Stangen parallel in gleichmäßigem Abstand (ca. 75–85 cm im Schritt, ca. 1,20–1,35 m im Trab – an Stockmaß anpassen).",
+          "Führe dein Pferd gerade und mittig im ruhigen Takt über alle Stangen hinweg.",
+          "Nach 3–4 Durchgängen eine Pause einlegen, damit die Konzentration hoch bleibt."
+        ],
+        tip: "Stößt das Pferd an, Abstand an seine natürliche Schrittlänge anpassen statt zu treiben."
+      },
+      {
+        id: "ex22",
+        cat: "stangen",
+        tab: "22. Stangen-Engpass",
+        title: "22. Engpass & Rückwärts durch die Stangengasse",
+        goal: "Geraderichten, Vertrauen & präzise Rückwärtskontrolle",
+        level: "Aufbau · 8–10 Min.",
+        svgKey: "backup",
+        steps: [
+          "Lege zwei Stangen parallel als schmale Gasse (ca. 90–100 cm breit) und führe dein Pferd gerade hindurch.",
+          "Halte mittig in der Gasse an, warte einen ruhigen Atemzug ab und richte 3–4 Schritte gerade rückwärts.",
+          "Danach ruhig wieder vorwärts heraustreten und loben."
+        ],
+        tip: "Sobald ein Huf an die Stange tippt, kurz anhalten und sanft korrigieren, statt hastig durchzulaufen."
+      },
+      {
+        id: "ex23",
+        cat: "stangen",
+        tab: "23. Wippe / Balance",
+        title: "23. Wippe / Weicher Boden / Balance-Pads",
+        goal: "Tiefenmuskulatur, Körpergefühl & Vertrauen in den Untergrund",
+        level: "Fortgeschritten · 8–10 Min.",
+        svgKey: "desensitize",
+        steps: [
+          "Nutze ausschließlich eine stabile, rutschfeste Konstruktion auf ebenem Boden und lass dein Pferd den Untergrund erst beschnuppern.",
+          "Erst einen Vorderhuf aufsetzen lassen, Ruhe belohnen, dann Schritt für Schritt weitergehen.",
+          "Sobald das Pferd ruhig steht oder den Kipppunkt gelassen meistert, Pause machen und absteigen/herunterführen."
+        ],
+        tip: "Sicherheit geht immer vor: nur mit passendem, rutschfestem Equipment und ohne Zeitdruck üben."
+      },
+      {
+        id: "ex24",
+        cat: "stangen",
+        tab: "24. Kleine Cavaletti",
+        title: "24. Kleine Cavaletti / erhöhte Bodenstangen im Trab",
+        goal: "Kraft, Koordination & aktive Hinterhand",
+        level: "Fortgeschritten · 10–12 Min.",
+        svgKey: "poles",
+        steps: [
+          "Stelle 2–3 niedrige Cavaletti (ca. 15–25 cm) im passenden Trababstand auf (nur für ausgewachsene, gesunde Pferde).",
+          "Wärme dein Pferd vorher gründlich im Schritt und Trab an der Longe oder Hand auf.",
+          "Führe/longiere im lockeren, gleichmäßigen Trab darüber – nach wenigen Wiederholungen mit Schrittpause belohnen."
+        ],
+        tip: "Bei 3-jährigen Jungpferden lieber bei flachen Bodenstangen bleiben, um Sehnen und Gelenke zu schonen."
+      },
+
+      // 5. Gelassenheit & Umweltreize (Nr. 25–30)
+      {
+        id: "ex25",
+        cat: "gelassenheit",
+        tab: "25. Plane erkunden",
+        title: "25. Plane auf dem Boden erkunden",
+        goal: "Neugier statt Flucht & Vertrauen in unbekannte Flächen",
+        level: "Alle Stufen · 8–12 Min.",
+        svgKey: "desensitize",
+        steps: [
+          "Lege eine feste, rutschfeste Plane flach und faltenarm auf den Boden und führe dein Pferd in weitem Bogen heran.",
+          "Lass dein Pferd stehen bleiben, gucken und schnuppern; jede entspannte Bewegung nach vorn wird sofort mit Pause belohnt.",
+          "Erst einen Vorderhuf aufsetzen lassen, dann Schritt für Schritt über die Plane gehen und dahinter ruhig anhalten."
+        ],
+        tip: "Niemals ein Pferd mit Zug am Halfter auf die Plane zerren – Geduld am Rand spart später viel Stress."
+      },
+      {
+        id: "ex26",
+        cat: "gelassenheit",
+        tab: "26. Flatterband-Vorhang",
+        title: "26. Flatterband / Vorhang aus Bändern durchqueren",
+        goal: "Gelassenheit bei Berührung an Kopf, Hals und Rücken",
+        level: "Alle Stufen · 8–12 Min.",
+        svgKey: "desensitize",
+        steps: [
+          "Befestige breite Bänder oder Streifen hoch genug, sodass das Pferd sie erst seitlich am Hals und an der Schulter spürt.",
+          "Geh selbst ruhig voran, halte den Kontakt zu deinem Pferd und lass es die Bänder in Ruhe beschnuppern.",
+          "Erst wenn es entspannt bleibt, langsam hindurchgehen und auf der anderen Seite sofort loben."
+        ],
+        tip: "Bei windigem Wetter lieber mit einer einzelnen Schnur oder im windgeschützten Bereich starten."
+      },
+      {
+        id: "ex27",
+        cat: "gelassenheit",
+        tab: "27. Regenschirm",
+        title: "27. Regenschirm öffnen & bewegen",
+        goal: "Umgang mit plötzlichen Bewegungen & optischen Reizen",
+        level: "Alle Stufen · 8–10 Min.",
+        svgKey: "desensitize",
+        steps: [
+          "Zeige den geschlossenen Regenschirm zunächst ruhig in einigen Metern Abstand und öffne ihn langsam seitlich vom Pferd weg.",
+          "Weicht das Pferd zurück, halte den Abstand stabil, bis es stehen bleibt und neugierig schaut – erst dann Schirm kurz schließen.",
+          "In kleinen Schritten näher herangehen, bis das Pferd auch ein ruhiges Bewegen neben sich gelassen akzeptiert."
+        ],
+        tip: "Der entscheidende Lernmoment ist das Wegnehmen des Reizes, sobald das Pferd ruhig stehen bleibt."
+      },
+      {
+        id: "ex28",
+        cat: "gelassenheit",
+        tab: "28. Geräusche & Bälle",
+        title: "28. Klappernde Gegenstände / Eimer / Bälle",
+        goal: "Geräusch-Sicherheit für Gelände und Stallalltag",
+        level: "Alle Stufen · 8–10 Min.",
+        svgKey: "desensitize",
+        steps: [
+          "Stelle einen Eimer mit Steinchen oder einen großen Gymnastikball zunächst ruhig auf den Platz.",
+          "Lass dein Pferd die Objekte mit der Nase anstupsen; mache erst danach leise, rhythmische Geräusche.",
+          "Beende die Übung, sobald das Pferd entspannt kaut oder die Ohren locker zu dir dreht."
+        ],
+        tip: "Geräusche nie hinter dem blinden Fleck der Kruppe starten, sondern immer im Blickfeld des Pferdes."
+      },
+      {
+        id: "ex29",
+        cat: "gelassenheit",
+        tab: "29. Holzpodest / Brücke",
+        title: "29. Brücke / Holzpodest überqueren",
+        goal: "Trittsicherheit auf hohlem/klingendem Untergrund",
+        level: "Aufbau · 8–12 Min.",
+        svgKey: "desensitize",
+        steps: [
+          "Prüfe vorher, dass das Podest absolut kippsicher und rutschfest liegt.",
+          "Lass dein Pferd die Kante beschnuppern und einen Vorderhuf aufsetzen, damit es das andere Geräusch unter dem Huf kennenlernt.",
+          "Ruhig Schritt für Schritt hinüberführen und am Ende kurz anhalten, bevor es weitergeht."
+        ],
+        tip: "Hilft optimal als Vorbereitung für Holzbrücken im Gelände oder die Hänger-Rampe."
+      },
+      {
+        id: "ex30",
+        cat: "gelassenheit",
+        tab: "30. GHP-Parcours",
+        title: "30. Gelassenheits-Parcours (2–3 Stationen kombiniert)",
+        goal: "Konzentration, Teamarbeit & souveränes Meistern mehrerer Reize",
+        level: "Alle Stufen · 12–15 Min.",
+        svgKey: "cloverleaf",
+        steps: [
+          "Kombiniere 2–3 bekannte Aufgaben (z. B. Pylonen-Slalom → Stangengasse → Plane) mit ausreichend Platz dazwischen.",
+          "Gehe den Parcours im ruhigen Schritt durch und lege nach jeder Station einen bewussten Atem- und Ruhepunkt ein.",
+          "Wechsle die Reihenfolge oder Richtung und beende das Training nach einem besonders gelassenen Durchgang."
+        ],
+        tip: "Qualität und Ruhe schlagen Tempo – ein souverän gemeisterter Parcours stärkt das Vertrauen enorm."
       }
     ];
 
@@ -2069,10 +2665,22 @@
       if (savedProfile && PROFILES[savedProfile]) currentProfile = savedProfile;
     } catch (e) {}
 
-    let currentGwId = "cloverleaf";
+    let currentGwCat = "all";
+    try {
+      const savedCat = localStorage.getItem(GW_CAT_KEY);
+      if (savedCat && GW_CATEGORIES.some((c) => c.id === savedCat)) currentGwCat = savedCat;
+    } catch (e) {}
+
+    let currentGwId = "ex1";
     try {
       const savedGw = localStorage.getItem(GW_KEY);
       if (savedGw && GROUNDWORK_EXERCISES.some((ex) => ex.id === savedGw)) currentGwId = savedGw;
+    } catch (e) {}
+
+    let selectedColicSigns = [];
+    try {
+      const savedColic = JSON.parse(localStorage.getItem(COLIC_KEY) || "[]");
+      if (Array.isArray(savedColic)) selectedColicSigns = savedColic;
     } catch (e) {}
 
     let collapsedSections = {};
@@ -2127,6 +2735,100 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function renderPestDiseases() {
+      const el = document.getElementById("pest-disease-list");
+      if (!el) return;
+      el.innerHTML = PEST_DISEASES
+        .map((item) => {
+          const pillCls = item.hasVax ? "plant-risk-pill pill-vax-yes" : "plant-risk-pill pill-vax-no";
+          return `
+            <div class="disease-item">
+              <div class="disease-top">
+                <span>${escapeHtml(item.pest)} → ${escapeHtml(item.disease)}</span>
+                <span class="${pillCls}">${escapeHtml(item.vaxBadge)}</span>
+              </div>
+              <div class="disease-desc">${escapeHtml(item.desc)}</div>
+              <div class="disease-protect"><strong>Schutz &amp; Vorsorge:</strong> ${escapeHtml(item.protect)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function saveColicSelections() {
+      try {
+        localStorage.setItem(COLIC_KEY, JSON.stringify(selectedColicSigns));
+      } catch (e) {}
+    }
+
+    function toggleColicSign(id) {
+      if (selectedColicSigns.includes(id)) {
+        selectedColicSigns = selectedColicSigns.filter((x) => x !== id);
+      } else {
+        selectedColicSigns.push(id);
+      }
+      saveColicSelections();
+      renderColicSymptomChecker();
+    }
+
+    function clearColicSelections() {
+      selectedColicSigns = [];
+      saveColicSelections();
+      renderColicSymptomChecker();
+    }
+
+    function renderColicSymptomChecker() {
+      const redIds = new Set(COLIC_RED_SIGNS.map((s) => s.id));
+      const redEl = document.getElementById("colic-red-chips");
+      const yellowEl = document.getElementById("colic-yellow-chips");
+      const bannerEl = document.getElementById("colic-action-banner");
+
+      redEl.innerHTML = COLIC_RED_SIGNS
+        .map((s) => {
+          const active = selectedColicSigns.includes(s.id) ? "selected-red" : "";
+          return `<button type="button" class="colic-chip ${active}" onclick="toggleColicSign('${s.id}')">${escapeHtml(s.label)}</button>`;
+        })
+        .join("");
+
+      yellowEl.innerHTML = COLIC_YELLOW_SIGNS
+        .map((s) => {
+          const active = selectedColicSigns.includes(s.id) ? "selected-yellow" : "";
+          return `<button type="button" class="colic-chip ${active}" onclick="toggleColicSign('${s.id}')">${escapeHtml(s.label)}</button>`;
+        })
+        .join("");
+
+      const activeRed = selectedColicSigns.filter((id) => redIds.has(id));
+      const activeYellow = selectedColicSigns.filter((id) => !redIds.has(id));
+
+      bannerEl.className = "colic-action-banner";
+
+      if (activeRed.length > 0) {
+        bannerEl.classList.add("verdict-red");
+        bannerEl.innerHTML = `
+          <span class="colic-action-title">🚨 SOFORT TIERARZT RUFEN (Notfall-Anzeichen erkannt)</span>
+          Starke Schmerz-, Kreislauf- oder Notfallzeichen (z. B. Wälzen, Schlagen, Kreislauf/Schweiß, Apathie) sind bei Kolik ein Alarmzeichen. Pferd sichern, ruhig im Blick behalten (falls möglich und sicher locker im Schritt führen, nicht hetzen) und keine Eigenmedikation ohne Tierarzt geben.
+        `;
+      } else if (activeYellow.length >= 2) {
+        bannerEl.classList.add("verdict-yellow");
+        bannerEl.innerHTML = `
+          <span class="colic-action-title">⚠️ TIERARZT INFORMIEREN &amp; ENG OBSERVIEREN</span>
+          Mehrere frühe Verhaltenshinweise bzw. Kolik-Auslöser (z. B. Unruhe, Umschauen/Flehmen, Futterverweigerung, Frost/Trinkmangel) liegen vor. Tierarzt telefonisch abklären, engmaschig beobachten und bei Schmerzzeichen sofort holen.
+        `;
+      } else if (activeYellow.length === 1) {
+        bannerEl.classList.add("verdict-yellow");
+        bannerEl.innerHTML = `
+          <span class="colic-action-title">👀 BEOBACHTEN &amp; URSACHE PRÜFEN</span>
+          Ein einzelner Hinweis oder Kolik-Risikofaktor ist markiert. Wasser/Tränke, Raufutter, Kotabsatz und Verhalten in kurzen Abständen kontrollieren – bei Verschlechterung oder weiteren Symptomen Tierarzt rufen.
+        `;
+      } else {
+        bannerEl.classList.add("verdict-green");
+        bannerEl.innerHTML = `
+          <span class="colic-action-title">✅ KEINE SYMPTOME ANGEWÄHLT – BEOBACHTEN</span>
+          Wähle oben an, was du am Pferd siehst (z. B. Wälzen, Scharren, Umschauen, Flehmen, Futterverweigerung oder Risikofaktoren wie Frost/Futterwechsel), um eine sofortige Einschätzung zu erhalten.
+        `;
+      }
     }
 
     function formatKg(val) {
@@ -2184,20 +2886,60 @@
       document.getElementById("hay-note").textContent = cfg.note;
     }
 
+    function selectGwCategory(catId) {
+      currentGwCat = catId;
+      try {
+        localStorage.setItem(GW_CAT_KEY, currentGwCat);
+      } catch (e) {}
+      const filtered = currentGwCat === "all"
+        ? GROUNDWORK_EXERCISES
+        : GROUNDWORK_EXERCISES.filter((ex) => ex.cat === currentGwCat);
+      const nextEx = filtered.some((ex) => ex.id === currentGwId) ? currentGwId : (filtered[0] ? filtered[0].id : "ex1");
+      renderGroundwork(nextEx);
+    }
+
+    function pickRandomGroundwork() {
+      const filtered = currentGwCat === "all"
+        ? GROUNDWORK_EXERCISES
+        : GROUNDWORK_EXERCISES.filter((ex) => ex.cat === currentGwCat);
+      if (!filtered.length) return;
+      let candidate = filtered[Math.floor(Math.random() * filtered.length)];
+      if (filtered.length > 1 && candidate.id === currentGwId) {
+        const others = filtered.filter((ex) => ex.id !== currentGwId);
+        candidate = others[Math.floor(Math.random() * others.length)];
+      }
+      renderGroundwork(candidate.id);
+      showToast(`🎲 Übung des Tages: ${candidate.tab}`);
+    }
+
     function renderGroundwork(gwId = currentGwId) {
-      const selected = GROUNDWORK_EXERCISES.find((ex) => ex.id === gwId) || GROUNDWORK_EXERCISES[0];
+      const filtered = currentGwCat === "all"
+        ? GROUNDWORK_EXERCISES
+        : GROUNDWORK_EXERCISES.filter((ex) => ex.cat === currentGwCat);
+
+      const selected = filtered.find((ex) => ex.id === gwId)
+        || GROUNDWORK_EXERCISES.find((ex) => ex.id === gwId)
+        || filtered[0]
+        || GROUNDWORK_EXERCISES[0];
+
       currentGwId = selected.id;
       try {
         localStorage.setItem(GW_KEY, currentGwId);
       } catch (e) {}
 
-      document.getElementById("gw-count-badge").textContent = `${GROUNDWORK_EXERCISES.length} Übungen`;
+      document.getElementById("gw-count-badge").textContent = `${filtered.length} / ${GROUNDWORK_EXERCISES.length} Übungen`;
+
+      const catRowEl = document.getElementById("gw-cat-row");
+      catRowEl.innerHTML = GW_CATEGORIES
+        .map((c) => `<button type="button" class="gw-cat-btn ${c.id === currentGwCat ? "active-pill" : ""}" onclick="selectGwCategory('${c.id}')">${escapeHtml(c.label)}</button>`)
+        .join("") + `<button type="button" class="gw-random-btn" onclick="pickRandomGroundwork()" title="Zufällige Übung aus aktueller Auswahl">🎲 Zufall</button>`;
 
       const tabsEl = document.getElementById("gw-tabs");
-      tabsEl.innerHTML = GROUNDWORK_EXERCISES
+      tabsEl.innerHTML = filtered
         .map((ex) => `<button type="button" class="gw-tab-btn ${ex.id === selected.id ? "active-pill" : ""}" onclick="renderGroundwork('${ex.id}')">${escapeHtml(ex.tab)}</button>`)
         .join("");
 
+      const svgMarkup = SVG_TEMPLATES[selected.svgKey] || SVG_TEMPLATES.lead;
       const detailEl = document.getElementById("gw-detail");
       detailEl.innerHTML = `
         <div class="gw-header">
@@ -2207,7 +2949,7 @@
           </div>
           <span class="gw-level-pill">${escapeHtml(selected.level)}</span>
         </div>
-        <div class="gw-diagram-wrap">${selected.svg}</div>
+        <div class="gw-diagram-wrap">${svgMarkup}</div>
         <div class="gw-legend">
           <span><i class="gw-dot" style="background:#f5ead0;"></i> Pferd</span>
           <span><i class="gw-dot" style="background:#38bdf8;"></i> Mensch</span>
@@ -3279,6 +4021,8 @@
     applyCollapsedState();
     syncProfileButtons();
     initHayCalculator();
+    renderColicSymptomChecker();
+    renderPestDiseases();
     renderGroundwork(currentGwId);
     showRandomFact();
     renderTodos();
