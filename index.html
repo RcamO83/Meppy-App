@@ -165,8 +165,9 @@
     }
 
     .search-bar input,
-    .note-input {
-      flex: 1;
+    .note-input,
+    .hay-input,
+    .hay-select {
       background: #101915;
       border: 1px solid #2c4037;
       border-radius: 10px;
@@ -176,8 +177,15 @@
       outline: none;
     }
 
+    .search-bar input,
+    .note-input {
+      flex: 1;
+    }
+
     .search-bar input:focus,
-    .note-input:focus {
+    .note-input:focus,
+    .hay-input:focus,
+    .hay-select:focus {
       border-color: var(--accent);
     }
 
@@ -614,6 +622,98 @@
       font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    /* Heu-Rechner */
+    .hay-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+
+    .hay-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hay-field label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hay-input,
+    .hay-select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hay-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .hay-preset-btn {
+      font-size: 0.71rem;
+      padding: 4px 8px;
+      background: #101915;
+    }
+
+    .hay-result-card {
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hay-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hay-main-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hay-range-val {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hay-meals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .hay-meal-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid #283b33;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .hay-meal-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.8rem;
+      margin-bottom: 1px;
     }
 
     /* Bodenarbeit & Longieren */
@@ -1237,6 +1337,57 @@
       </div>
     </section>
 
+    <section class="info-card" data-collapse-id="hay">
+      <div class="collapsible-head" onclick="toggleSection('hay')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🌾 Heu-Rechner (pro Pferd &amp; Tag)</span>
+        </div>
+        <span class="info-badge state-low" id="hay-badge">6,8 kg / Tag</span>
+      </div>
+      <div class="card-body">
+        <div class="hay-controls">
+          <div class="hay-field">
+            <label for="hay-weight-input">Körpergewicht (kg)</label>
+            <input type="number" id="hay-weight-input" class="hay-input" min="80" max="1200" step="5" value="450" oninput="calculateHay()" />
+          </div>
+          <div class="hay-field">
+            <label for="hay-mode-select">Fütterungsziel</label>
+            <select id="hay-mode-select" class="hay-select" onchange="calculateHay()">
+              <option value="diet">Rehe / EMS / Diät (1,5 kg / 100 kg)</option>
+              <option value="normal">Normal / Erhaltung (1,8 kg / 100 kg)</option>
+              <option value="senior">Senior / Aufbau (2,2 kg / 100 kg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hay-presets">
+          <button type="button" class="hay-preset-btn" onclick="setHayWeight(350)">350 kg (Isländer)</button>
+          <button type="button" class="hay-preset-btn" onclick="setHayWeight(420)">420 kg (Pony)</button>
+          <button type="button" class="hay-preset-btn" onclick="setHayWeight(500)">500 kg (Kleinpferd)</button>
+          <button type="button" class="hay-preset-btn" onclick="setHayWeight(600)">600 kg (Warmblut)</button>
+        </div>
+
+        <div class="hay-result-card">
+          <div class="hay-main-row">
+            <span class="hay-main-val" id="hay-main-result">6,8 kg Heu / Tag</span>
+            <span class="hay-range-val" id="hay-range-result">Spanne: 6,8 – 7,7 kg</span>
+          </div>
+          <div class="hay-meals-grid">
+            <div class="hay-meal-box" id="hay-split-2">
+              <strong>2 Mahlzeiten:</strong>
+              je ca. 3,4 kg pro Fütterung
+            </div>
+            <div class="hay-meal-box" id="hay-split-3">
+              <strong>3 Mahlzeiten:</strong>
+              je ca. 2,3 kg pro Fütterung
+            </div>
+          </div>
+          <div class="info-note" id="hay-note">Faustwert bei reiner Heufütterung ohne Weidegang. Bei engmaschigen Heunetzen Fresspausen über 4 Stunden vermeiden.</div>
+        </div>
+      </div>
+    </section>
+
     <section class="info-card" data-collapse-id="ride">
       <div class="collapsible-head" onclick="toggleSection('ride')">
         <div class="collapsible-title-wrap">
@@ -1424,6 +1575,7 @@
     const COLLAPSE_KEY = "meppy_collapsed_sections_v1";
     const PROFILE_KEY = "meppy_horse_profile_v1";
     const GW_KEY = "meppy_groundwork_tab_v1";
+    const HAY_KEY = "meppy_hay_calc_v1";
     const STEP_MS = 30 * 60 * 1000;
 
     const PRESETS = {
@@ -1458,6 +1610,27 @@
           high: "Meist unproblematisch; bei Stoffwechselauffälligkeiten oder sehr kurzem Gras Weidezeit maßvoll halten."
         },
         blanketFactor: "senior"
+      }
+    };
+
+    const HAY_MODES = {
+      diet: {
+        factor: 1.5,
+        minFactor: 1.5,
+        maxFactor: 1.7,
+        note: "Rehe / EMS / Diät: ca. 1,5 kg Heu pro 100 kg Körpergewicht als tägliches Minimum für eine gesunde Verdauung (ggf. Heu wässern und über engmaschige Netze auf mehrere Portionen verteilen)."
+      },
+      normal: {
+        factor: 1.8,
+        minFactor: 1.7,
+        maxFactor: 2.0,
+        note: "Normal / Erhaltung: ca. 1,7–2,0 kg Heu pro 100 kg Körpergewicht pro Tag bei reiner Heufütterung ohne Weidegras."
+      },
+      senior: {
+        factor: 2.2,
+        minFactor: 2.0,
+        maxFactor: 2.5,
+        note: "Senior / Aufbau: ca. 2,0–2,5 kg Heu pro 100 kg Körpergewicht pro Tag. Bei abgenutzten Zähnen einen Teil durch eingeweichte Heucobs ersetzen."
       }
     };
 
@@ -1806,7 +1979,6 @@
       "Wusstest du, dass Pferde beim Fressen von Gras seitlich mit den Backenzähnen mahlen? Dadurch wird das Futter gut zerkleinert und mit Speichel vermischt.",
       "Wusstest du, dass auch ältere Pferde mit guter Zahnpflege und passendem Raufutter noch lange fit bleiben können? Aufmerksame Beobachtung von Futteraufnahme und Kondition zahlt sich aus.",
       "Wusstest du, dass der beste Ratgeber am Pferd oft ein waches Auge und gesunder Menschenverstand sind? Jedes Pferd zeigt im Alltag, was ihm guttut und wo es Unterstützung braucht.",
-      // 50 zusätzliche Fakten (Nr. 56 bis 105)
       "Wusstest du, dass erwachsene Pferde im Schnitt etwa 20 bis 60 Liter Wasser pro Tag trinken? Bei Hitze, Arbeit oder trockener Fütterung kann der Bedarf noch steigen.",
       "Wusstest du, dass der Darmtrakt eines Pferdes insgesamt rund 25 bis 30 Meter lang sein kann? Davon entfällt der größte Teil auf den Dick- und Blinddarm.",
       "Wusstest du, dass Pferde beim Fressen am Boden oft eine natürlichere Kopf- und Halsposition einnehmen? Das hilft, Kiefer, Nacken und Speichelfluss im Gleichgewicht zu halten.",
@@ -1957,6 +2129,61 @@
         .replace(/"/g, "&quot;");
     }
 
+    function formatKg(val) {
+      return val.toFixed(1).replace(".", ",");
+    }
+
+    function initHayCalculator() {
+      let savedWeight = 450;
+      let savedMode = currentProfile === "sensitive" ? "diet" : currentProfile === "senior" ? "senior" : "normal";
+      try {
+        const saved = JSON.parse(localStorage.getItem(HAY_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          if (Number(saved.weight) >= 50 && Number(saved.weight) <= 1500) savedWeight = Number(saved.weight);
+          if (saved.mode && HAY_MODES[saved.mode]) savedMode = saved.mode;
+        }
+      } catch (e) {}
+      document.getElementById("hay-weight-input").value = savedWeight;
+      document.getElementById("hay-mode-select").value = savedMode;
+      calculateHay();
+    }
+
+    function setHayWeight(kg) {
+      document.getElementById("hay-weight-input").value = kg;
+      calculateHay();
+    }
+
+    function calculateHay() {
+      const weightInput = document.getElementById("hay-weight-input");
+      const modeSelect = document.getElementById("hay-mode-select");
+      let weight = parseFloat(weightInput.value);
+      if (Number.isNaN(weight) || weight <= 0) {
+        weight = 0;
+      }
+      const modeKey = HAY_MODES[modeSelect.value] ? modeSelect.value : "diet";
+      const cfg = HAY_MODES[modeKey];
+
+      try {
+        if (weight > 0) {
+          localStorage.setItem(HAY_KEY, JSON.stringify({ weight, mode: modeKey }));
+        }
+      } catch (e) {}
+
+      const targetKg = (weight / 100) * cfg.factor;
+      const minKg = (weight / 100) * cfg.minFactor;
+      const maxKg = (weight / 100) * cfg.maxFactor;
+
+      document.getElementById("hay-badge").textContent = `${formatKg(targetKg)} kg / Tag`;
+      document.getElementById("hay-main-result").textContent = `${formatKg(targetKg)} kg Heu / Tag`;
+      document.getElementById("hay-range-result").textContent = `Spanne: ${formatKg(minKg)} – ${formatKg(maxKg)} kg`;
+
+      const per2 = targetKg / 2;
+      const per3 = targetKg / 3;
+      document.getElementById("hay-split-2").innerHTML = `<strong>2 Mahlzeiten:</strong> je ca. ${formatKg(per2)} kg pro Fütterung`;
+      document.getElementById("hay-split-3").innerHTML = `<strong>3 Mahlzeiten:</strong> je ca. ${formatKg(per3)} kg pro Fütterung`;
+      document.getElementById("hay-note").textContent = cfg.note;
+    }
+
     function renderGroundwork(gwId = currentGwId) {
       const selected = GROUNDWORK_EXERCISES.find((ex) => ex.id === gwId) || GROUNDWORK_EXERCISES[0];
       currentGwId = selected.id;
@@ -2032,6 +2259,14 @@
       } catch (e) {}
       syncProfileButtons();
       renderAdviceBox();
+
+      const hayModeMap = { sensitive: "diet", normal: "normal", senior: "senior" };
+      const haySelect = document.getElementById("hay-mode-select");
+      if (haySelect && hayModeMap[profileKey]) {
+        haySelect.value = hayModeMap[profileKey];
+        calculateHay();
+      }
+
       showToast(`Profil: ${PROFILES[currentProfile].label}`);
     }
 
@@ -3043,6 +3278,7 @@
 
     applyCollapsedState();
     syncProfileButtons();
+    initHayCalculator();
     renderGroundwork(currentGwId);
     showRandomFact();
     renderTodos();
