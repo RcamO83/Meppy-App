@@ -59,7 +59,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: calc(18px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(44px + env(safe-area-inset-bottom));
     }
 
     .app {
@@ -67,17 +67,17 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .header {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .location-row {
@@ -88,7 +88,7 @@
     }
 
     .location-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -96,9 +96,10 @@
     }
 
     .timestamp {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .btn-group {
@@ -112,10 +113,10 @@
       border: 1px solid #324a40;
       border-radius: 10px;
       padding: 7px 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
     }
 
     button:hover {
@@ -126,16 +127,36 @@
       transform: scale(0.98);
     }
 
+    button.active-pill {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
     .preset-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      align-items: center;
     }
 
     .preset-btn {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 5px 9px;
       background: #101915;
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .profile-btn {
+      font-size: 0.73rem;
+      padding: 6px 7px;
+      background: #101915;
+      text-align: center;
     }
 
     .search-bar {
@@ -151,7 +172,7 @@
       border-radius: 10px;
       padding: 8px 11px;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
     }
 
@@ -367,7 +388,7 @@
     body.level-high #sunflower-head { animation: flowerSad 5s ease-in-out infinite; }
 
     .status-content {
-      padding: 16px 18px 18px;
+      padding: 15px 17px 17px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -377,7 +398,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -390,7 +412,16 @@
       border-radius: 999px;
       padding: 5px 12px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+    }
+
+    .profile-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 999px;
+      padding: 4px 10px;
     }
 
     .dot {
@@ -401,19 +432,19 @@
     }
 
     .status-headline {
-      font-size: 1.2rem;
+      font-size: 1.16rem;
       font-weight: 700;
       line-height: 1.25;
     }
 
     .status-reason {
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       color: var(--muted);
       line-height: 1.45;
     }
 
     .advice-box {
-      margin-top: 4px;
+      margin-top: 2px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--card-border);
       border-radius: 14px;
@@ -421,7 +452,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.4;
     }
 
@@ -436,63 +467,97 @@
     .weather-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .weather-box {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 12px 14px;
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 14px;
+      padding: 10px 12px;
     }
 
     .weather-label {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .weather-value {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
     }
 
     .weather-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .info-card {
+    .info-card,
+    .trend-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .info-head {
+    .collapsible-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .collapsible-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .chevron {
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .card-collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .card-collapsed .card-body {
+      display: none;
     }
 
     .info-title {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
     }
 
     .info-badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .info-badge.state-high {
@@ -514,13 +579,13 @@
     }
 
     .info-note {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
       line-height: 1.42;
     }
 
     .fact-text {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text);
       line-height: 1.45;
     }
@@ -536,17 +601,17 @@
     }
 
     .ride-thumb-icon {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       line-height: 1;
     }
 
     .ride-thumb-title {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 700;
     }
 
     .ride-thumb-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -580,12 +645,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
     }
 
     .plant-risk-pill {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -608,7 +673,7 @@
     }
 
     .plant-sym {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       line-height: 1.35;
     }
@@ -631,18 +696,18 @@
     }
 
     .hour-time {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--muted);
       font-weight: 600;
     }
 
     .hour-temp {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
 
     .hour-sub {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--muted);
     }
 
@@ -655,7 +720,7 @@
     }
 
     .timer-display {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
@@ -667,8 +732,8 @@
     }
 
     .pest-tag {
-      font-size: 0.76rem;
-      padding: 4px 9px;
+      font-size: 0.74rem;
+      padding: 4px 8px;
       border-radius: 10px;
       background: #101915;
       border: 1px solid #2c4037;
@@ -685,52 +750,60 @@
       color: #fde047;
     }
 
-    .trend-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .trend-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .trend-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .trend-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
     .chart-box {
       position: relative;
-      height: 160px;
+      height: 155px;
       width: 100%;
     }
 
-    .demo-bar {
-      background: var(--card);
-      border: 1px dashed #354d43;
-      border-radius: 16px;
-      padding: 12px 14px;
+    .todo-add-row {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .demo-title {
-      font-size: 0.78rem;
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .todo-text.done {
+      text-decoration: line-through;
       color: var(--muted);
+    }
+
+    .todo-del {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 0.78rem;
+    }
+
+    .todo-del:hover {
+      color: #fca5a5;
+      background: transparent;
     }
 
     .demo-buttons {
@@ -740,7 +813,7 @@
     }
 
     .disclaimer {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       text-align: center;
       line-height: 1.45;
@@ -753,6 +826,31 @@
       color: var(--text);
       margin-bottom: 4px;
     }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #1e2f28;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body class="level-low">
@@ -761,18 +859,30 @@
       <div class="location-row">
         <div>
           <div class="location-title">📍 <span id="location-name">Wittingen</span></div>
-          <div class="timestamp" id="timestamp">Lade Wetterdaten…</div>
+          <div class="timestamp">
+            <span id="timestamp">Lade Wetterdaten…</span>
+            <span id="place-clock"> · Ortszeit: --:--:-- Uhr</span>
+          </div>
         </div>
         <div class="btn-group">
+          <button type="button" id="toggle-all-btn" title="Alle Bereiche ein- oder ausklappen">Kompakt</button>
           <button type="button" id="share-btn" title="Link teilen oder kopieren">Teilen</button>
           <button type="button" id="gps-btn" title="Aktuellen Standort nutzen">GPS</button>
           <button type="button" id="refresh-btn" title="Neu laden">↻</button>
         </div>
       </div>
+
       <div class="preset-row">
         <button type="button" class="preset-btn" onclick="selectPreset('wittingen')">Wittingen</button>
         <button type="button" class="preset-btn" onclick="selectPreset('trail')">Ausreitgebiet</button>
       </div>
+
+      <div class="profile-row" role="group" aria-label="Pferde-Profil">
+        <button type="button" class="profile-btn active-pill" data-profile="sensitive" onclick="selectProfile('sensitive')">⚠️ Rehe / EMS</button>
+        <button type="button" class="profile-btn" data-profile="normal" onclick="selectProfile('normal')">🐎 Normal / Aufbau</button>
+        <button type="button" class="profile-btn" data-profile="senior" onclick="selectProfile('senior')">🧓 Senior / Robust</button>
+      </div>
+
       <form class="search-bar" id="search-form">
         <input type="text" id="city-input" placeholder="Ort eingeben (z. B. Wittingen)…" />
         <button type="submit">Suchen</button>
@@ -813,19 +923,6 @@
 
           <path d="M0 156 Q95 134 195 154 T360 148 L360 245 L0 245 Z" fill="#6ab549" />
           <path d="M0 172 Q130 158 250 174 T360 168 L360 245 L0 245 Z" fill="#579e39" />
-
-          <g id="frost-layer">
-            <path d="M0 156 Q95 134 195 154 T360 148 L360 245 L0 245 Z" fill="#e0f2fe" opacity="0.28" />
-            <path d="M0 172 Q130 158 250 174 T360 168 L360 245 L0 245 Z" fill="#f0f9ff" opacity="0.26" />
-            <g stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.72">
-              <path d="M22 190 L28 190 M25 187 L25 193" />
-              <path d="M92 214 L98 214 M95 211 L95 217" />
-              <path d="M168 188 L174 188 M171 185 L171 191" />
-              <path d="M214 218 L220 218 M217 215 L217 221" />
-              <path d="M286 196 L292 196 M289 193 L289 199" />
-              <path d="M336 220 L342 220 M339 217 L339 223" />
-            </g>
-          </g>
 
           <g id="horse">
             <path d="M54 128 Q26 142 32 188 Q43 176 47 194 Q58 170 60 140 Z" fill="#f5ead0" stroke="#222" stroke-width="2" />
@@ -879,6 +976,19 @@
               <path id="flower-mouth-happy" d="M241 146 Q248 153 255 146" fill="none" stroke="#fef3c7" stroke-width="2.3" stroke-linecap="round" />
               <line id="flower-mouth-mid" x1="242" y1="147" x2="254" y2="147" stroke="#fef3c7" stroke-width="2.3" stroke-linecap="round" display="none" />
               <path id="flower-mouth-sad" d="M241 151 Q248 144 255 151" fill="none" stroke="#fef3c7" stroke-width="2.3" stroke-linecap="round" display="none" />
+            </g>
+          </g>
+
+          <g id="frost-layer">
+            <path d="M0 156 Q95 134 195 154 T360 148 L360 245 L0 245 Z" fill="#e0f2fe" opacity="0.22" />
+            <path d="M0 172 Q130 158 250 174 T360 168 L360 245 L0 245 Z" fill="#f0f9ff" opacity="0.2" />
+            <g stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.72">
+              <path d="M22 190 L28 190 M25 187 L25 193" />
+              <path d="M92 214 L98 214 M95 211 L95 217" />
+              <path d="M168 188 L174 188 M171 185 L171 191" />
+              <path d="M214 218 L220 218 M217 215 L217 221" />
+              <path d="M286 196 L292 196 M289 193 L289 199" />
+              <path d="M336 220 L342 220 M339 217 L339 223" />
             </g>
           </g>
 
@@ -946,136 +1056,204 @@
       <div class="status-content">
         <div class="badge-row">
           <span class="badge"><span class="dot"></span> <span id="risk-label">Fruktan: Gering</span></span>
+          <span class="profile-tag" id="active-profile-label">Profil: Rehe / EMS</span>
         </div>
         <div class="status-headline" id="risk-headline">Gute Weidebedingungen</div>
         <div class="status-reason" id="risk-reason">Milde Temperaturen und gedämpftes Licht fördern normales Graswachstum ohne starke Fruktanspeicherung.</div>
         <div class="advice-box">
-          <div class="advice-row" id="advice-risk"><strong>Rehe &amp; gefährdet:</strong> --</div>
-          <div class="advice-row" id="advice-safe"><strong>Komplett ungefährdet:</strong> --</div>
+          <div class="advice-row" id="advice-profile"><strong>Aktives Profil:</strong> --</div>
           <div class="advice-row" id="advice-blanket"><strong>Decke / Schutzdecke:</strong> --</div>
         </div>
       </div>
     </section>
 
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">🐎 Ausritt-Empfehlung</span>
+    <section class="info-card" data-collapse-id="weather">
+      <div class="collapsible-head" onclick="toggleSection('weather')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🌤️ Aktuelle Wetterwerte</span>
+        </div>
+        <span class="info-badge" id="weather-quick-badge">-- °C</span>
+      </div>
+      <div class="card-body">
+        <div class="weather-grid">
+          <div class="weather-box">
+            <div class="weather-label">Temperatur / Gefühlt</div>
+            <div class="weather-value" id="temp-now">-- °C</div>
+            <div class="weather-sub" id="temp-min">Gefühlt: -- °C · Nacht: -- °C</div>
+          </div>
+          <div class="weather-box">
+            <div class="weather-label">Wetterlage &amp; Wolken</div>
+            <div class="weather-value" id="weather-desc">--</div>
+            <div class="weather-sub" id="cloud-cover">Bewölkung: -- %</div>
+          </div>
+          <div class="weather-box">
+            <div class="weather-label">Niederschlag &amp; Feuchte</div>
+            <div class="weather-value" id="precip-now">-- mm</div>
+            <div class="weather-sub" id="humidity-now">Luftfeuchte: -- %</div>
+          </div>
+          <div class="weather-box">
+            <div class="weather-label">Wind, Böen &amp; Tag</div>
+            <div class="weather-value" id="wind-now">-- km/h</div>
+            <div class="weather-sub" id="day-phase">Böen: -- · Ortszeit: --:--</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-card" data-collapse-id="ride">
+      <div class="collapsible-head" onclick="toggleSection('ride')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🐎 Ausritt-Empfehlung</span>
+        </div>
         <span class="info-badge state-mid" id="ride-badge">Mitte</span>
       </div>
-      <div class="ride-thumb-row">
-        <span class="ride-thumb-icon" id="ride-thumb-icon">✋</span>
-        <div>
-          <div class="ride-thumb-title" id="ride-thumb-title">Daumen Mitte</div>
-          <div class="ride-thumb-sub" id="ride-thumb-sub">Wetter, Insekten &amp; Pollen werden geprüft…</div>
+      <div class="card-body">
+        <div class="ride-thumb-row">
+          <span class="ride-thumb-icon" id="ride-thumb-icon">✋</span>
+          <div>
+            <div class="ride-thumb-title" id="ride-thumb-title">Daumen Mitte</div>
+            <div class="ride-thumb-sub" id="ride-thumb-sub">Wetter, Insekten &amp; Pollen werden geprüft…</div>
+          </div>
         </div>
-      </div>
-      <div class="info-note" id="ride-detail-note">Insekten und Pollenflug fließen saison- und wetterabhängig in die Bewertung ein.</div>
-    </section>
-
-    <section class="weather-grid">
-      <div class="weather-box">
-        <div class="weather-label">Aktuelle Temperatur</div>
-        <div class="weather-value" id="temp-now">-- °C</div>
-        <div class="weather-sub" id="temp-min">Nachttiefstwert: -- °C</div>
-      </div>
-      <div class="weather-box">
-        <div class="weather-label">Wetterlage &amp; Sonne</div>
-        <div class="weather-value" id="weather-desc">--</div>
-        <div class="weather-sub" id="cloud-cover">Bewölkung: -- %</div>
-      </div>
-      <div class="weather-box">
-        <div class="weather-label">Niederschlag</div>
-        <div class="weather-value" id="precip-now">-- mm</div>
-        <div class="weather-sub" id="humidity-now">Luftfeuchte: -- %</div>
-      </div>
-      <div class="weather-box">
-        <div class="weather-label">Wind</div>
-        <div class="weather-value" id="wind-now">-- km/h</div>
-        <div class="weather-sub" id="day-phase">Uhrzeit: --</div>
+        <div class="info-note" id="ride-detail-note">Insekten und Pollenflug fließen saison- und wetterabhängig in die Bewertung ein.</div>
       </div>
     </section>
 
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">💡 Wusstest du schon?</span>
-        <button type="button" id="next-fact-btn" style="padding: 3px 9px; font-size: 0.74rem;">Nächster Fakt ↻</button>
-      </div>
-      <div class="fact-text" id="horse-fact-text">Lade Pferdewissen…</div>
-    </section>
-
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">🌿 Saisonale Giftpflanzen (Pferde)</span>
-        <span class="info-badge" id="plant-month-badge">Monat</span>
-      </div>
-      <div class="plant-list" id="seasonal-plant-list"></div>
-      <div class="info-note">Gefilterte Auswahl aktueller Pflanzen für Pferde inkl. typischer Vergiftungssymptome.</div>
-    </section>
-
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">🕒 Tagesverlauf (nächste Stunden)</span>
+    <section class="info-card" data-collapse-id="hourly">
+      <div class="collapsible-head" onclick="toggleSection('hourly')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🕒 Tagesverlauf &amp; Weide-Check</span>
+        </div>
         <span class="info-badge" id="wind-hint-badge">Wind ruhig</span>
       </div>
-      <div class="hourly-strip" id="hourly-strip"></div>
-      <div class="info-note" id="wind-ground-note">Tränke, Boden und Wind werden mit den aktuellen Daten geprüft.</div>
+      <div class="card-body">
+        <div class="hourly-strip" id="hourly-strip"></div>
+        <div class="info-note" id="wind-ground-note">Tränke, Boden und Wind werden mit den aktuellen Daten geprüft.</div>
+      </div>
     </section>
 
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">🩺 Kolik-Wetter &amp; Kreislauf-Check</span>
+    <section class="info-card" data-collapse-id="colic">
+      <div class="collapsible-head" onclick="toggleSection('colic')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🩺 Kolik-Wetter &amp; Kreislauf-Check</span>
+        </div>
         <span class="info-badge state-low" id="colic-badge">Lade…</span>
       </div>
-      <div class="info-note" id="colic-note">Prüft Temperatursprünge, trockenen Frost und schwüle Kreislaufbelastung.</div>
+      <div class="card-body">
+        <div class="info-note" id="colic-note">Prüft Temperatursprünge, trockenen Frost und schwüle Kreislaufbelastung.</div>
+      </div>
     </section>
 
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">⏱️ Weidezeit-Timer</span>
-        <span class="info-badge" id="timer-last">Letzte Zeit: --</span>
+    <section class="info-card" data-collapse-id="pests">
+      <div class="collapsible-head" onclick="toggleSection('pests')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🦟 Plagegeister &amp; Parasiten-Trend</span>
+        </div>
+        <span class="info-badge" id="pest-overall">Lade…</span>
       </div>
-      <div class="timer-row">
-        <span class="timer-display" id="timer-display">00:00:00</span>
-        <div class="btn-group">
-          <button type="button" id="timer-toggle-btn">Start</button>
-          <button type="button" id="timer-reset-btn">Reset</button>
+      <div class="card-body">
+        <div class="pest-list" id="pest-tags"></div>
+        <div class="info-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
+      </div>
+    </section>
+
+    <section class="info-card" data-collapse-id="plants">
+      <div class="collapsible-head" onclick="toggleSection('plants')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🌿 Saisonale Giftpflanzen (Pferde)</span>
+        </div>
+        <span class="info-badge" id="plant-month-badge">Monat</span>
+      </div>
+      <div class="card-body">
+        <div class="plant-list" id="seasonal-plant-list"></div>
+        <div class="info-note">Gefilterte Auswahl aktueller Pflanzen für Pferde inkl. typischer Vergiftungssymptome.</div>
+      </div>
+    </section>
+
+    <section class="trend-card" data-collapse-id="chart">
+      <div class="collapsible-head" onclick="toggleSection('chart')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="trend-title">📈 Fruktan-Trend (alle 30 Min.)</span>
+        </div>
+        <span class="info-badge" id="trend-place">Wittingen</span>
+      </div>
+      <div class="card-body">
+        <div class="chart-box">
+          <canvas id="trendChart"></canvas>
         </div>
       </div>
     </section>
 
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">🦟 Plagegeister &amp; Parasiten-Trend</span>
-        <span class="info-badge" id="pest-overall">Lade…</span>
+    <section class="info-card" data-collapse-id="timer">
+      <div class="collapsible-head" onclick="toggleSection('timer')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">⏱️ Weidezeit-Timer</span>
+        </div>
+        <span class="info-badge" id="timer-last">Letzte Zeit: --</span>
       </div>
-      <div class="pest-list" id="pest-tags"></div>
-      <div class="info-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
+      <div class="card-body">
+        <div class="timer-row">
+          <span class="timer-display" id="timer-display">00:00:00</span>
+          <div class="btn-group">
+            <button type="button" id="timer-toggle-btn">Start</button>
+            <button type="button" id="timer-reset-btn">Reset</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="trend-card">
-      <div class="trend-head">
-        <span class="trend-title">Fruktan-Trend (alle 30 Min.)</span>
-        <span class="trend-sub" id="trend-place">Wittingen</span>
+    <section class="info-card" data-collapse-id="todos">
+      <div class="collapsible-head" onclick="toggleSection('todos')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">📝 Stall-Merker &amp; Checkliste</span>
+        </div>
+        <span class="info-badge" id="todo-count">0 offen</span>
       </div>
-      <div class="chart-box">
-        <canvas id="trendChart"></canvas>
+      <div class="card-body">
+        <form class="todo-add-row" id="todo-form">
+          <input type="text" class="note-input" id="todo-input" placeholder="Z. B. Tränke prüfen, Heu nachfüllen, Hufschmied…" />
+          <button type="submit">+</button>
+        </form>
+        <div class="todo-list" id="todo-list"></div>
       </div>
     </section>
 
-    <section class="info-card">
-      <div class="info-head">
-        <span class="info-title">📝 Stall-Merker</span>
-        <span class="info-badge" id="note-status">Gespeichert</span>
+    <section class="info-card" data-collapse-id="fact">
+      <div class="collapsible-head" onclick="toggleSection('fact')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">💡 Wusstest du schon?</span>
+        </div>
+        <button type="button" id="next-fact-btn" onclick="event.stopPropagation(); showRandomFact();" style="padding: 3px 9px; font-size: 0.73rem;">Nächster Fakt ↻</button>
       </div>
-      <input type="text" class="note-input" id="stall-note-input" placeholder="Z. B. Tränke prüfen, Heu nachfüllen, Hufschmied…" />
+      <div class="card-body">
+        <div class="fact-text" id="horse-fact-text">Lade Pferdewissen…</div>
+      </div>
     </section>
 
-    <section class="demo-bar">
-      <div class="demo-title">Ansicht &amp; Animation testen (Vorschau der 3 Stufen):</div>
-      <div class="demo-buttons">
-        <button type="button" onclick="applyPreview('low')">🟢 Gering</button>
-        <button type="button" onclick="applyPreview('mid')">🟡 Mittel</button>
-        <button type="button" onclick="applyPreview('high')">🔴 Hoch / Sehr hoch</button>
+    <section class="info-card" data-collapse-id="preview">
+      <div class="collapsible-head" onclick="toggleSection('preview')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🎨 Vorschau der 3 Stufen</span>
+        </div>
+        <span class="info-badge">Demo</span>
+      </div>
+      <div class="card-body">
+        <div class="demo-buttons">
+          <button type="button" onclick="applyPreview('low')">🟢 Gering</button>
+          <button type="button" onclick="applyPreview('mid')">🟡 Mittel</button>
+          <button type="button" onclick="applyPreview('high')">🔴 Hoch</button>
+        </div>
       </div>
     </section>
 
@@ -1085,16 +1263,51 @@
     </p>
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     /* Copyright (c) 2026 Rocco Campagna - Alle Rechte vorbehalten */
     const STORAGE_KEY = "meppy_fruktan_30m_v1";
-    const NOTE_KEY = "meppy_stall_note_v1";
+    const CACHE_KEY = "meppy_weather_cache_v1";
+    const TODOS_KEY = "meppy_stall_todos_v1";
     const TIMER_KEY = "meppy_pasture_timer_v1";
+    const COLLAPSE_KEY = "meppy_collapsed_sections_v1";
+    const PROFILE_KEY = "meppy_horse_profile_v1";
     const STEP_MS = 30 * 60 * 1000;
 
     const PRESETS = {
       wittingen: { lat: 52.7286, lon: 10.7414, name: "Wittingen" },
       trail: { lat: 52.695, lon: 10.79, name: "Ausreitgebiet" }
+    };
+
+    const PROFILES = {
+      sensitive: {
+        label: "Rehe / EMS",
+        advice: {
+          low: "Weidegang meist möglich – trotzdem langsam anweiden, Futtermenge im Blick behalten und Zustand täglich prüfen.",
+          mid: "Vorsicht: Weidezeit kurz halten oder mit Fressbremse arbeiten; bei akuter Rehe oder EMS Weidegang aussetzen.",
+          high: "Weidegang meiden – stattdessen Heu/Raufaser anbieten und Hufe/Puls sowie Verhalten engmaschig kontrollieren."
+        },
+        blanketFactor: "empfindlich"
+      },
+      normal: {
+        label: "Normal / Aufbau",
+        advice: {
+          low: "Normales Weiden unproblematisch; wie immer auf Bodenverhältnisse, Wasser und ausreichend Raufaser achten.",
+          mid: "Meist gut verträglich; bei extremen Futteraufnahmen oder abgefressenen Flächen Weidezeit moderat halten.",
+          high: "In der Regel unkritisch, bei sehr verfressenen Tieren Weidezeit etwas begrenzen und auf Raufaser achten."
+        },
+        blanketFactor: "normal"
+      },
+      senior: {
+        label: "Senior / Robust",
+        advice: {
+          low: "Entspanntes Weiden möglich; auf gelenkschonenden Boden und ausreichende Wasseraufnahme achten.",
+          mid: "Gut verträglich; bei kühlen oder wechselhaften Tagen auf Kondition, Zähne und Raufaseraufnahme achten.",
+          high: "Meist unproblematisch; bei Stoffwechselauffälligkeiten oder sehr kurzem Gras Weidezeit maßvoll halten."
+        },
+        blanketFactor: "senior"
+      }
     };
 
     const HORSE_FACTS = [
@@ -1186,9 +1399,27 @@
     const MONTH_NAMES = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
     let currentCoords = { ...PRESETS.wittingen };
+    let currentTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin";
+    let currentProfile = "sensitive";
+    try {
+      const savedProfile = localStorage.getItem(PROFILE_KEY);
+      if (savedProfile && PROFILES[savedProfile]) currentProfile = savedProfile;
+    } catch (e) {}
+
+    let collapsedSections = {};
+    try {
+      const savedCollapse = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || "{}");
+      if (savedCollapse && typeof savedCollapse === "object") collapsedSections = savedCollapse;
+    } catch (e) {}
+
     let trendChart = null;
     let lastFactIndex = -1;
+    let lastLevel = "low";
+    let lastLabel = "Fruktan: Gering";
+    let lastHeadline = "Gute Weidebedingungen";
+    let lastReason = "Milde Temperaturen und gedämpftes Licht fördern normales Graswachstum ohne starke Fruktanspeicherung.";
     let lastBlanketAdvice = "Wird anhand der aktuellen Wetterdaten berechnet…";
+    let lastDayPhaseLabel = "Tag";
     let lastWeatherFlags = {
       isNight: false,
       isTwilight: false,
@@ -1205,20 +1436,149 @@
       if (savedTimer && typeof savedTimer === "object") timerState = { ...timerState, ...savedTimer };
     } catch (e) {}
 
-    const ADVICE_BY_LEVEL = {
-      low: {
-        risk: "Weidegang meist gut möglich – trotzdem langsam anweiden und Zustand täglich prüfen.",
-        safe: "Normales Weiden unproblematisch; wie immer auf Bodenverhältnisse und Raufaser achten."
-      },
-      mid: {
-        risk: "Vorsicht: Weidezeit begrenzen (z. B. kurz oder mit Fressbremse) bzw. bei Akutphase/EMS aussetzen.",
-        safe: "In der Regel gut verträglich; bei extremen Futteraufnahmen oder abgefressenen Flächen moderat halten."
-      },
-      high: {
-        risk: "Weidegang meiden oder stark einschränken – stattdessen Heu/Raufaser anbieten und genau beobachten.",
-        safe: "Meist unkritisch, bei sehr verfressenen oder stoffwechselauffälligen Tieren Weidezeit etwas begrenzen."
+    let todos = [];
+    try {
+      const savedTodos = JSON.parse(localStorage.getItem(TODOS_KEY) || "[]");
+      if (Array.isArray(savedTodos)) todos = savedTodos;
+    } catch (e) {}
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyCollapsedState() {
+      document.querySelectorAll("[data-collapse-id]").forEach((sec) => {
+        const id = sec.getAttribute("data-collapse-id");
+        sec.classList.toggle("card-collapsed", Boolean(collapsedSections[id]));
+      });
+    }
+
+    function saveCollapsedState() {
+      try {
+        localStorage.setItem(COLLAPSE_KEY, JSON.stringify(collapsedSections));
+      } catch (e) {}
+    }
+
+    function toggleSection(id) {
+      collapsedSections[id] = !collapsedSections[id];
+      applyCollapsedState();
+      saveCollapsedState();
+    }
+
+    document.getElementById("toggle-all-btn").addEventListener("click", () => {
+      const secs = Array.from(document.querySelectorAll("[data-collapse-id]"));
+      const allCollapsed = secs.every((s) => Boolean(collapsedSections[s.getAttribute("data-collapse-id")]));
+      secs.forEach((s) => {
+        collapsedSections[s.getAttribute("data-collapse-id")] = !allCollapsed;
+      });
+      applyCollapsedState();
+      saveCollapsedState();
+      showToast(allCollapsed ? "Alle Bereiche ausgeklappt" : "Ansicht kompakt eingeklappt");
+    });
+
+    function selectProfile(profileKey) {
+      if (!PROFILES[profileKey]) return;
+      currentProfile = profileKey;
+      try {
+        localStorage.setItem(PROFILE_KEY, currentProfile);
+      } catch (e) {}
+      syncProfileButtons();
+      renderAdviceBox();
+      showToast(`Profil: ${PROFILES[currentProfile].label}`);
+    }
+
+    function syncProfileButtons() {
+      document.querySelectorAll(".profile-btn").forEach((btn) => {
+        btn.classList.toggle("active-pill", btn.getAttribute("data-profile") === currentProfile);
+      });
+      document.getElementById("active-profile-label").textContent = `Profil: ${PROFILES[currentProfile].label}`;
+    }
+
+    function renderAdviceBox() {
+      const safeLevel = PROFILES[currentProfile].advice[lastLevel] ? lastLevel : "mid";
+      const prof = PROFILES[currentProfile];
+      document.getElementById("advice-profile").innerHTML = `<strong>${escapeHtml(prof.label)}:</strong> ${escapeHtml(prof.advice[safeLevel])}`;
+      document.getElementById("advice-blanket").innerHTML = `<strong>Decke / Schutzdecke:</strong> ${escapeHtml(lastBlanketAdvice)}`;
+    }
+
+    function getPlaceTimeParts(tz) {
+      const now = new Date();
+      try {
+        const parts = new Intl.DateTimeFormat("de-DE", {
+          timeZone: tz,
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).formatToParts(now);
+
+        const map = {};
+        for (const p of parts) {
+          if (p.type !== "literal") map[p.type] = p.value;
+        }
+        const hourNum = parseInt(map.hour, 10) % 24;
+        const minuteNum = parseInt(map.minute, 10) || 0;
+        const monthNum = parseInt(map.month, 10);
+        return {
+          hhmm: `${String(hourNum).padStart(2, "0")}:${map.minute}`,
+          hhmmss: `${String(hourNum).padStart(2, "0")}:${map.minute}:${map.second}`,
+          hour: hourNum,
+          minute: minuteNum,
+          minutesOfDay: hourNum * 60 + minuteNum,
+          month: monthNum
+        };
+      } catch (e) {
+        const h = now.getHours();
+        const m = now.getMinutes();
+        return {
+          hhmm: now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
+          hhmmss: now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          hour: h,
+          minute: m,
+          minutesOfDay: h * 60 + m,
+          month: now.getMonth() + 1
+        };
       }
-    };
+    }
+
+    function parseMinutesFromIso(isoStr) {
+      if (!isoStr || typeof isoStr !== "string" || !isoStr.includes("T")) return null;
+      const hm = isoStr.split("T")[1].slice(0, 5);
+      const [h, m] = hm.split(":").map((n) => parseInt(n, 10));
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      return h * 60 + m;
+    }
+
+    function updatePlaceClock() {
+      const info = getPlaceTimeParts(currentTimezone);
+      const clockEl = document.getElementById("place-clock");
+      if (clockEl) {
+        clockEl.textContent = ` · Ortszeit: ${info.hhmmss} Uhr`;
+      }
+      const phaseEl = document.getElementById("day-phase");
+      if (phaseEl && phaseEl.dataset.gust !== undefined) {
+        phaseEl.textContent = `Böen: ${phaseEl.dataset.gust} · ${info.hhmm} Uhr (${lastDayPhaseLabel})`;
+      }
+    }
+
+    setInterval(updatePlaceClock, 1000);
 
     function showRandomFact() {
       let idx;
@@ -1228,8 +1588,6 @@
       lastFactIndex = idx;
       document.getElementById("horse-fact-text").textContent = HORSE_FACTS[idx];
     }
-
-    document.getElementById("next-fact-btn").addEventListener("click", showRandomFact);
 
     function weatherCodeToText(code) {
       if (code === 0) return "Klar";
@@ -1242,15 +1600,10 @@
       return "Wechselhaft";
     }
 
-    function formatDayPhase(isNight, isTwilight, now) {
-      const timeStr = now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-      const phase = isNight ? "Nacht" : isTwilight ? "Dämmerung" : "Tag";
-      return `Uhrzeit: ${timeStr} Uhr · ${phase}`;
-    }
-
-    function evaluateRideRecommendation({ tempNow, precip, wind, weatherCode, month }) {
-      const isStormOrHeavyRain = precip >= 3.0 || wind >= 40 || [95, 96, 99].includes(weatherCode);
-      const isIcyOrExtremeCold = tempNow <= -8 || ([71, 73, 75, 77, 85, 86].includes(weatherCode) && wind >= 25);
+    function evaluateRideRecommendation({ tempNow, precip, wind, gusts, weatherCode, month }) {
+      const effectiveWind = Math.max(wind || 0, gusts || 0);
+      const isStormOrHeavyRain = precip >= 3.0 || effectiveWind >= 45 || [95, 96, 99].includes(weatherCode);
+      const isIcyOrExtremeCold = tempNow <= -8 || ([71, 73, 75, 77, 85, 86].includes(weatherCode) && effectiveWind >= 28);
 
       const insectRisk = tempNow >= 18 && month >= 4 && month <= 10 ? "spürbar/hoch" : tempNow >= 12 && month >= 3 && month <= 11 ? "mäßig" : "kaum aktiv";
       const pollenRisk = month >= 3 && month <= 8 ? "saisonal aktiv" : month >= 1 && month <= 9 ? "gering" : "kaum/keine Belastung";
@@ -1262,11 +1615,11 @@
           badgeClass: "state-high",
           title: "Daumen runter – besser pausieren",
           sub: "Ungünstige/gefährliche Wetter- oder Bodenbedingungen",
-          detail: `Insekten: ${insectRisk} · Pollen: ${pollenRisk}. Bei Starkregen, Sturm oder starkem Frost/Glätte lieber vom Platz oder Stall aus arbeiten.`
+          detail: `Insekten: ${insectRisk} · Pollen: ${pollenRisk}. Bei Starkregen, Sturm/Böen oder starkem Frost/Glätte lieber vom Platz oder Stall aus arbeiten.`
         };
       }
 
-      const isMiddle = tempNow <= 2 || wind >= 22 || precip >= 0.2 || [45, 48, 71, 73, 75, 77, 85, 86].includes(weatherCode) || (tempNow >= 22 && month >= 5 && month <= 9);
+      const isMiddle = tempNow <= 2 || effectiveWind >= 26 || precip >= 0.2 || [45, 48, 71, 73, 75, 77, 85, 86].includes(weatherCode) || (tempNow >= 22 && month >= 5 && month <= 9);
 
       if (isMiddle) {
         return {
@@ -1274,7 +1627,7 @@
           badge: "Mitte",
           badgeClass: "state-mid",
           title: "Daumen Mitte – mit Bedacht",
-          sub: tempNow <= 2 ? "Frost / Boden & Glätte im Blick behalten" : "Wind, Nässe, Wärme oder Insekten beachten",
+          sub: tempNow <= 2 ? "Frost / Boden & Glätte im Blick behalten" : "Wind/Böen, Nässe, Wärme oder Insekten beachten",
           detail: `Insekten: ${insectRisk} · Pollen: ${pollenRisk}. Kurze/lockere Runde möglich, auf Trittsicherheit und passende Ausrüstung achten.`
         };
       }
@@ -1316,44 +1669,51 @@
           return `
             <div class="${itemClass}">
               <div class="plant-top">
-                <span>${p.name}</span>
-                <span class="${pillClass}">${p.riskLabel}</span>
+                <span>${escapeHtml(p.name)}</span>
+                <span class="${pillClass}">${escapeHtml(p.riskLabel)}</span>
               </div>
-              <div class="plant-sym">Symptome: ${p.symptoms}</div>
+              <div class="plant-sym">Symptome: ${escapeHtml(p.symptoms)}</div>
             </div>
           `;
         })
         .join("");
     }
 
-    function evaluateBlanket({ tempNow, tempMin, precip, wind, weatherCode }) {
+    function evaluateBlanket({ tempNow, tempMin, precip, wind, gusts, weatherCode }) {
+      const effectiveWind = Math.max(wind || 0, gusts || 0);
       const isRainy = precip >= 0.2 || [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(weatherCode);
       const isSnow = [71, 73, 75, 77, 85, 86].includes(weatherCode);
-      const isWindy = wind >= 20;
+      const isWindy = effectiveWind >= 22;
+      const factor = PROFILES[currentProfile].blanketFactor;
+      const sensitiveHint = factor === "empfindlich"
+        ? " (bei empfindlichen/geschorenen Tieren eher decken)"
+        : factor === "senior"
+          ? " (bei Senioren mit Muskel-/Gelenkbedarf ggf. leicht eindecken)"
+          : "";
 
       if (tempNow <= 0 || tempMin <= -2) {
         if (isWindy || isRainy || isSnow) {
-          return "Decke empfohlen (gefüttert, z. B. 100–200 g) – Frost und Nässe/Wind; robuste Pferde mit dichtem Winterfell meist nur bei Schutzbedarf.";
+          return `Decke empfohlen (gefüttert, z. B. 100–200 g) – Frost und Nässe/Wind; robuste Pferde mit dichtem Winterfell meist nur bei Schutzbedarf${sensitiveHint}.`;
         }
-        return "Für geschorene, ältere oder empfindliche Pferde gefütterte Decke sinnvoll; robuste Pferde mit trockenem Winterfell brauchen meist keine.";
+        return `Für geschorene, ältere oder empfindliche Pferde gefütterte Decke sinnvoll; robuste Pferde mit trockenem Winterfell brauchen meist keine${sensitiveHint}.`;
       }
 
       if (tempNow <= 8) {
         if (isRainy && isWindy) {
-          return "Regendecke / leichte Thermodecke (50–100 g) auflegen – nasskaltes Windwetter entzieht schnell Wärme.";
+          return `Regendecke / leichte Thermodecke (50–100 g) auflegen – nasskaltes Windwetter entzieht schnell Wärme${sensitiveHint}.`;
         }
         if (isRainy) {
-          return "Ungefütterte Regendecke sinnvoll bei Dauerregen oder für empfindliche/ältere Pferde; trockenes Winterfell hält kurzen Schauern stand.";
+          return `Ungefütterte Regendecke sinnvoll bei Dauerregen oder für empfindliche/ältere Pferde; trockenes Winterfell hält kurzen Schauern stand${sensitiveHint}.`;
         }
         if (isWindy) {
-          return "Leichte Wind-/Übergangsdecke für geschorene oder empfindliche Pferde; robuste Pferde mit Winterfell ohne Decke okay.";
+          return `Leichte Wind-/Übergangsdecke für geschorene oder empfindliche Pferde; robuste Pferde mit Winterfell ohne Decke okay${sensitiveHint}.`;
         }
-        return "Trocken & kühl: Robustpferde ohne Decke; geschorene, alte oder dünnfellige Pferde leicht eindecken (0–100 g).";
+        return `Trocken & kühl: Robustpferde ohne Decke; geschorene, alte oder dünnfellige Pferde leicht eindecken (0–100 g)${sensitiveHint}.`;
       }
 
       if (tempNow <= 14) {
         if (isRainy && isWindy) {
-          return "Leichte Regendecke (0 g) bei anhaltendem Regen und Wind für empfindliche oder geschorene Pferde empfehlenswert.";
+          return `Leichte Regendecke (0 g) bei anhaltendem Regen und Wind für empfindliche oder geschorene Pferde empfehlenswert${sensitiveHint}.`;
         }
         return "In der Regel keine Decke nötig (höchstens leichter Nässeschutz für geschorene oder sehr empfindliche Pferde bei Dauerregen).";
       }
@@ -1365,11 +1725,12 @@
       return "Keine Decke nötig – angenehme Temperaturen ohne Auskühlungsrisiko.";
     }
 
-    function renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind }) {
+    function renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind, gusts }) {
+      const effectiveWind = Math.max(wind || 0, gusts || 0);
       const badge = document.getElementById("wind-hint-badge");
-      if (wind >= 35) {
+      if (effectiveWind >= 40) {
         badge.textContent = "Starke Böen";
-      } else if (wind >= 20) {
+      } else if (effectiveWind >= 22) {
         badge.textContent = "Spürbarer Wind";
       } else {
         badge.textContent = "Wind ruhig";
@@ -1386,39 +1747,38 @@
         ? "Tränke: Frostgefahr – Wasser & Heizung prüfen!"
         : "Tränke: frostfrei.";
 
-      const windText = wind >= 25
-        ? "Wind: spürbar/böig – empfindliche Pferde im Blick behalten."
+      const windText = effectiveWind >= 28
+        ? `Wind/Böen (${Math.round(effectiveWind)} km/h): spürbar/böig – empfindliche Pferde im Blick behalten.`
         : "Wind: unauffällig.";
 
       document.getElementById("wind-ground-note").textContent = `${troughText} ${groundText} ${windText}`;
     }
 
-    function renderHourly(hourly) {
+    function renderHourly(hourly, currentIsoTime) {
       const strip = document.getElementById("hourly-strip");
       if (!hourly || !Array.isArray(hourly.time) || !hourly.temperature_2m) {
         strip.innerHTML = "";
         return;
       }
 
-      const now = Date.now();
+      const startHourPrefix = currentIsoTime ? currentIsoTime.slice(0, 13) : "";
+      let startIndex = hourly.time.findIndex((t) => t.slice(0, 13) >= startHourPrefix);
+      if (startIndex < 0) startIndex = 0;
+
       const cards = [];
-      for (let i = 0; i < hourly.time.length && cards.length < 4; i++) {
-        const tMs = new Date(hourly.time[i]).getTime();
-        if (tMs >= now - 15 * 60 * 1000) {
-          const d = new Date(tMs);
-          const hhmm = d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-          const temp = Number(hourly.temperature_2m[i]).toFixed(0);
-          const p = Number(hourly.precipitation && hourly.precipitation[i] ? hourly.precipitation[i] : 0);
-          const w = Math.round(Number(hourly.wind_speed_10m && hourly.wind_speed_10m[i] ? hourly.wind_speed_10m[i] : 0));
-          const sub = p >= 0.2 ? `${p.toFixed(1)} mm` : `${w} km/h`;
-          cards.push(`
-            <div class="hour-box">
-              <span class="hour-time">${hhmm}</span>
-              <span class="hour-temp">${temp} °C</span>
-              <span class="hour-sub">${sub}</span>
-            </div>
-          `);
-        }
+      for (let i = startIndex; i < hourly.time.length && cards.length < 4; i++) {
+        const hhmm = hourly.time[i].slice(11, 16);
+        const temp = Number(hourly.temperature_2m[i]).toFixed(0);
+        const p = Number(hourly.precipitation && hourly.precipitation[i] ? hourly.precipitation[i] : 0);
+        const w = Math.round(Number(hourly.wind_speed_10m && hourly.wind_speed_10m[i] ? hourly.wind_speed_10m[i] : 0));
+        const sub = p >= 0.2 ? `${p.toFixed(1)} mm` : `${w} km/h`;
+        cards.push(`
+          <div class="hour-box">
+            <span class="hour-time">${escapeHtml(hhmm)}</span>
+            <span class="hour-temp">${escapeHtml(temp)} °C</span>
+            <span class="hour-sub">${escapeHtml(sub)}</span>
+          </div>
+        `);
       }
       strip.innerHTML = cards.join("");
     }
@@ -1475,7 +1835,6 @@
 
     function evaluateFructan({ lat, tempNow, tempMin, cloudCover, precip, recentPrecipSum, month }) {
       const hemisphere = lat < 0 ? "Südhalbkugel" : "Nordhalbkugel";
-
       const isSouthern = lat < 0;
       const effectiveMonth = isSouthern ? ((month + 5) % 12) + 1 : month;
       const isSpringOrAutumn = [3, 4, 5, 9, 10, 11].includes(effectiveMonth);
@@ -1487,73 +1846,77 @@
       const hasFrostOrColdNight = tempMin <= 2 || tempNow <= 4;
       const isActiveGrowthWeather = tempNow >= 10 && tempMin >= 6 && hasMoisture && !isSunny;
 
+      let base;
       if (hasFrostOrColdNight && isSunny) {
-        return {
+        base = {
           level: "high",
           score: 95,
           label: "Fruktan: Sehr hoch",
           headline: "Kälte/Frost & Sonne – hohes Risiko",
-          reason: `${hemisphere} (${tempNow.toFixed(1)} °C, Tiefstwert ${tempMin.toFixed(1)} °C) mit viel Sonne (${100 - cloudCover} %): Gras kann Zucker bilden, wächst aber durch Kälte kaum – hoher Sicherheits-Puffer.`
+          reason: `${hemisphere} (${tempNow.toFixed(1)} °C, Tiefstwert ${tempMin.toFixed(1)} °C) mit viel Sonne (${100 - cloudCover} %): Gras kann Zucker bilden, wächst aber durch Kälte kaum.`
         };
-      }
-
-      if (isDryStress && isSunny) {
-        return {
+      } else if (isDryStress && isSunny) {
+        base = {
           level: "high",
           score: 85,
           label: "Fruktan: Hoch",
           headline: "Trockenheit & Sonne – hohes Risiko",
           reason: `Nur ${recentPrecipSum.toFixed(1)} mm Regen in 5 Tagen bei ${tempNow.toFixed(1)} °C und Sonne (${100 - cloudCover} %): Wachstumsstopp begünstigt Fruktanansammlung.`
         };
-      }
-
-      if ((isSpringOrAutumn && isSunny) || (hasFrostOrColdNight && !isOvercastOrFog)) {
-        return {
+      } else if ((isSpringOrAutumn && isSunny) || (hasFrostOrColdNight && !isOvercastOrFog)) {
+        base = {
           level: "mid",
           score: 55,
           label: "Fruktan: Mittel",
           headline: "Wechselhafte / kühle Bedingungen – im Blick behalten",
-          reason: `${hemisphere} bei ${tempNow.toFixed(1)} °C (Nacht ${tempMin.toFixed(1)} °C) und ${cloudCover} % Bewölkung: moderater Sicherheits-Puffer für empfindliche Pferde.`
+          reason: `${hemisphere} bei ${tempNow.toFixed(1)} °C (Nacht ${tempMin.toFixed(1)} °C) und ${cloudCover} % Bewölkung: moderater Puffer für empfindliche Pferde.`
         };
-      }
-
-      if (isActiveGrowthWeather) {
-        return {
+      } else if (isActiveGrowthWeather) {
+        base = {
           level: "low",
           score: 25,
           label: "Fruktan: Gering",
           headline: "Aktives Graswachstum – geringer Gehalt",
           reason: `Bei ${tempNow.toFixed(1)} °C (Nacht ${tempMin.toFixed(1)} °C), ${cloudCover} % Bewölkung und ${recentPrecipSum.toFixed(1)} mm Regen in 5 Tagen verbraucht das Gras Zucker für Wachstum.`
         };
-      }
-
-      if (isOvercastOrFog && tempNow <= 8) {
-        return {
+      } else if (isOvercastOrFog && tempNow <= 8) {
+        base = {
           level: "mid",
           score: 45,
-          label: "Fruktan: Mittel (Sicherheits-Puffer)",
+          label: "Fruktan: Mittel (Puffer)",
           headline: "Dicht bewölkt/kalt – kaum Zuckerbildung, Puffer aktiv",
-          reason: `Bei ${cloudCover} % Bewölkung und ${tempNow.toFixed(1)} °C findet kaum Photosynthese statt; die Einstufung bleibt zur Sicherheit für rehegefährdete Pferde auf Mittel.`
+          reason: `Bei ${cloudCover} % Bewölkung und ${tempNow.toFixed(1)} °C findet kaum Photosynthese statt; zur Sicherheit bleibt ein mittlerer Puffer aktiv.`
         };
-      }
-
-      if (hasMoisture && !isSunny) {
-        return {
+      } else if (hasMoisture && !isSunny) {
+        base = {
           level: "low",
           score: 25,
           label: "Fruktan: Gering",
           headline: "Günstige Bedingungen – geringer Gehalt",
           reason: `Gedämpftes Licht (${cloudCover} % Bewölkung) und ${recentPrecipSum.toFixed(1)} mm Niederschlag in 5 Tagen halten das Fruktanrisiko gering.`
         };
+      } else {
+        base = {
+          level: "mid",
+          score: 55,
+          label: "Fruktan: Mittel",
+          headline: "Mittlere Einschätzung – Situation beobachten",
+          reason: `Standort (${hemisphere}), ${tempNow.toFixed(1)} °C und ${cloudCover} % Bewölkung sprechen für ein mittleres Vorsorge-Niveau.`
+        };
       }
 
-      return {
-        level: "mid",
-        score: 55,
-        label: "Fruktan: Mittel",
-        headline: "Mittlere Einschätzung – Situation beobachten",
-        reason: `Standort (${hemisphere}), ${tempNow.toFixed(1)} °C und ${cloudCover} % Bewölkung sprechen für ein mittleres Vorsorge-Niveau.`
-      };
+      if (currentProfile === "sensitive" && base.level === "low" && (tempNow <= 6 || tempMin <= 4 || isSpringOrAutumn)) {
+        return {
+          ...base,
+          level: "mid",
+          score: 45,
+          label: "Fruktan: Mittel (Rehe-Puffer)",
+          headline: `${base.headline} – Rehe-Puffer aktiv`,
+          reason: `${base.reason} Im Profil „Rehe / EMS“ wird bei kühlen/Übergangsphasen vorsichtshalber auf Mittel gestuft.`
+        };
+      }
+
+      return base;
     }
 
     function evaluatePests({ lat, tempNow, humidity, wind, precip, recentPrecipSum, month }) {
@@ -1562,85 +1925,37 @@
       const isWindy = wind >= 22;
       const isHeavyRain = precip >= 2.0;
 
-      let zecken = "Inaktiv";
-      let zeckenState = "low";
-      if (tempNow >= 10 && effectiveMonth >= 3 && effectiveMonth <= 11) {
-        zecken = "Hoch";
-        zeckenState = "high";
-      } else if (tempNow >= 6) {
-        zecken = "Mäßig";
-        zeckenState = "mid";
-      }
+      let zecken = "Inaktiv", zeckenState = "low";
+      if (tempNow >= 10 && effectiveMonth >= 3 && effectiveMonth <= 11) { zecken = "Hoch"; zeckenState = "high"; }
+      else if (tempNow >= 6) { zecken = "Mäßig"; zeckenState = "mid"; }
 
-      let hirschlaus = "Inaktiv";
-      let hirschlausState = "low";
-      if ([8, 9, 10, 11].includes(effectiveMonth) && tempNow >= 8 && tempNow <= 24 && !isHeavyRain) {
-        hirschlaus = "Hoch (Waldrand)";
-        hirschlausState = "high";
-      } else if (([7, 12].includes(effectiveMonth) && tempNow >= 7) || (tempNow >= 5 && [8, 9, 10, 11].includes(effectiveMonth))) {
-        hirschlaus = "Vereinzelt";
-        hirschlausState = "mid";
-      }
+      let hirschlaus = "Inaktiv", hirschlausState = "low";
+      if ([8, 9, 10, 11].includes(effectiveMonth) && tempNow >= 8 && tempNow <= 24 && !isHeavyRain) { hirschlaus = "Hoch (Waldrand)"; hirschlausState = "high"; }
+      else if (([7, 12].includes(effectiveMonth) && tempNow >= 7) || (tempNow >= 5 && [8, 9, 10, 11].includes(effectiveMonth))) { hirschlaus = "Vereinzelt"; hirschlausState = "mid"; }
 
-      let bremsen = "Inaktiv";
-      let bremsenState = "low";
-      if (tempNow >= 22 && effectiveMonth >= 5 && effectiveMonth <= 9 && !isWindy && !isHeavyRain) {
-        bremsen = humidity >= 60 ? "Sehr hoch" : "Hoch";
-        bremsenState = "high";
-      } else if (tempNow >= 18 && effectiveMonth >= 5 && effectiveMonth <= 9) {
-        bremsen = "Mäßig";
-        bremsenState = "mid";
-      }
+      let bremsen = "Inaktiv", bremsenState = "low";
+      if (tempNow >= 22 && effectiveMonth >= 5 && effectiveMonth <= 9 && !isWindy && !isHeavyRain) { bremsen = humidity >= 60 ? "Sehr hoch" : "Hoch"; bremsenState = "high"; }
+      else if (tempNow >= 18 && effectiveMonth >= 5 && effectiveMonth <= 9) { bremsen = "Mäßig"; bremsenState = "mid"; }
 
-      let wadenstecher = "Inaktiv";
-      let wadenstecherState = "low";
-      if (tempNow >= 17 && effectiveMonth >= 6 && effectiveMonth <= 10 && !isHeavyRain) {
-        wadenstecher = !isWindy ? "Hoch" : "Mäßig";
-        wadenstecherState = !isWindy ? "high" : "mid";
-      } else if (tempNow >= 12 && effectiveMonth >= 5 && effectiveMonth <= 11 && !isHeavyRain) {
-        wadenstecher = "Mäßig";
-        wadenstecherState = "mid";
-      }
+      let wadenstecher = "Inaktiv", wadenstecherState = "low";
+      if (tempNow >= 17 && effectiveMonth >= 6 && effectiveMonth <= 10 && !isHeavyRain) { wadenstecher = !isWindy ? "Hoch" : "Mäßig"; wadenstecherState = !isWindy ? "high" : "mid"; }
+      else if (tempNow >= 12 && effectiveMonth >= 5 && effectiveMonth <= 11 && !isHeavyRain) { wadenstecher = "Mäßig"; wadenstecherState = "mid"; }
 
-      let magendasseln = "Inaktiv";
-      let magendasselnState = "low";
-      if (tempNow >= 15 && effectiveMonth >= 7 && effectiveMonth <= 10 && !isWindy && !isHeavyRain) {
-        magendasseln = "Hoch";
-        magendasselnState = "high";
-      } else if (tempNow >= 12 && [6, 7, 8, 9, 10, 11].includes(effectiveMonth) && !isHeavyRain) {
-        magendasseln = "Vereinzelt";
-        magendasselnState = "mid";
-      }
+      let magendasseln = "Inaktiv", magendasselnState = "low";
+      if (tempNow >= 15 && effectiveMonth >= 7 && effectiveMonth <= 10 && !isWindy && !isHeavyRain) { magendasseln = "Hoch"; magendasselnState = "high"; }
+      else if (tempNow >= 12 && [6, 7, 8, 9, 10, 11].includes(effectiveMonth) && !isHeavyRain) { magendasseln = "Vereinzelt"; magendasselnState = "mid"; }
 
-      let gnitzen = "Inaktiv";
-      let gnitzenState = "low";
-      if (tempNow >= 12 && humidity >= 65 && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) {
-        gnitzen = "Hoch (Dämmerung)";
-        gnitzenState = "high";
-      } else if (tempNow >= 9 && !isWindy && effectiveMonth >= 3 && effectiveMonth <= 11) {
-        gnitzen = "Mäßig";
-        gnitzenState = "mid";
-      }
+      let gnitzen = "Inaktiv", gnitzenState = "low";
+      if (tempNow >= 12 && humidity >= 65 && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) { gnitzen = "Hoch (Dämmerung)"; gnitzenState = "high"; }
+      else if (tempNow >= 9 && !isWindy && effectiveMonth >= 3 && effectiveMonth <= 11) { gnitzen = "Mäßig"; gnitzenState = "mid"; }
 
-      let muecken = "Inaktiv";
-      let mueckenState = "low";
-      if (tempNow >= 14 && (humidity >= 70 || recentPrecipSum >= 5) && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) {
-        muecken = "Hoch";
-        mueckenState = "high";
-      } else if (tempNow >= 10 && effectiveMonth >= 3 && effectiveMonth <= 11) {
-        muecken = "Mäßig";
-        mueckenState = "mid";
-      }
+      let muecken = "Inaktiv", mueckenState = "low";
+      if (tempNow >= 14 && (humidity >= 70 || recentPrecipSum >= 5) && !isWindy && effectiveMonth >= 4 && effectiveMonth <= 10) { muecken = "Hoch"; mueckenState = "high"; }
+      else if (tempNow >= 10 && effectiveMonth >= 3 && effectiveMonth <= 11) { muecken = "Mäßig"; mueckenState = "mid"; }
 
-      let fliegen = "Kaum aktiv";
-      let fliegenState = "low";
-      if (tempNow >= 18 && effectiveMonth >= 4 && effectiveMonth <= 10) {
-        fliegen = "Hoch";
-        fliegenState = "high";
-      } else if (tempNow >= 12) {
-        fliegen = "Mäßig";
-        fliegenState = "mid";
-      }
+      let fliegen = "Kaum aktiv", fliegenState = "low";
+      if (tempNow >= 18 && effectiveMonth >= 4 && effectiveMonth <= 10) { fliegen = "Hoch"; fliegenState = "high"; }
+      else if (tempNow >= 12) { fliegen = "Mäßig"; fliegenState = "mid"; }
 
       const items = [
         { name: "Zecken", status: zecken, state: zeckenState },
@@ -1661,7 +1976,7 @@
       if (highCount >= 2) {
         overall = "Hoher Plage-Druck";
         note = isWindy
-          ? "Starker Wind bremst Mücken etwas ab, dennoch Schutz (Fliegenmaske/Spray/Beinschutz) empfohlen."
+          ? "Spürbarer Wind bremst Mücken etwas ab, dennoch Schutz (Fliegenmaske/Spray/Beinschutz) empfohlen."
           : "Ideale Bedingungen für Stech- und Lästlinge – Fliegenschutz, Beinschutz und Kontrolle nach dem Weidegang ratsam.";
       } else if (highCount === 1 || midCount >= 2) {
         overall = "Mäßige Aktivität";
@@ -1678,7 +1993,7 @@
       container.innerHTML = pestData.items
         .map((item) => {
           const cls = item.state === "high" ? "pest-tag active-high" : item.state === "mid" ? "pest-tag active-mid" : "pest-tag";
-          return `<span class="${cls}">${item.name}: <strong>${item.status}</strong></span>`;
+          return `<span class="${cls}">${escapeHtml(item.name)}: <strong>${escapeHtml(item.status)}</strong></span>`;
         })
         .join("");
     }
@@ -1694,18 +2009,21 @@
     }
 
     function setVisualState(level, label, headline, reason, blanketText = lastBlanketAdvice, flags = lastWeatherFlags) {
-      const safeLevel = ADVICE_BY_LEVEL[level] ? level : "mid";
+      const safeLevel = PROFILES[currentProfile].advice[level] ? level : "mid";
+      lastLevel = safeLevel;
+      lastLabel = label;
+      lastHeadline = headline;
+      lastReason = reason;
+      lastBlanketAdvice = blanketText;
+      lastWeatherFlags = flags;
+
       document.body.className = `level-${safeLevel}`;
       applyWeatherFlags(flags);
 
       document.getElementById("risk-label").textContent = label;
       document.getElementById("risk-headline").textContent = headline;
       document.getElementById("risk-reason").textContent = reason;
-
-      const advice = ADVICE_BY_LEVEL[safeLevel];
-      document.getElementById("advice-risk").innerHTML = `<strong>Rehe &amp; gefährdet:</strong> ${advice.risk}`;
-      document.getElementById("advice-safe").innerHTML = `<strong>Komplett ungefährdet:</strong> ${advice.safe}`;
-      document.getElementById("advice-blanket").innerHTML = `<strong>Decke / Schutzdecke:</strong> ${blanketText}`;
+      renderAdviceBox();
 
       document.getElementById("horse-mouth-happy").setAttribute("display", safeLevel === "low" ? "inline" : "none");
       document.getElementById("horse-mouth-mid").setAttribute("display", safeLevel === "mid" ? "inline" : "none");
@@ -1724,7 +2042,7 @@
       } else if (level === "mid") {
         setVisualState("mid", "Fruktan: Mittel", "Mittlerer Gehalt – im Blick behalten", "Vorschau: Mittlerer Fruktangehalt.", lastBlanketAdvice, lastWeatherFlags);
       } else {
-        setVisualState("high", "Fruktan: Hoch / Sehr hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher bis sehr hoher Fruktangehalt.", lastBlanketAdvice, lastWeatherFlags);
+        setVisualState("high", "Fruktan: Hoch", "Hohes Risiko – Weidegang begrenzen", "Vorschau: Hoher Fruktangehalt.", lastBlanketAdvice, lastWeatherFlags);
       }
       if (trendChart) {
         const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
@@ -1769,6 +2087,23 @@
       return trimmed;
     }
 
+    function saveWeatherCache(coords, data) {
+      try {
+        const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+        cache[getLocationKey(coords)] = { savedAt: Date.now(), data };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {}
+    }
+
+    function loadWeatherCache(coords) {
+      try {
+        const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+        return cache[getLocationKey(coords)] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function renderChart(points, placeName) {
       document.getElementById("trend-place").textContent = placeName;
       const canvas = document.getElementById("trendChart");
@@ -1776,7 +2111,7 @@
 
       const labels = points.map((p) => {
         const d = new Date(p.bucket);
-        return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+        return d.toLocaleTimeString("de-DE", { timeZone: currentTimezone, hour: "2-digit", minute: "2-digit" });
       });
       const values = points.map((p) => p.score);
       const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#38b764";
@@ -1894,16 +2229,56 @@
     setInterval(renderTimer, 1000);
     renderTimer();
 
-    const noteInput = document.getElementById("stall-note-input");
-    const noteStatus = document.getElementById("note-status");
-    try {
-      noteInput.value = localStorage.getItem(NOTE_KEY) || "";
-    } catch (e) {}
-    noteInput.addEventListener("input", () => {
+    function saveTodos() {
       try {
-        localStorage.setItem(NOTE_KEY, noteInput.value);
-        noteStatus.textContent = "Gespeichert";
+        localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
       } catch (e) {}
+    }
+
+    function renderTodos() {
+      const listEl = document.getElementById("todo-list");
+      const openCount = todos.filter((t) => !t.done).length;
+      document.getElementById("todo-count").textContent = `${openCount} offen`;
+
+      if (!todos.length) {
+        listEl.innerHTML = `<div class="info-note">Noch keine Stall-Merker eingetragen.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = todos
+        .map((t) => `
+          <div class="todo-item">
+            <div class="todo-left" onclick="toggleTodo('${escapeHtml(t.id)}')">
+              <span>${t.done ? "☑️" : "⬜"}</span>
+              <span class="todo-text ${t.done ? "done" : ""}">${escapeHtml(t.text)}</span>
+            </div>
+            <button type="button" class="todo-del" onclick="deleteTodo('${escapeHtml(t.id)}')" title="Löschen">✕</button>
+          </div>
+        `)
+        .join("");
+    }
+
+    function toggleTodo(id) {
+      todos = todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+      saveTodos();
+      renderTodos();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter((t) => t.id !== id);
+      saveTodos();
+      renderTodos();
+    }
+
+    document.getElementById("todo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("todo-input");
+      const text = input.value.trim();
+      if (!text) return;
+      todos.unshift({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, text, done: false });
+      input.value = "";
+      saveTodos();
+      renderTodos();
     });
 
     function selectPreset(key) {
@@ -1924,128 +2299,167 @@
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(shareUrl);
-          alert("Link kopiert – du kannst ihn jetzt einfügen und verschicken.");
+          showToast("Link in die Zwischenablage kopiert");
           return;
         }
       } catch (e) {}
-      alert(`Link: ${shareUrl}`);
+      showToast(shareUrl);
     });
+
+    function applyWeatherData(data, fromCache = false, cacheTime = null) {
+      if (data.timezone) {
+        currentTimezone = data.timezone;
+      }
+
+      const cur = data.current;
+      const tempNow = cur.temperature_2m;
+      const apparentTemp = cur.apparent_temperature != null ? cur.apparent_temperature : tempNow;
+      const todayIdx = data.daily.temperature_2m_min.length - 1;
+      const tempMin = data.daily.temperature_2m_min[todayIdx];
+      const tempMaxToday = data.daily.temperature_2m_max[todayIdx];
+      const tempMaxYesterday = todayIdx > 0 ? data.daily.temperature_2m_max[todayIdx - 1] : null;
+      const precipSums = data.daily.precipitation_sum || [];
+      const recentPrecipSum = precipSums.reduce((acc, val) => acc + (val || 0), 0);
+
+      const cloudCover = cur.cloud_cover;
+      const precip = cur.precipitation;
+      const humidity = cur.relative_humidity_2m;
+      const wind = cur.wind_speed_10m;
+      const gusts = cur.wind_gusts_10m != null ? cur.wind_gusts_10m : wind;
+
+      const placeTime = getPlaceTimeParts(currentTimezone);
+      const month = placeTime.month;
+
+      const sunriseMin = data.daily.sunrise && data.daily.sunrise[todayIdx] ? parseMinutesFromIso(data.daily.sunrise[todayIdx]) : null;
+      const sunsetMin = data.daily.sunset && data.daily.sunset[todayIdx] ? parseMinutesFromIso(data.daily.sunset[todayIdx]) : null;
+
+      let isNight;
+      let isTwilight = false;
+      if (sunriseMin != null && sunsetMin != null) {
+        isNight = placeTime.minutesOfDay < sunriseMin - 25 || placeTime.minutesOfDay > sunsetMin + 25;
+        isTwilight = !isNight && (Math.abs(placeTime.minutesOfDay - sunriseMin) <= 35 || Math.abs(placeTime.minutesOfDay - sunsetMin) <= 35);
+      } else {
+        isNight = cur.is_day === 0;
+      }
+      lastDayPhaseLabel = isNight ? "Nacht" : isTwilight ? "Dämmerung" : "Tag";
+
+      document.getElementById("location-name").textContent = currentCoords.name;
+      document.getElementById("weather-quick-badge").textContent = `${tempNow.toFixed(1)} °C · ${weatherCodeToText(cur.weather_code)}`;
+      document.getElementById("temp-now").textContent = `${tempNow.toFixed(1)} °C`;
+      document.getElementById("temp-min").textContent = `Gefühlt: ${apparentTemp.toFixed(1)} °C · Nacht: ${tempMin.toFixed(1)} °C`;
+      document.getElementById("weather-desc").textContent = weatherCodeToText(cur.weather_code);
+      document.getElementById("cloud-cover").textContent = `Bewölkung: ${cloudCover} %`;
+      document.getElementById("precip-now").textContent = `${precip.toFixed(1)} mm`;
+      document.getElementById("humidity-now").textContent = `Luftfeuchte: ${humidity} %`;
+      document.getElementById("wind-now").textContent = `${Math.round(wind)} km/h`;
+
+      const phaseEl = document.getElementById("day-phase");
+      phaseEl.dataset.gust = `${Math.round(gusts)} km/h`;
+      updatePlaceClock();
+
+      const result = evaluateFructan({
+        lat: currentCoords.lat,
+        tempNow,
+        tempMin,
+        cloudCover,
+        precip,
+        recentPrecipSum,
+        month
+      });
+
+      lastBlanketAdvice = evaluateBlanket({
+        tempNow,
+        tempMin,
+        precip,
+        wind,
+        gusts,
+        weatherCode: cur.weather_code
+      });
+
+      const isSnowCode = [71, 73, 75, 77, 85, 86].includes(cur.weather_code);
+      const isRainCode = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(cur.weather_code);
+      const isSnowing = isSnowCode || (precip >= 0.2 && tempNow <= 0);
+      const isRaining = !isSnowing && (isRainCode || precip >= 0.2);
+      const isFrost = tempNow <= 0 || tempMin <= 0;
+      const isFoggy = [45, 48].includes(cur.weather_code);
+      const isOvercast = !isFoggy && (cur.weather_code === 3 || cloudCover >= 80);
+
+      lastWeatherFlags = {
+        isNight,
+        isTwilight,
+        isOvercast,
+        isFoggy,
+        isRaining,
+        isSnowing,
+        isFrost
+      };
+
+      setVisualState(result.level, result.label, result.headline, result.reason, lastBlanketAdvice, lastWeatherFlags);
+
+      renderRideRecommendation(evaluateRideRecommendation({
+        tempNow,
+        precip,
+        wind,
+        gusts,
+        weatherCode: cur.weather_code,
+        month
+      }));
+      renderSeasonalPlants(month);
+
+      renderHourly(data.hourly, cur.time);
+      renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind, gusts });
+
+      const colicData = evaluateColicWeather({
+        tempNow,
+        tempMin,
+        tempMaxToday,
+        tempMaxYesterday,
+        humidity
+      });
+      renderColicWeather(colicData);
+
+      const pestData = evaluatePests({
+        lat: currentCoords.lat,
+        tempNow,
+        humidity,
+        wind,
+        precip,
+        recentPrecipSum,
+        month
+      });
+      renderPests(pestData);
+
+      const points = record30Min(currentCoords, result.score, result.level);
+      renderChart(points, currentCoords.name);
+
+      const ts = document.getElementById("timestamp");
+      if (fromCache && cacheTime) {
+        const cTime = new Date(cacheTime).toLocaleTimeString("de-DE", { timeZone: currentTimezone, hour: "2-digit", minute: "2-digit" });
+        ts.textContent = `Offline/Cache (${cTime} Uhr)`;
+      } else {
+        ts.textContent = `Stand: ${placeTime.hhmm} Uhr`;
+      }
+    }
 
     async function loadWeather() {
       const ts = document.getElementById("timestamp");
       ts.textContent = "Aktualisiere Wetterdaten…";
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,is_day&hourly=temperature_2m,precipitation,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&past_days=4&forecast_days=1&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day&hourly=temperature_2m,precipitation,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_sum,sunrise,sunset&past_days=4&forecast_days=1&timezone=auto`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-
-        const cur = data.current;
-        const tempNow = cur.temperature_2m;
-        const todayIdx = data.daily.temperature_2m_min.length - 1;
-        const tempMin = data.daily.temperature_2m_min[todayIdx];
-        const tempMaxToday = data.daily.temperature_2m_max[todayIdx];
-        const tempMaxYesterday = todayIdx > 0 ? data.daily.temperature_2m_max[todayIdx - 1] : null;
-        const precipSums = data.daily.precipitation_sum || [];
-        const recentPrecipSum = precipSums.reduce((acc, val) => acc + (val || 0), 0);
-
-        const cloudCover = cur.cloud_cover;
-        const precip = cur.precipitation;
-        const humidity = cur.relative_humidity_2m;
-        const wind = cur.wind_speed_10m;
-        const now = new Date();
-        const month = now.getMonth() + 1;
-        const hour = now.getHours();
-        const isNight = cur.is_day === 0 || hour >= 17 || hour < 7;
-        const isTwilight = !isNight && ((hour >= 7 && hour < 9) || (hour >= 16 && hour < 17));
-
-        document.getElementById("location-name").textContent = currentCoords.name;
-        document.getElementById("temp-now").textContent = `${tempNow.toFixed(1)} °C`;
-        document.getElementById("temp-min").textContent = `Nachttiefstwert: ${tempMin.toFixed(1)} °C`;
-        document.getElementById("weather-desc").textContent = weatherCodeToText(cur.weather_code);
-        document.getElementById("cloud-cover").textContent = `Bewölkung: ${cloudCover} %`;
-        document.getElementById("precip-now").textContent = `${precip.toFixed(1)} mm`;
-        document.getElementById("humidity-now").textContent = `Luftfeuchte: ${humidity} %`;
-        document.getElementById("wind-now").textContent = `${Math.round(wind)} km/h`;
-        document.getElementById("day-phase").textContent = formatDayPhase(isNight, isTwilight, now);
-
-        const result = evaluateFructan({
-          lat: currentCoords.lat,
-          tempNow,
-          tempMin,
-          cloudCover,
-          precip,
-          recentPrecipSum,
-          month
-        });
-
-        lastBlanketAdvice = evaluateBlanket({
-          tempNow,
-          tempMin,
-          precip,
-          wind,
-          weatherCode: cur.weather_code
-        });
-
-        const isSnowCode = [71, 73, 75, 77, 85, 86].includes(cur.weather_code);
-        const isRainCode = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(cur.weather_code);
-        const isSnowing = isSnowCode || (precip >= 0.2 && tempNow <= 0);
-        const isRaining = !isSnowing && (isRainCode || precip >= 0.2);
-        const isFrost = tempNow <= 0 || tempMin <= 0;
-        const isFoggy = [45, 48].includes(cur.weather_code);
-        const isOvercast = !isFoggy && (cur.weather_code === 3 || cloudCover >= 80);
-
-        lastWeatherFlags = {
-          isNight,
-          isTwilight,
-          isOvercast,
-          isFoggy,
-          isRaining,
-          isSnowing,
-          isFrost
-        };
-
-        setVisualState(result.level, result.label, result.headline, result.reason, lastBlanketAdvice, lastWeatherFlags);
-
-        renderRideRecommendation(evaluateRideRecommendation({
-          tempNow,
-          precip,
-          wind,
-          weatherCode: cur.weather_code,
-          month
-        }));
-        renderSeasonalPlants(month);
-
-        renderHourly(data.hourly);
-        renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind });
-
-        const colicData = evaluateColicWeather({
-          tempNow,
-          tempMin,
-          tempMaxToday,
-          tempMaxYesterday,
-          humidity
-        });
-        renderColicWeather(colicData);
-
-        const pestData = evaluatePests({
-          lat: currentCoords.lat,
-          tempNow,
-          humidity,
-          wind,
-          precip,
-          recentPrecipSum,
-          month
-        });
-        renderPests(pestData);
-
-        const points = record30Min(currentCoords, result.score, result.level);
-        renderChart(points, currentCoords.name);
-
-        ts.textContent = `Stand: ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`;
+        saveWeatherCache(currentCoords, data);
+        applyWeatherData(data, false);
       } catch (err) {
-        ts.textContent = `Fehler beim Laden (${err && err.message ? err.message : "Netzwerk/Code"}).`;
+        const cached = loadWeatherCache(currentCoords);
+        if (cached && cached.data) {
+          applyWeatherData(cached.data, true, cached.savedAt);
+          showToast("Keine Verbindung – zeige gespeicherten Stand");
+        } else {
+          ts.textContent = `Fehler beim Laden (${err && err.message ? err.message : "Netzwerk"}).`;
+        }
       }
     }
 
@@ -2053,7 +2467,7 @@
 
     document.getElementById("gps-btn").addEventListener("click", () => {
       if (!navigator.geolocation) {
-        alert("GPS wird von diesem Browser nicht unterstützt.");
+        showToast("GPS wird von diesem Browser nicht unterstützt");
         return;
       }
       navigator.geolocation.getCurrentPosition(
@@ -2065,7 +2479,7 @@
           };
           loadWeather();
         },
-        () => alert("Standortfreigabe war nicht möglich.")
+        () => showToast("Standortfreigabe war nicht möglich")
       );
     });
 
@@ -2086,15 +2500,18 @@
           };
           loadWeather();
         } else {
-          alert("Ort wurde nicht gefunden.");
+          showToast("Ort wurde nicht gefunden");
         }
       } catch (err) {
-        alert("Fehler bei der Ortssuche.");
+        showToast("Fehler bei der Ortssuche");
       }
     });
 
+    applyCollapsedState();
+    syncProfileButtons();
     showRandomFact();
-    renderSeasonalPlants(new Date().getMonth() + 1);
+    renderTodos();
+    renderSeasonalPlants(getPlaceTimeParts(currentTimezone).month);
     loadWeather();
     setInterval(loadWeather, STEP_MS);
   </script>
