@@ -616,6 +616,142 @@
       margin-top: 2px;
     }
 
+    /* Bodenarbeit & Longieren */
+    .gw-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .gw-tab-btn {
+      font-size: 0.72rem;
+      padding: 5px 8px;
+      background: #101915;
+    }
+
+    .gw-card {
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .gw-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .gw-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gw-goal {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .gw-level-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    .gw-diagram-wrap {
+      width: 100%;
+      background: #14221b;
+      border: 1px solid #2b4237;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gw-diagram-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gw-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    .gw-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gw-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .gw-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.79rem;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .gw-steps li {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .gw-step-num {
+      background: #22332c;
+      color: var(--accent);
+      border: 1px solid #324a40;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-width: 19px;
+      height: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .gw-tip-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed #334d42;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .gw-tip-box strong {
+      color: var(--text);
+    }
+
     .plant-list {
       display: flex;
       flex-direction: column;
@@ -1121,6 +1257,20 @@
       </div>
     </section>
 
+    <section class="info-card" data-collapse-id="groundwork">
+      <div class="collapsible-head" onclick="toggleSection('groundwork')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🎯 Bodenarbeit &amp; Longieren</span>
+        </div>
+        <span class="info-badge state-low" id="gw-count-badge">9 Übungen</span>
+      </div>
+      <div class="card-body">
+        <div class="gw-tabs" id="gw-tabs"></div>
+        <div class="gw-card" id="gw-detail"></div>
+      </div>
+    </section>
+
     <section class="info-card" data-collapse-id="hourly">
       <div class="collapsible-head" onclick="toggleSection('hourly')">
         <div class="collapsible-title-wrap">
@@ -1231,7 +1381,7 @@
       <div class="collapsible-head" onclick="toggleSection('fact')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">💡 Wusstest du schon?</span>
+          <span class="info-title">💡 Wusstest du schon? (105 Fakten)</span>
         </div>
         <button type="button" id="next-fact-btn" onclick="event.stopPropagation(); showRandomFact();" style="padding: 3px 9px; font-size: 0.73rem;">Nächster Fakt ↻</button>
       </div>
@@ -1273,6 +1423,7 @@
     const TIMER_KEY = "meppy_pasture_timer_v1";
     const COLLAPSE_KEY = "meppy_collapsed_sections_v1";
     const PROFILE_KEY = "meppy_horse_profile_v1";
+    const GW_KEY = "meppy_groundwork_tab_v1";
     const STEP_MS = 30 * 60 * 1000;
 
     const PRESETS = {
@@ -1309,6 +1460,295 @@
         blanketFactor: "senior"
       }
     };
+
+    const GROUNDWORK_EXERCISES = [
+      {
+        id: "cloverleaf",
+        tab: "🍀 Kleeblatt",
+        title: "Kleeblatt gehen (4 Pylonen)",
+        goal: "Biegung, Aufmerksamkeit, Handwechsel & Schulterkontrolle",
+        level: "Basis · 10–15 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <path d="M160 92 C110 35, 55 45, 72 86 C88 122, 145 100, 160 92 C175 84, 232 62, 248 98 C265 139, 210 149, 160 92 Z"
+                  fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
+            <path d="M160 92 C210 35, 265 45, 248 86 C232 122, 175 100, 160 92 C145 84, 88 62, 72 98 C55 139, 110 149, 160 92 Z"
+                  fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4 4" opacity="0.88" />
+            <circle cx="160" cy="92" r="4" fill="#9eb2a8" opacity="0.5" />
+            <polygon points="96,54 89,69 103,69" fill="#f97316" stroke="#fff" stroke-width="1" />
+            <polygon points="224,54 217,69 231,69" fill="#f97316" stroke="#fff" stroke-width="1" />
+            <polygon points="96,122 89,137 103,137" fill="#f97316" stroke="#fff" stroke-width="1" />
+            <polygon points="224,122 217,137 231,137" fill="#f97316" stroke="#fff" stroke-width="1" />
+            <g transform="translate(115,44) rotate(18)">
+              <ellipse cx="0" cy="0" rx="14" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+              <circle cx="14" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+            </g>
+            <circle cx="110" cy="64" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="114" y1="61" x2="124" y2="50" stroke="#e2e8f0" stroke-width="1.3" />
+            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">4 Pylonen im Quadrat (ca. 6–8 m Abstand)</text>
+            <text x="16" y="170" fill="#86efac" font-size="9">Mitte = gerader Wechsel · Bögen = Biegung um Pylone</text>
+          </svg>
+        `,
+        steps: [
+          "4 Pylonen im Quadrat aufstellen (Abstand ca. 6 bis 8 Meter). Du führst dein Pferd auf Schulterhöhe am lockeren Leitseil.",
+          "Umrunde die erste Pylone in einer ruhigen Volte, richte das Pferd in der Mitte kurz gerade und wechsle diagonal zur nächsten Pylone.",
+          "Nach 2 bis 3 Schleifen ruhig anhalten, loben und das Kleeblatt andersherum (linker/rechter Handwechsel) gehen."
+        ],
+        tip: "Mensch geht immer innen auf der kleineren Spur; schau selbst schon zur nächsten Pylone, damit deine Körpersprache die Richtung vorgibt."
+      },
+      {
+        id: "forehand",
+        tab: "🔄 Vorderhand",
+        title: "Vorderhandwendung",
+        goal: "Weichen der Hinterhand, Nachgiebigkeit & Vorbereitung fürs Reiten",
+        level: "Basis · 5–10 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <path d="M128 84 A 62 62 0 0 1 196 138" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
+            <polygon points="198,142 190,134 201,132" fill="#eab308" />
+            <circle cx="128" cy="84" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
+            <g transform="translate(152,84)">
+              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+              <circle cx="-14" cy="-5" r="2.2" fill="#38b764" />
+              <circle cx="-14" cy="5" r="2.2" fill="#38b764" />
+            </g>
+            <g transform="translate(142,106) rotate(52)" opacity="0.45">
+              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+            </g>
+            <circle cx="148" cy="55" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="152" y1="60" x2="174" y2="78" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
+            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Vorderhand bleibt fast auf der Stelle · Hinterhand kreuzt</text>
+            <text x="72" y="112" fill="#86efac" font-size="9">Drehpunkt</text>
+            <text x="182" y="69" fill="#fdba74" font-size="9">Impuls Richtung Kruppe</text>
+          </svg>
+        `,
+        steps: [
+          "Pferd ruhig gerade hinstellen. Du stehst auf Höhe der Schulter/Gurtlage seitlich neben dem Pferd.",
+          "Kopf leicht zu dir stellen (nur minimale Stellung), dann mit deiner Hand oder dem Stick rhythmisch Richtung Hinterhand/Flanke zeigen.",
+          "Sobald das innere Hinterbein vor dem äußeren vorbeikreuzt: Druck sofort wegnehmen, 2–3 Schritte reichen am Anfang völlig aus!"
+        ],
+        tip: "Läuft das Pferd nach vorn weg, kurz über das Halfter sanft nach oben/hinten begrenzen, bis die Vorderhand wieder ruht."
+      },
+      {
+        id: "hindquarter",
+        tab: "↪️ Hinterhand",
+        title: "Hinterhandwendung",
+        goal: "Schulterkontrolle, Balance & Vorbereitung auf Spin / Wendungen",
+        level: "Fortgeschritten · 5–10 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <path d="M188 94 A 62 62 0 0 0 116 44" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
+            <polygon points="113,41 122,42 116,50" fill="#eab308" />
+            <circle cx="188" cy="94" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
+            <g transform="translate(162,94)">
+              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+              <circle cx="16" cy="-5" r="2.2" fill="#38b764" />
+              <circle cx="16" cy="5" r="2.2" fill="#38b764" />
+            </g>
+            <g transform="translate(174,71) rotate(52)" opacity="0.45">
+              <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+              <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+            </g>
+            <circle cx="118" cy="126" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="123" y1="121" x2="140" y2="104" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
+            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Hinterhand bleibt ruhend · Schulter tritt seitlich herum</text>
+            <text x="196" y="114" fill="#86efac" font-size="9">Drehpunkt</text>
+            <text x="64" y="146" fill="#fdba74" font-size="9">Impuls an Schulter / Brust</text>
+          </svg>
+        `,
+        steps: [
+          "Du stehst schräg vor der Schulter deines Pferdes und gibst mit deiner Körperenergie ein sanftes Signal auf Schulterhöhe.",
+          "Die Hinterhand bildet den Ruhepunkt, während das Pferd mit dem inneren Vorderbein vor dem äußeren übertritt.",
+          "Nach einer Vierteldrehung (90°) sofort Pause geben, loben und ruhig durchatmen lassen."
+        ],
+        tip: "Achte darauf, dass dein Pferd nicht rückwärts ausweicht – der Impuls geht seitwärts durch die Schulter."
+      },
+      {
+        id: "sideways",
+        tab: "↔️ Seitwärts",
+        title: "Seitwärts über / entlang der Stange",
+        goal: "Seitengänge vorbereiten, Körperkoordination & Feinabstimmung",
+        level: "Aufbau · 8–12 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <rect x="55" y="96" width="210" height="6" rx="2.5" fill="#f97316" stroke="#fff" stroke-width="0.9" />
+            <g transform="translate(158,76)">
+              <ellipse cx="0" cy="0" rx="23" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+              <ellipse cx="-25" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+            </g>
+            <line x1="120" y1="84" x2="120" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
+            <polygon points="120,116 116,109 124,109" fill="#eab308" />
+            <line x1="194" y1="84" x2="194" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
+            <polygon points="194,116 190,109 198,109" fill="#eab308" />
+            <circle cx="158" cy="52" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Parallel zur Bodenstange ausrichten · Vor- &amp; Hinterhand gleichmäßig</text>
+            <text x="64" y="164" fill="#86efac" font-size="9">Vorhand &amp; Hinterhand kreuzen gleichzeitig seitwärts</text>
+          </svg>
+        `,
+        steps: [
+          "Lege eine Bodenstange gerade aus und führe dein Pferd parallel daneben (ca. 30–50 cm Abstand).",
+          "Gib mit deiner Position und leichter Handführung ein Signal, sodass Vor- und Hinterhand gleichzeitig seitwärts zur Stange treten.",
+          "Lobe nach 2–3 sauberen Kreuzschritten – erst danach bei Bedarf über die Stange hinweg treten lassen."
+        ],
+        tip: "Eilt nur die Vorhand oder nur die Hinterhand voraus, kurz anhalten, ausrichten und neu ansetzen."
+      },
+      {
+        id: "lunging",
+        tab: "⭕ Longieren",
+        title: "Longieren mit Handwechsel & Stange",
+        goal: "Rhythmus, Losgelassenheit, Zuhören & aktive Hinterhand",
+        level: "Basis · 15–20 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <circle cx="160" cy="94" r="66" fill="none" stroke="#38b764" stroke-width="2.2" stroke-dasharray="5 4" />
+            <path d="M160 28 C184 58, 136 130, 160 160" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
+            <rect x="210" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <rect x="78" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <circle cx="160" cy="94" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="160" y1="94" x2="160" y2="28" stroke="#e2e8f0" stroke-width="1.4" />
+            <g transform="translate(160,28)">
+              <ellipse cx="0" cy="0" rx="15" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+              <circle cx="15" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+            </g>
+            <text x="16" y="21" fill="#9eb2a8" font-size="9.5" font-weight="700">Großer Zirkel (14–18 m) · Stangen auf 3 &amp; 9 Uhr</text>
+            <text x="172" y="109" fill="#fde047" font-size="8.8">Handwechsel durch Zirkel</text>
+          </svg>
+        `,
+        steps: [
+          "Auf großem Zirkel (mind. 14–18 m) im ruhigen Schritt beginnen. Du bildest mit Longe und Longierpeitsche ein entspanntes Dreieck.",
+          "Zwei Stangen auf 3 und 9 Uhr (oder als V-Gasse) einbauen, damit dein Pferd aufmerksam den Rücken aufwölbt.",
+          "Alle 4 bis 5 Minuten über das Durch-den-Zirkel-Wechseln die Hand wechseln, damit beide Seiten gleichmäßig gymnastiziert werden."
+        ],
+        tip: "Bei jungen Pferden lieber viele ruhige Übergänge (Schritt–Trab–Schritt) statt langem Dauerkreisen einbauen."
+      },
+      {
+        id: "circle-size",
+        tab: "🎯 Zirkel-Größe",
+        title: "Zirkel verkleinern & vergrößern",
+        goal: "Durchlässigkeit, Lastaufnahme hinten & feine Stimm-/Körperhilfen",
+        level: "Aufbau · 10–12 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <circle cx="160" cy="96" r="64" fill="none" stroke="#38b764" stroke-width="2" stroke-dasharray="5 4" />
+            <circle cx="160" cy="96" r="34" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4 4" />
+            <line x1="160" y1="62" x2="160" y2="34" stroke="#eab308" stroke-width="2" />
+            <polygon points="160,30 156,37 164,37" fill="#eab308" />
+            <line x1="160" y1="130" x2="160" y2="156" stroke="#38b764" stroke-width="2" />
+            <polygon points="160,160 156,153 164,153" fill="#38b764" />
+            <circle cx="160" cy="96" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+            <text x="16" y="22" fill="#9eb2a8" font-size="9.5" font-weight="700">Spiralen: innen enger führen · außen wieder ausladen lassen</text>
+            <text x="172" y="100" fill="#fde047" font-size="8.8">Mensch geht leicht mit</text>
+          </svg>
+        `,
+        steps: [
+          "Auf dem großen Zirkel im ruhigen Takt beginnen und dann über 2–3 Runden spiralförmig enger werden (ca. 8–10 m Durchmesser).",
+          "Beim Verkleinern das Tempo nicht fallen lassen, sondern über ruhige Führung die Biegung erhalten.",
+          "Danach wieder auf den großen Zirkel vergrößern und das Pferd locker vorwärts-abwärts dehnen lassen."
+        ],
+        tip: "Zu enge Kreise auf Dauer vermeiden – immer nur kurz verkleinern und bald wieder weiten."
+      },
+      {
+        id: "poles",
+        tab: "🪵 Stangen-L",
+        title: "Stangen-L & Mikado-Fächer",
+        goal: "Trittsicherheit, Koordination, Konzentration & Takt",
+        level: "Alle Stufen · 10–15 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <rect x="52" y="42" width="110" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <rect x="52" y="76" width="76" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <rect x="157" y="42" width="5" height="98" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <rect x="123" y="76" width="5" height="64" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <path d="M44 61 L142 61 L142 146" fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
+            <polygon points="142,152 137,143 147,143" fill="#38b764" />
+            <g transform="translate(226,118)">
+              <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(-28)" />
+              <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(0)" />
+              <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(28)" />
+              <path d="M-32 -32 Q0 -44 34 -30" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+            </g>
+            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Links: Stangen-L (Abstand ca. 1,10 m) · Rechts: Fächer</text>
+            <text x="184" y="156" fill="#fde047" font-size="9">Fächer = Schrittlänge variieren</text>
+          </svg>
+        `,
+        steps: [
+          "Stangen-L: Zwei Stangen-Paare im 90°-Winkel mit ca. 1,00–1,20 m Gassenbreite legen. Im langsamen Schritt durchreiten oder führen – kurz vor der Ecke in Stellung denken.",
+          "Stangen-Fächer: 3 bis 4 Stangen fächerförmig auslegen (innen ca. 60 cm, Mitte ca. 85 cm, außen ca. 110 cm Abstand).",
+          "In Ruhe darüberführen: Innen geht dein Pferd kürzer und biegt sich, außen tritt es fleißiger vor."
+        ],
+        tip: "Schaut dein Pferd die Stangen erst einmal genau an: kurz stehen lassen, schnuppern erlauben und dann ruhig weiterführen."
+      },
+      {
+        id: "backup",
+        tab: "⬅️ Rückwärts",
+        title: "Rückwärtsrichten & Anhalten",
+        goal: "Respekt, feine Hilfen, Lastaufnahme & Vertrauen",
+        level: "Basis · 5–8 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <rect x="68" y="64" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <rect x="68" y="114" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
+            <line x1="145" y1="91" x2="218" y2="91" stroke="#eab308" stroke-width="2.6" stroke-dasharray="5 4" />
+            <polygon points="224,91 214,86 214,96" fill="#eab308" />
+            <g transform="translate(132,91)">
+              <ellipse cx="0" cy="0" rx="24" ry="8.5" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
+              <ellipse cx="-26" cy="0" rx="8.5" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+            </g>
+            <circle cx="82" cy="91" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="90" y1="91" x2="104" y2="91" stroke="#e2e8f0" stroke-width="1.5" />
+            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Gerade Gasse (ca. 1,10 m breit) · Feine Körpersprache</text>
+            <text x="72" y="150" fill="#86efac" font-size="9">1. Ausatmen &amp; aufrichten · 2. Seil-Schwingung · 3. Pause</text>
+          </svg>
+        `,
+        steps: [
+          "Pferd gerade in die Stangengasse führen und anhalten. Du stehst mit Abstand vor oder schräg vor der Brust.",
+          "Erst nur deine eigene Körperspannung aufrichten und ausatmen; reagiert es nicht, das Seil leicht schwingen lassen oder sanft auf die Brust zeigen.",
+          "Nach 3 bis 4 geraden Schritten rückwärts sofort entspannen, streicheln und anschließend ruhig wieder vorwärts heraustreten."
+        ],
+        tip: "Immer erst mit der kleinstmöglichen Hilfe beginnen – weicht das Pferd schon auf deine Körpersprache zurück, sofort loben."
+      },
+      {
+        id: "desensitize",
+        tab: "☂️ Gelassenheit",
+        title: "Gelassenheit: Plane, Flatterband & Schirm",
+        goal: "Selbstvertrauen, Reizverarbeitung & Orientierung am Menschen",
+        level: "Alle Stufen · 8–12 Min.",
+        svg: `
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
+            <rect x="122" y="76" width="76" height="46" rx="4" fill="rgba(56, 189, 248, 0.24)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 2" />
+            <line x1="78" y1="46" x2="242" y2="46" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4" />
+            <g transform="translate(88,100)">
+              <ellipse cx="0" cy="0" rx="18" ry="7" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
+              <circle cx="18" cy="0" r="5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
+            </g>
+            <circle cx="66" cy="100" r="5.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="72" y1="100" x2="82" y2="100" stroke="#e2e8f0" stroke-width="1.3" />
+            <path d="M112 100 L122 100" stroke="#38b764" stroke-width="2.2" />
+            <polygon points="126,100 119,96 119,104" fill="#38b764" />
+            <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Reize dosiert anbieten · Neugier &amp; Ruhe belohnen</text>
+            <text x="16" y="164" fill="#86efac" font-size="9">Kein Zwingen – Abstand vergrößern, wenn das Pferd sich spannt</text>
+          </svg>
+        `,
+        steps: [
+          "Reiz (Plane, Flatterband oder Regenschirm) zunächst auf Abstand ruhig halten oder flach auf den Boden legen.",
+          "Lass dein Pferd in seinem eigenen Tempo gucken und schnuppern; jede entspannte Annäherung wird sofort mit Ruhe oder Lob belohnt.",
+          "Erst wenn das Pferd locker bleibt, einen Schritt näher gehen oder vorsichtig mit einem Huf testen lassen."
+        ],
+        tip: "Niemals ein verunsichertes Pferd mit Gewalt über oder auf eine Plane ziehen – Ruhe und Schritt-für-Schritt-Abbau bauen echtes Vertrauen auf."
+      }
+    ];
 
     const HORSE_FACTS = [
       "Wusstest du, dass Pferde nicht erbrechen können? Ein starker Schließmuskel am Mageneingang verhindert das – deshalb sind Koliken und verdorbenes Futter so gefährlich.",
@@ -1365,7 +1805,58 @@
       "Wusstest du, dass ein gründliches Putzen nach dem Reiten auch ein Gesundheits-Check ist? Scheuerstellen, Wärme, kleine Kratzer oder Zecken fallen dabei sofort auf.",
       "Wusstest du, dass Pferde beim Fressen von Gras seitlich mit den Backenzähnen mahlen? Dadurch wird das Futter gut zerkleinert und mit Speichel vermischt.",
       "Wusstest du, dass auch ältere Pferde mit guter Zahnpflege und passendem Raufutter noch lange fit bleiben können? Aufmerksame Beobachtung von Futteraufnahme und Kondition zahlt sich aus.",
-      "Wusstest du, dass der beste Ratgeber am Pferd oft ein waches Auge und gesunder Menschenverstand sind? Jedes Pferd zeigt im Alltag, was ihm guttut und wo es Unterstützung braucht."
+      "Wusstest du, dass der beste Ratgeber am Pferd oft ein waches Auge und gesunder Menschenverstand sind? Jedes Pferd zeigt im Alltag, was ihm guttut und wo es Unterstützung braucht.",
+      // 50 zusätzliche Fakten (Nr. 56 bis 105)
+      "Wusstest du, dass erwachsene Pferde im Schnitt etwa 20 bis 60 Liter Wasser pro Tag trinken? Bei Hitze, Arbeit oder trockener Fütterung kann der Bedarf noch steigen.",
+      "Wusstest du, dass der Darmtrakt eines Pferdes insgesamt rund 25 bis 30 Meter lang sein kann? Davon entfällt der größte Teil auf den Dick- und Blinddarm.",
+      "Wusstest du, dass Pferde beim Fressen am Boden oft eine natürlichere Kopf- und Halsposition einnehmen? Das hilft, Kiefer, Nacken und Speichelfluss im Gleichgewicht zu halten.",
+      "Wusstest du, dass Kastanien an den Beinen eines Pferdes wie individuelle Fingerabdrücke sind? Kein Pferd hat exakt dieselbe Form und Struktur.",
+      "Wusstest du, dass ein Pferdeherz im Ruhezustand meist etwa 28 bis 44 Schläge pro Minute macht? Bei Aufregung oder Galopp steigt der Puls deutlich an.",
+      "Wusstest du, dass die normale Körpertemperatur eines erwachsenen Pferdes meist zwischen 37,5 °C und 38,2 °C liegt? Abweichungen sind ein wichtiges Signal für den Check.",
+      "Wusstest du, dass die Atemfrequenz in Ruhe oft bei rund 8 bis 16 Atemzügen pro Minute liegt? Nach Arbeit oder bei Wärme dauert das Abatmen je nach Fitness unterschiedlich lang.",
+      "Wusstest du, dass Pferde durch Schwitzen nicht nur Wasser, sondern auch Elektrolyte wie Natrium, Kalium und Chlorid verlieren? Nach starkem Schwitzen lohnt sich der Blick auf den Salz- und Wasserhaushalt.",
+      "Wusstest du, dass das Fell eines Pferdes mit Talg (Sebum) überzogen ist? Dieser natürliche Fettfilm schützt das Haar vor Nässe und gibt ihm Glanz.",
+      "Wusstest du, dass zu häufiges Waschen mit Shampoo die natürliche Hautfettung angreifen kann? Klares Wasser oder Bürsten reicht im Alltag oft völlig aus.",
+      "Wusstest du, dass viele Pferde im Fellwechsel mehr Energie und Ruhe brauchen? Das Bilden neuer Haare kostet den Körper spürbar Kraft.",
+      "Wusstest du, dass ein Huf in etwa 6 bis 9 Monaten einmal komplett von oben nach unten nachwächst? Hufwachstum hängt unter anderem von Durchblutung, Jahreszeit und Ernährung ab.",
+      "Wusstest du, dass Vorder- und Hinterhufe unterschiedliche Formen haben? Vorderhufe sind oft eher rundlich, Hinterhufe meist etwas ovaler und spitzer.",
+      "Wusstest du, dass das Hufhorn im Inneren an der weißen Linie weicher ist als außen an der Wand? Genau dort setzen Hufnägel an oder können bei Rehe Spannungen entstehen.",
+      "Wusstest du, dass Pferde nicht gleichzeitig schlucken und einatmen können? Das schützt die Luftröhre – macht aber Schlundverstopfungen umso kritischer.",
+      "Wusstest du, dass hastiges Fressen das Risiko für eine Schlundverstopfung erhöhen kann? Raufutter-Zugang und ein ruhiges Umfeld helfen beim langsamen Kauen.",
+      "Wusstest du, dass Pferde Wolfszähne haben können, die beim Gebiss stören können? Ein Blick ins Maul durch Tierarzt oder Pferdedentist schafft Klarheit.",
+      "Wusstest du, dass Pferdeaugen seitlich am Kopf sitzen und so ein großes Blickfeld ermöglichen? Dafür müssen sie für scharfes Sehen in der Ferne oder Nähe den Kopf leicht heben oder senken.",
+      "Wusstest du, dass Pferde direkt vor der Nase (ca. 1 bis 1,5 m) und direkt hinter dem Schweif schlecht oder gar nicht sehen? Darum sind ruhige Bewegungen in diesen Bereichen wichtig.",
+      "Wusstest du, dass Pferde sehr empfindlich auf hochfrequente Geräusche reagieren? Ein leises Zischen oder Rascheln kann sie schneller aufhorchen lassen als ein tiefer Ton.",
+      "Wusstest du, dass Pferde einen eigenen Schlaf-Wach-Rhythmus mit kurzen Dösephasen über Tag und Nacht haben? In einer sicheren Herde legen sich oft nicht alle gleichzeitig hin.",
+      "Wusstest du, dass Pferde durch Schnauben beim Gehen oder Antraben oft anzeigen, dass die Atemwege frei sind? Plötzliches, trockenes Husten gehört dagegen abgeklärt.",
+      "Wusstest du, dass Staub und Schimmelsporen im Heu oder Einstreu die Atemwege reizen können? Gutes Heu, Lüftung und ggf. Bedampfen oder Wässern helfen.",
+      "Wusstest du, dass nasses Heu nicht ewig liegen sollte? Gewässertes Heu sollte zügig verfüttert werden, besonders bei wärmerem Wetter.",
+      "Wusstest du, dass Pferde eine feine Unterscheidung zwischen Lob, Pause und Druck lernen können? Schon wenige Sekunden Verzögerung verändern, was als Belohnung ankommt.",
+      "Wusstest du, dass das Wegnehmen von Druck (Nachgeben) für Pferde oft das stärkste positive Signal ist? Genau im richtigen Moment loszulassen macht Hilfen fein.",
+      "Wusstest du, dass Pferde Körpersprache oft schneller lesen als gesprochene Worte? Stimme hilft als Rhythmus und Ruheanker, während Haltung die Richtung zeigt.",
+      "Wusstest du, dass ein Pferd, das den Kopf hebt und fest wird, oft unsicher oder angespannt ist? Ein tiefes Ausatmen, Lecken oder Kauen deutet häufig auf Lösen hin.",
+      "Wusstest du, dass Schweifschlagen beim Reiten oder Longieren nicht immer Ungehorsam ist? Es kann auch auf Insekten, Spannung oder Unbehagen hinweisen.",
+      "Wusstest du, dass ein gleichmäßiger Takt vor Tempo und Höhe oder Schwierigkeit kommt? Ohne Takt geht Balance verloren.",
+      "Wusstest du, dass Übergänge das Pferd dazu bringen, die Hinterhand mehr unter den Schwerpunkt zu nehmen? Das schont auf Dauer die Vorderbeine.",
+      "Wusstest du, dass zu langes Reiten oder Longieren auf einer Hand einseitige Muskelspannungen fördern kann? Regelmäßige Handwechsel gleichen aus.",
+      "Wusstest du, dass Bodenarbeit eine super Brücke zwischen Vertrauensaufbau und Reiterei ist? Dort lassen sich Kommandos und Körpersprache ohne Reitergewicht üben.",
+      "Wusstest du, dass ein Pferd beim Führen auf Schulterhöhe am besten einschätzen kann, wohin es geht? Zu dichtes Gehen vor der Brust kann das Bremsen erschweren.",
+      "Wusstest du, dass ein durchhängendes Führseil ein Zeichen für Vertrauen und eigene Balance ist? Es sollte eine Einladung sein, kein ständiges Ziehen.",
+      "Wusstest du, dass Galopp für ein Pferd eine gesprungene Gangart mit Schwebephase ist? Im Gegensatz zu Schritt und Trab hat der Galopp einen deutlichen Bewegungsablauf in drei Takten.",
+      "Wusstest du, dass Isländer neben Schritt, Trab und Galopp oft Tölt und/oder Pass zeigen? Beim Tölt bleibt immer mindestens ein Fuß am Boden – das macht ihn für den Reiter oft besonders weich.",
+      "Wusstest du, dass Jungpferde im Alter von 3 bis 4 Jahren noch mitten in der körperlichen und geistigen Reifung stecken? Viel Geduld und kurze Einheiten zahlen sich langfristig aus.",
+      "Wusstest du, dass auch bei einem 3- oder 4-jährigen Pferd mentaler Fokus genauso ermüdet wie Muskelkraft? Pausen sind Lernzeit, nicht verlorene Zeit.",
+      "Wusstest du, dass Weidegras je nach Tageszeit unterschiedlich viel Zucker enthalten kann? Nachmittags/abends nach Sonne ist oft mehr Zucker eingelagert als am frühen Morgen nach warmer Nacht.",
+      "Wusstest du, dass kurz gemähtes oder stark abgefressenes Gras oft mehr Fruktan speichert als längeres Gras? In den unteren Halmbereichen sitzt ein Großteil der Reservekohlenhydrate.",
+      "Wusstest du, dass Schattenbäume auf der Weide an heißen Tagen extrem wertvoll sind? Dort weicht das Pferd Sonne und manchmal auch Insekten aus.",
+      "Wusstest du, dass matschige Paddock- oder Weidebereiche auf Dauer die Hufgesundheit belasten können? Strahlfäule oder Mauke entstehen schneller, wenn Hufe dauerhaft nass und schmutzig stehen.",
+      "Wusstest du, dass tägliches Hufeauskratzen nicht nur Steine entfernt, sondern auch Strahl und Sohle belüftet? So fallen Risse, Druckstellen oder Strahlfäule früh auf.",
+      "Wusstest du, dass manche Pferde hellere Hautpartien oder Abzeichen haben, die empfindlicher auf Sonne reagieren? UV-Strahlung kann an unpigmentierter Haut schneller reizen.",
+      "Wusstest du, dass ein ruhiger Spaziergang an der Hand bei schlechtem Wetter oder nach einer Einheit eine tolle Abwechslung ist? Man lernt den Boden und das Pferd ganz neu kennen.",
+      "Wusstest du, dass Pferde durch Wiederholung und Vorhersehbarkeit Sicherheit gewinnen? Ein klarer Ablauf am Anfang und Ende einer Einheit gibt Struktur.",
+      "Wusstest du, dass das Ende einer Trainingseinheit oft in Erinnerung bleibt? Mit einer positiven, ruhigen Aufgabe und Lob aufzuhören wirkt lange nach.",
+      "Wusstest du, dass jedes Pferd eigene Lieblingsstellen zum Kraulen hat? Oft sind es Widerrist, Mähnenkamm oder Schulter – während manche den Kopf lieber in Ruhe lassen.",
+      "Wusstest du, dass echtes Vertrauen zwischen Mensch und Pferd Zeit und Konsequenz braucht? Es wächst durch faire Signale, klare Grenzen und verlässliche Ruhe."
     ];
 
     const HORSE_PLANTS = [
@@ -1404,6 +1895,12 @@
     try {
       const savedProfile = localStorage.getItem(PROFILE_KEY);
       if (savedProfile && PROFILES[savedProfile]) currentProfile = savedProfile;
+    } catch (e) {}
+
+    let currentGwId = "cloverleaf";
+    try {
+      const savedGw = localStorage.getItem(GW_KEY);
+      if (savedGw && GROUNDWORK_EXERCISES.some((ex) => ex.id === savedGw)) currentGwId = savedGw;
     } catch (e) {}
 
     let collapsedSections = {};
@@ -1458,6 +1955,43 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function renderGroundwork(gwId = currentGwId) {
+      const selected = GROUNDWORK_EXERCISES.find((ex) => ex.id === gwId) || GROUNDWORK_EXERCISES[0];
+      currentGwId = selected.id;
+      try {
+        localStorage.setItem(GW_KEY, currentGwId);
+      } catch (e) {}
+
+      document.getElementById("gw-count-badge").textContent = `${GROUNDWORK_EXERCISES.length} Übungen`;
+
+      const tabsEl = document.getElementById("gw-tabs");
+      tabsEl.innerHTML = GROUNDWORK_EXERCISES
+        .map((ex) => `<button type="button" class="gw-tab-btn ${ex.id === selected.id ? "active-pill" : ""}" onclick="renderGroundwork('${ex.id}')">${escapeHtml(ex.tab)}</button>`)
+        .join("");
+
+      const detailEl = document.getElementById("gw-detail");
+      detailEl.innerHTML = `
+        <div class="gw-header">
+          <div>
+            <div class="gw-title">${escapeHtml(selected.title)}</div>
+            <div class="gw-goal">Ziel: ${escapeHtml(selected.goal)}</div>
+          </div>
+          <span class="gw-level-pill">${escapeHtml(selected.level)}</span>
+        </div>
+        <div class="gw-diagram-wrap">${selected.svg}</div>
+        <div class="gw-legend">
+          <span><i class="gw-dot" style="background:#f5ead0;"></i> Pferd</span>
+          <span><i class="gw-dot" style="background:#38bdf8;"></i> Mensch</span>
+          <span><i class="gw-dot" style="background:#f97316;"></i> Pylone / Stange</span>
+          <span><i class="gw-dot" style="background:#38b764;"></i> Weg / Drehpunkt</span>
+        </div>
+        <ul class="gw-steps">
+          ${selected.steps.map((st, idx) => `<li><span class="gw-step-num">${idx + 1}</span><span>${escapeHtml(st)}</span></li>`).join("")}
+        </ul>
+        <div class="gw-tip-box"><strong>Worauf achten:</strong> ${escapeHtml(selected.tip)}</div>
+      `;
     }
 
     function applyCollapsedState() {
@@ -2509,6 +3043,7 @@
 
     applyCollapsedState();
     syncProfileButtons();
+    renderGroundwork(currentGwId);
     showRandomFact();
     renderTodos();
     renderSeasonalPlants(getPlaceTimeParts(currentTimezone).month);
