@@ -806,29 +806,65 @@
       color: var(--muted);
     }
 
+    /* Plagegeister & Krankheiten Karten */
     .pest-list {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 6px;
     }
 
-    .pest-tag {
-      font-size: 0.74rem;
-      padding: 4px 8px;
-      border-radius: 10px;
+    .pest-card {
       background: #101915;
       border: 1px solid #2c4037;
-      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.77rem;
+      line-height: 1.4;
     }
 
-    .pest-tag.active-high {
-      border-color: #ef4444;
+    .pest-card.active-high {
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+
+    .pest-card.active-mid {
+      border-color: rgba(234, 179, 8, 0.55);
+    }
+
+    .pest-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .pest-status-pill {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .pest-card.active-high .pest-status-pill {
+      background: rgba(239, 68, 68, 0.18);
       color: #fca5a5;
     }
 
-    .pest-tag.active-mid {
-      border-color: #eab308;
+    .pest-card.active-mid .pest-status-pill {
+      background: rgba(234, 179, 8, 0.18);
       color: #fde047;
+    }
+
+    .pest-disease {
+      color: #fca5a5;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .pest-prevent {
+      color: var(--muted);
     }
 
     .chart-box {
@@ -940,7 +976,7 @@
     .log-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .exercise-item,
@@ -949,13 +985,13 @@
       background: #101915;
       border: 1px solid #2c4037;
       border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 0.79rem;
-      line-height: 1.4;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      line-height: 1.42;
     }
 
     .exercise-item.done {
-      opacity: 0.58;
+      opacity: 0.62;
       border-color: rgba(56, 183, 100, 0.45);
     }
 
@@ -965,7 +1001,24 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    .exercise-meta {
+      font-size: 0.71rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .exercise-example {
+      margin-top: 5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(56, 183, 100, 0.08);
+      border-left: 2px solid var(--accent);
+      color: var(--text);
+      font-size: 0.75rem;
     }
 
     .log-item {
@@ -1373,18 +1426,18 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Plagegeister -->
+    <!-- LITE + ADVANCED: Plagegeister & Übertragbare Krankheiten -->
     <section class="info-card" data-collapse-id="pests">
       <div class="collapsible-head" onclick="toggleSection('pests')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">🦟 Plagegeister &amp; Insektenflug</span>
+          <span class="info-title">🦟 Plagegeister &amp; übertragbare Krankheiten</span>
         </div>
         <span class="info-badge" id="pest-overall">Lade…</span>
       </div>
       <div class="card-body">
+        <div class="info-note" id="pest-note">Wetter- und saisonabhängige Einschätzung inkl. Krankheitsrisiken &amp; Schutzmaßnahmen.</div>
         <div class="pest-list" id="pest-tags"></div>
-        <div class="info-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
       </div>
     </section>
 
@@ -1487,21 +1540,22 @@
       </div>
     </section>
 
-    <!-- ADVANCED 3: Bodenarbeit & Trainings-Planer -->
+    <!-- ADVANCED 3: Bodenarbeit & Trainings-Planer mit Praxis-Beispielen -->
     <section class="info-card advanced-only" data-collapse-id="groundwork">
       <div class="collapsible-head" onclick="toggleSection('groundwork')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">🎯 Bodenarbeit &amp; Jungpferd-Training</span>
+          <span class="info-title">🎯 Bodenarbeit &amp; Training (mit Beispielen)</span>
         </div>
-        <span class="info-badge" id="gw-progress">0/8 erledigt</span>
+        <span class="info-badge" id="gw-progress">0/10 erledigt</span>
       </div>
       <div class="card-body">
         <div class="chip-row">
-          <button type="button" class="chip-btn active-pill" data-gw-filter="all" onclick="filterGroundwork('all')">Alle</button>
+          <button type="button" class="chip-btn active-pill" data-gw-filter="all" onclick="filterGroundwork('all')">Alle (10)</button>
           <button type="button" class="chip-btn" data-gw-filter="trust" onclick="filterGroundwork('trust')">Vertrauen &amp; Ruhe</button>
           <button type="button" class="chip-btn" data-gw-filter="balance" onclick="filterGroundwork('balance')">Balance &amp; Stangen</button>
           <button type="button" class="chip-btn" data-gw-filter="trail" onclick="filterGroundwork('trail')">Gelände-Schreck</button>
+          <button type="button" class="chip-btn" data-gw-filter="young" onclick="filterGroundwork('young')">Jungpferd &amp; Reitstart</button>
         </div>
         <div class="exercise-list" id="gw-list"></div>
       </div>
@@ -1648,14 +1702,86 @@
     };
 
     const GROUNDWORK_EXERCISES = [
-      { id: "gw1", cat: "trust", title: "1. Führposition & Anhalten auf Atem", desc: "Auf Schulterhöhe führen, tief ausatmen und ohne Seilzug anhalten. Bei sofortigem Stehenbleiben 10 Sek. Pause." },
-      { id: "gw2", cat: "trust", title: "2. Vorhand & Hinterhand weichen", desc: "Mit feiner Körpersprache und leichtem Impuls erst die Hinterhand, dann die Vorhand kreuzen lassen – sofortiges Nachgeben bei kleinster Reaktion." },
-      { id: "gw3", cat: "trust", title: "3. Rückwärtsrichten auf Fingerzeig", desc: "3–4 ruhige, gerade Schritte rückwärts auf rhythmische Körpersprache, danach kurz entspannen lassen." },
-      { id: "gw4", cat: "balance", title: "4. Stangen-Mikado im Schritt", desc: "3–4 Stangen leicht versetzt im Abstand von ca. 80–90 cm legen; Pferd im ruhigen Schritt selbst sortieren lassen." },
-      { id: "gw5", cat: "balance", title: "5. Enges Gassen-Labyrinth & Halten", desc: "Zwei parallel liegende Stangen (ca. 90 cm Abstand) durchschreiten, in der Mitte 5 Sekunden ruhig stehen bleiben." },
-      { id: "gw6", cat: "balance", title: "6. Seitwärts über eine Stange", desc: "Mit den Vorderbeinen vor der Stange, Hinterbeinen dahinter stehen und 3–4 Schritte seitwärts treten (schult Koordination & Schulterfreiheit)." },
-      { id: "gw7", cat: "trail", title: "7. Plane / Raschelsack-Begegnung", desc: "Plane ruhig am Boden auslegen, Pferd erst schnuppern und selbst entscheiden lassen, wann es einen Huf darauf setzt." },
-      { id: "gw8", cat: "trail", title: "8. Regenschirm / Flatterband-Desensibilisierung", desc: "Reiz erst im Abstand bewegen, erst aufhören wenn das Pferd entspannt kaut oder den Kopf senkt (Rückzug = Entspannung)." }
+      {
+        id: "gw1",
+        cat: "trust",
+        title: "1. Führposition & Anhalten auf Atem",
+        meta: "Ziel: Aufmerksamkeit & Respekt vor dem Individualraum · Dauer: 5–8 Min.",
+        desc: "Auf Schulterhöhe mit lockerem Strick führen, tief ausatmen und ohne Seilzug anhalten. Bleibt das Pferd sofort stehen, folgt eine ruhige Pause.",
+        example: "Praxis-Beispiel: Du gehst im Schritt los, nach 10 Schritten atmest du hörbar aus, bleibst stehen und hebst nur leicht die Hand vor die Brust. Läuft dein Pferd weiter, tippst du kurz mit der Gerte vor die Brust, bis es 1 Schritt zurücktritt – danach 10 Sek. loben."
+      },
+      {
+        id: "gw2",
+        cat: "trust",
+        title: "2. Vorhand & Hinterhand weichen lassen",
+        meta: "Ziel: Körpersprache verstehen & Nachgeben lernen · Dauer: 8–10 Min.",
+        desc: "Mit klarer Blickrichtung und feinem Impuls erst die Hinterhand um die Vorhand kreuzen lassen, danach die Vorhand Schritt für Schritt versetzen.",
+        example: "Praxis-Beispiel: Du stehst seitlich auf Schulterhöhe, schaust zur Kruppe und hebst rhythmisch das Seilende Richtung Hinterbein. Sobald der innere Hinterhuf unter den Schwerpunkt tritt, nimmst du sofort jeden Druck weg und streichelst den Hals."
+      },
+      {
+        id: "gw3",
+        cat: "trust",
+        title: "3. Rückwärtsrichten auf Fingerzeig / Energie",
+        meta: "Ziel: Balance & feine Reaktion vor dem Sattel · Dauer: 5–7 Min.",
+        desc: "3–4 gerade, ruhige Schritte rückwärts auf Körperspannung und leichtes Seilschwingen abfragen, danach kurz abschnauben lassen.",
+        example: "Praxis-Beispiel: Stelle dich schräg vor die Schulter, richte dich auf und bewege den Zeigefinger rhythmisch Richtung Brust. Reagiert dein Pferd schon auf das Aufrichten ohne Seilzug, sofort aufhören und loben."
+      },
+      {
+        id: "gw4",
+        cat: "balance",
+        title: "4. Stangen-Mikado im Schritt",
+        meta: "Ziel: Trittsicherheit, Blick nach unten & Koordination · Dauer: 10 Min.",
+        desc: "4–5 Stangen unregelmäßig wie ein Mikado auslegen. Das Pferd im ruhigen Schritt am langen Strick selbst sortieren lassen.",
+        example: "Praxis-Beispiel: Lege 4 Stangen leicht überkreuzt und schräg (Abstand ca. 80–95 cm). Führe dein Pferd im Bummeltempo darüber – nicht ziehen, wenn es guckt! Sobald es den Kopf senkt und die Füße sortiert, entsteht perfekte Balance fürs Gelände."
+      },
+      {
+        id: "gw5",
+        cat: "balance",
+        title: "5. Stangengasse & 5-Sekunden-Stopp",
+        meta: "Ziel: Geraderichten & Impulskontrolle · Dauer: 8–10 Min.",
+        desc: "Zwei parallel liegende Stangen (Abstand ca. 90 cm) gerade durchschreiten, genau in der Mitte anhalten und 5 Sekunden ruhig stehen.",
+        example: "Praxis-Beispiel: Im Schritt in die Gasse einreiten/einführen, auf Höhe der Stangenmitte ausatmen und anhalten. Nach 5 ruhigen Sekunden wieder anmarschieren – als Steigerung 2 Schritte in der Gasse rückwärtsrichten."
+      },
+      {
+        id: "gw6",
+        cat: "balance",
+        title: "6. Seitwärts über eine Stange",
+        meta: "Ziel: Schulterfreiheit & Koordination aller 4 Beine · Dauer: 8 Min.",
+        desc: "Vorderbeine stehen vor der Stange, Hinterbeine dahinter. Das Pferd tritt 3–4 Schritte seitwärts entlang der Stange.",
+        example: "Praxis-Beispiel: Stelle dein Pferd mittig über eine lange Bodenstange. Stehe vor ihm und weise mit der Gerte rhythmisch Richtung Schulter und Flanke, sodass Vorder- und Hinterhand gleichmäßig über die Stange kreuzen."
+      },
+      {
+        id: "gw7",
+        cat: "trail",
+        title: "7. Plane, Brücke oder Raschelsack erkunden",
+        meta: "Ziel: Neugier statt Fluchtreflex · Dauer: 10–12 Min.",
+        desc: "Plane flach am Boden auslegen, nicht hinzerren! Das Pferd darf schnuppern, anstoßen und im eigenen Tempo einen Huf darauf setzen.",
+        example: "Praxis-Beispiel: Bleibe 2 Meter vor der Plane stehen und lasse das Seil locker. Sobald dein Pferd den Hals senkt und schnuppert, gehst du einen Schritt zurück (= Belohnung!). Nach 2–3 Wiederholungen läuft es meist freiwillig drüber."
+      },
+      {
+        id: "gw8",
+        cat: "trail",
+        title: "8. Regenschirm / Flatterband (Annäherung & Rückzug)",
+        meta: "Ziel: Gelassenheit bei plötzlich bewegten Reizen · Dauer: 8–10 Min.",
+        desc: "Den Reiz im sicheren Abstand ruhig bewegen und erst dann stoppen/wegnehmen, wenn das Pferd entspannt kaut oder den Kopf senkt.",
+        example: "Praxis-Beispiel: Öffne einen Regenschirm in 5 m Abstand. Schaut dein Pferd groß, bleibe ruhig auf derselben Stelle (nicht weggehen, sonst lernt es: Schreck = Schirm verschwindet). Erst wenn es blinzelt oder kaut, legst du den Schirm ab."
+      },
+      {
+        id: "gw9",
+        cat: "young",
+        title: "9. Aufsteighilfe & Sattelgurt-Ritual",
+        meta: "Ziel: Ruhiges Stehen beim Aufsteigen & Nachgurten · Dauer: 6–8 Min.",
+        desc: "An der Aufsteighilfe parken, Sattel/Pad auflegen, in 3 Etappen sanft gurten und von beiden Seiten mit Gewicht in den Bügel lehnen.",
+        example: "Praxis-Beispiel: Parke dein Jungpferd neben dem Podest. Steige hoch, streichle den Rücken, lehne dich kurz über den Sattel und steige wieder ab – ohne loszureiten. So lernt es, dass Aufsteigen immer mit Ruhe und Kraulen verbunden ist."
+      },
+      {
+        id: "gw10",
+        cat: "young",
+        title: "10. Handpferd- / Begleitpferd-Runde im Gelände",
+        meta: "Ziel: Sicherheit draußen durch souveränen Herdenpartner · Dauer: 20–30 Min.",
+        desc: "Kurze, bekannte Schritt-Runde zusammen mit einem ruhigen, geländesicheren älteren Pferd vorweg oder nebenher.",
+        example: "Praxis-Beispiel: Gehe zuerst 15 Min. zu Fuß oder mit einem coolen Begleitpferd voraus durch Pfützen, vorbei an Holzstapeln und Bäumen. Sobald dein Jungpferd locker im Takt schnaubt, drehst du noch vor jeder Müdigkeit wieder Richtung Stall."
+      }
     ];
 
     const TOXIC_PLANTS = [
@@ -1664,7 +1790,7 @@
       { name: "Eibe", risk: "Extrem hoch (schon kleine Mengen tödlich)", detail: "Immergrüne Nadeln, rote Samenmäntel – niemals Heckenabschnitt auf Weide oder Paddock werfen!" },
       { name: "Herbstzeitlose", risk: "Sehr hoch (auch im Heu giftig)", detail: "Blüht im Herbst rosa-violett, treibt im Frühjahr breite Blätter ohne Blüte. Colchicin bleibt beim Trocknen stabil." },
       { name: "Weißklee / Schwedenklee (Übermaß)", risk: "Mäßig (Photosensibilität / Speicheln)", detail: "Bei großem Anteil auf der Weide oder Pilzbefall kann es zu starkem Speicheln und Sonnenbrand an hellen Abzeichen kommen." },
-      { name: "Eicheln & grünes Eichenlaub", risk: "Mäßig bis hoch (Gerbsäure)", detail: "Unreife grüne Eicheln und junge Blätter im Herbst schädigen Nieren und Darm – mancher Pferde entwickeln eine Sucht danach." },
+      { name: "Eicheln & grünes Eichenlaub", risk: "Mäßig bis hoch (Gerbsäure)", detail: "Unreife grüne Eicheln und junge Blätter im Herbst schädigen Nieren und Darm – manche Pferde entwickeln eine Sucht danach." },
       { name: "Johannisbeere / Thuja / Buchsbaum", risk: "Hoch (Ziersträucher an Zäunen)", detail: "Garten- und Heckenpflanzen entlang von Ausreitwegen oder Paddocks nie anknabbern lassen." }
     ];
 
@@ -2242,7 +2368,7 @@
       `;
     }
 
-    /* ADVANCED 3: Bodenarbeit */
+    /* ADVANCED 3: Bodenarbeit & Training mit Beispielen */
     let currentGwFilter = "all";
     let gwDoneMap = {};
     try {
@@ -2279,9 +2405,11 @@
           <div class="exercise-item ${done ? "done" : ""}">
             <div class="exercise-head">
               <span>${escapeHtml(ex.title)}</span>
-              <button type="button" style="padding:3px 8px;font-size:0.71rem;" onclick="toggleGroundworkDone('${ex.id}')">${done ? "✓ Erledigt" : "Abhaken"}</button>
+              <button type="button" style="padding:3px 8px;font-size:0.71rem;flex-shrink:0;" onclick="toggleGroundworkDone('${ex.id}')">${done ? "✓ Erledigt" : "Abhaken"}</button>
             </div>
+            <div class="exercise-meta">${escapeHtml(ex.meta)}</div>
             <div style="color:var(--muted);">${escapeHtml(ex.desc)}</div>
+            <div class="exercise-example">💡 ${escapeHtml(ex.example)}</div>
           </div>
         `;
       }).join("");
@@ -2834,29 +2962,77 @@
       else if (tempNow >= 12) { fliegen = "Mäßig"; fliegenState = "mid"; }
 
       const items = [
-        { name: "Zecken", status: zecken, state: zeckenState },
-        { name: "Hirschlausfliegen", status: hirschlaus, state: hirschlausState },
-        { name: "Bremsen", status: bremsen, state: bremsenState },
-        { name: "Wadenstecher", status: wadenstecher, state: wadenstecherState },
-        { name: "Magendasseln", status: magendasseln, state: magendasselnState },
-        { name: "Gnitzen / Kriebelmücken", status: gnitzen, state: gnitzenState },
-        { name: "Mücken", status: muecken, state: mueckenState },
-        { name: "Fliegen", status: fliegen, state: fliegenState }
+        {
+          name: "Zecken (Holzbock / Auwaldzecke)",
+          status: zecken,
+          state: zeckenState,
+          diseases: "Borreliose, Anaplasmose (Ehrlichiose), Piroplasmose (Babesiose), FSME",
+          prevent: "Nach Weide & Ausritt besonders Mähnenkamm, Brust, Schlauch/Euter und Beine absuchen; Zecken zeitnah ohne Quetschen ziehen."
+        },
+        {
+          name: "Hirschlausfliegen",
+          status: hirschlaus,
+          state: hirschlausState,
+          diseases: "Starker Juckreiz, Hautentzündungen, Quaddeln, bakterielle Sekundärinfektionen (z. B. Bartonellen)",
+          prevent: "Wirft nach Landung die Flügel ab und krabbelt unter Schweif/Mähne – nach Waldritten sofort absuchen & auskämmen."
+        },
+        {
+          name: "Bremsen",
+          status: bremsen,
+          state: bremsenState,
+          diseases: "Infektiöse Anämie (EIA – selten, anzeigepflichtig), schmerzhafte Bisswunden, starke Unruhe & Kreislaufstress",
+          prevent: "Fliegendecke (Zebra-Muster), Fliegenmaske, Bremsenfallen auf der Weide und Ausritte in die kühleren Morgenstunden legen."
+        },
+        {
+          name: "Wadenstecher (Stechfliegen)",
+          status: wadenstecher,
+          state: wadenstecherState,
+          diseases: "Hautekzeme an den Beinen, Fesselbeuge-Entzündungen, bakterielle Wundinfektionen & Stampf-Stress",
+          prevent: "Fliegengamaschen an den Beinen, Mist/Kot regelmäßig absammeln und Beine auf offene Krusten kontrollieren."
+        },
+        {
+          name: "Magendasseln",
+          status: magendasseln,
+          state: magendasselnState,
+          diseases: "Gasterophilose (Larven in Magenschleimhaut, Magengeschwüre, Kolikneigung, Abmagerung)",
+          prevent: "Gelbe Eier an Vorderbeinen/Schulter sofort mit Dasselmesser, Bimsstein oder Essigwasser entfernen, bevor das Pferd sie ableckt."
+        },
+        {
+          name: "Gnitzen / Kriebelmücken",
+          status: gnitzen,
+          state: gnitzenState,
+          diseases: "Sommerekzem (allergische Reaktion auf Speichel), Blauzungen-Verwandte / Onchozerkose-Hautfilarien",
+          prevent: "In der Dämmerung (Sonnenauf-/untergang) aufstallen oder Ekzemerdecke anlegen; Mähnenkamm und Schweifrübe pflegen."
+        },
+        {
+          name: "Stechmücken",
+          status: muecken,
+          state: mueckenState,
+          diseases: "West-Nil-Virus (WNV – Impfung empfohlen!), Usutu-Virus, allergische Hautquaddeln",
+          prevent: "Stehende Wasserpfützen vermeiden, ggf. West-Nil-Impfung mit dem Tierarzt abstimmen und Repellent nutzen."
+        },
+        {
+          name: "Stall- & Augenfliegen",
+          status: fliegen,
+          state: fliegenState,
+          diseases: "Bindehautentzündung (Konjunktivitis), Habronematose (Sommerwunden an offenen Hautstellen)",
+          prevent: "Fliegenmaske mit Ohren-/Nüsternschutz, kleine Wunden sofort abdecken und Stallhygiene hochhalten."
+        }
       ];
 
       const highCount = items.filter((i) => i.state === "high").length;
       const midCount = items.filter((i) => i.state === "mid").length;
 
       let overall = "Kaum Aktivität";
-      let note = "Kühle Witterung hält Fluginsekten und Parasiten aktuell weitgehend in Winterruhe.";
+      let note = "Kühle Witterung hält Fluginsekten und Parasiten aktuell weitgehend in Ruhe. Trotzdem lohnt ein Blick auf übertragbare Krankheiten & Schutz:";
       if (highCount >= 2) {
         overall = "Hoher Plage-Druck";
         note = isWindy
-          ? "Spürbarer Wind bremst Mücken etwas ab, dennoch Schutz (Fliegenmaske/Spray/Beinschutz) empfohlen."
+          ? "Spürbarer Wind bremst Mücken etwas ab – dennoch Schutz (Fliegenmaske/Spray/Beinschutz) und Kontrolle auf Stiche/Zecken empfohlen."
           : "Ideale Bedingungen für Stech- und Lästlinge – Fliegenschutz, Beinschutz und Kontrolle nach dem Weidegang ratsam.";
       } else if (highCount === 1 || midCount >= 2) {
         overall = "Mäßige Aktivität";
-        note = "Bei milderen Phasen, in Waldnähe oder bei Wadenstechern/Magendasseln auf Beine und Fell achten.";
+        note = "Bei milderen Phasen, in Waldnähe oder bei Zecken/Wadenstechern auf Beine, Fell und kleine Bissstellen achten.";
       }
 
       return { overall, note, items };
@@ -2868,8 +3044,17 @@
       const container = document.getElementById("pest-tags");
       container.innerHTML = pestData.items
         .map((item) => {
-          const cls = item.state === "high" ? "pest-tag active-high" : item.state === "mid" ? "pest-tag active-mid" : "pest-tag";
-          return `<span class="${cls}">${escapeHtml(item.name)}: <strong>${escapeHtml(item.status)}</strong></span>`;
+          const cls = item.state === "high" ? "pest-card active-high" : item.state === "mid" ? "pest-card active-mid" : "pest-card";
+          return `
+            <div class="${cls}">
+              <div class="pest-card-head">
+                <span>${escapeHtml(item.name)}</span>
+                <span class="pest-status-pill">${escapeHtml(item.status)}</span>
+              </div>
+              <div class="pest-disease">🩺 Mögliche Krankheiten / Folgen: ${escapeHtml(item.diseases)}</div>
+              <div class="pest-prevent">🛡️ Schutz &amp; Kontrolle: ${escapeHtml(item.prevent)}</div>
+            </div>
+          `;
         })
         .join("");
     }
