@@ -1,5 +1,5 @@
 <!--
-  Meppy-App · Fruktan & Wetter
+  Meppy-App · Lite & Advanced · Wetter, Fruktan, Ausritt & Stall-Manager
   Copyright (c) 2026 Rocco Campagna. Alle Rechte vorbehalten.
 -->
 <!DOCTYPE html>
@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Meppy-App" />
-  <title>Meppy-App · Fruktan & Wetter</title>
+  <title>Meppy-App · Lite & Advanced</title>
   <link rel="apple-touch-icon" href="IMG_0664.jpeg">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
@@ -70,6 +70,41 @@
       gap: 12px;
     }
 
+    /* Modus-Steuerung: Lite vs Advanced */
+    body.mode-lite .advanced-only {
+      display: none !important;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .mode-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active-mode {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
     .header {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -84,19 +119,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .location-title {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .timestamp {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
@@ -104,7 +152,8 @@
 
     .btn-group {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     button {
@@ -112,8 +161,8 @@
       color: var(--text);
       border: 1px solid #324a40;
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.79rem;
+      padding: 7px 9px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
@@ -165,27 +214,28 @@
     }
 
     .search-bar input,
-    .note-input,
-    .hay-input,
-    .hay-select {
+    .ride-plan-input,
+    .ride-plan-select,
+    .adv-input,
+    .adv-select {
       background: #101915;
       border: 1px solid #2c4037;
       border-radius: 10px;
       padding: 8px 11px;
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       outline: none;
     }
 
-    .search-bar input,
-    .note-input {
+    .search-bar input {
       flex: 1;
     }
 
     .search-bar input:focus,
-    .note-input:focus,
-    .hay-input:focus,
-    .hay-select:focus {
+    .ride-plan-input:focus,
+    .ride-plan-select:focus,
+    .adv-input:focus,
+    .adv-select:focus {
       border-color: var(--accent);
     }
 
@@ -312,34 +362,14 @@
       pointer-events: none;
     }
 
-    body:not(.is-night):not(.is-overcast):not(.is-foggy) #sun-layer {
-      display: block;
-    }
-
-    body.is-night #moon-layer {
-      display: block;
-    }
-
-    body.is-night:not(.is-overcast):not(.is-foggy) #stars-layer {
-      display: block;
-    }
-
+    body:not(.is-night):not(.is-overcast):not(.is-foggy) #sun-layer { display: block; }
+    body.is-night #moon-layer { display: block; }
+    body.is-night:not(.is-overcast):not(.is-foggy) #stars-layer { display: block; }
     body.is-overcast #fog-layer,
-    body.is-foggy #fog-layer {
-      display: block;
-    }
-
-    body.is-raining #rain-layer {
-      display: block;
-    }
-
-    body.is-snowing #snow-layer {
-      display: block;
-    }
-
-    body.is-frost #frost-layer {
-      display: block;
-    }
+    body.is-foggy #fog-layer { display: block; }
+    body.is-raining #rain-layer { display: block; }
+    body.is-snowing #snow-layer { display: block; }
+    body.is-frost #frost-layer { display: block; }
 
     .star {
       fill: #fef9c3;
@@ -464,13 +494,8 @@
       line-height: 1.4;
     }
 
-    .advice-row {
-      color: var(--text);
-    }
-
-    .advice-row strong {
-      color: var(--accent);
-    }
+    .advice-row { color: var(--text); }
+    .advice-row strong { color: var(--accent); }
 
     .weather-grid {
       display: grid;
@@ -501,6 +526,129 @@
       color: var(--muted);
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Ausritt-Zeitplaner */
+    .ride-planner-box {
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .ride-planner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ride-planner-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ride-planner-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .ride-planner-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ride-planner-field label {
+      font-size: 0.69rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ride-plan-input,
+    .ride-plan-select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.81rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ride-planner-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ride-quick-btn {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      background: #17231e;
+    }
+
+    .ride-plan-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ride-metric-pill {
+      font-size: 0.71rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #17231e;
+      border: 1px solid #2c4037;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ride-metric-pill.warn-red {
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fca5a5;
+    }
+
+    .ride-metric-pill.warn-yellow {
+      border-color: rgba(234, 179, 8, 0.55);
+      color: #fde047;
+    }
+
+    .ride-plan-verdict {
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      line-height: 1.42;
+      border: 1px solid #2c4037;
+    }
+
+    .ride-plan-verdict.verdict-green {
+      background: rgba(56, 183, 100, 0.13);
+      border-color: rgba(56, 183, 100, 0.5);
+      color: #dcfce7;
+    }
+
+    .ride-plan-verdict.verdict-yellow {
+      background: rgba(234, 179, 8, 0.14);
+      border-color: rgba(234, 179, 8, 0.55);
+      color: #fef9c3;
+    }
+
+    .ride-plan-verdict.verdict-red {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fee2e2;
+    }
+
+    .ride-plan-verdict-title {
+      font-weight: 800;
+      font-size: 0.83rem;
+      display: block;
+      margin-bottom: 3px;
     }
 
     .info-card,
@@ -552,7 +700,8 @@
       display: none;
     }
 
-    .info-title {
+    .info-title,
+    .trend-title {
       font-size: 0.86rem;
       font-weight: 700;
     }
@@ -592,103 +741,6 @@
       line-height: 1.42;
     }
 
-    /* Kolik-Symptome & Risiko-Check */
-    .colic-check-box {
-      background: #101915;
-      border: 1px solid #2c4037;
-      border-radius: 14px;
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .colic-check-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .colic-check-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .colic-sublabel {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-top: 2px;
-    }
-
-    .colic-symptom-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .colic-chip {
-      font-size: 0.72rem;
-      padding: 5px 8px;
-      background: #17231e;
-      border: 1px solid #2c4037;
-      border-radius: 9px;
-      color: var(--text);
-      font-weight: 600;
-      text-align: left;
-    }
-
-    .colic-chip.selected-red {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #ef4444;
-      color: #fca5a5;
-    }
-
-    .colic-chip.selected-yellow {
-      background: rgba(234, 179, 8, 0.2);
-      border-color: #eab308;
-      color: #fde047;
-    }
-
-    .colic-action-banner {
-      border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      border: 1px solid #2c4037;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .colic-action-banner.verdict-red {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.65);
-      color: #fee2e2;
-    }
-
-    .colic-action-banner.verdict-yellow {
-      background: rgba(234, 179, 8, 0.14);
-      border-color: rgba(234, 179, 8, 0.55);
-      color: #fef9c3;
-    }
-
-    .colic-action-banner.verdict-green {
-      background: rgba(56, 183, 100, 0.12);
-      border-color: rgba(56, 183, 100, 0.45);
-      color: #dcfce7;
-    }
-
-    .colic-action-title {
-      font-weight: 800;
-      font-size: 0.83rem;
-      margin-bottom: 3px;
-      display: block;
-    }
-
     .fact-text {
       font-size: 0.83rem;
       color: var(--text);
@@ -719,362 +771,6 @@
       font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
-    }
-
-    /* Heu-Rechner */
-    .hay-controls {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 8px;
-    }
-
-    .hay-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .hay-field label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .hay-input,
-    .hay-select {
-      width: 100%;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hay-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .hay-preset-btn {
-      font-size: 0.71rem;
-      padding: 4px 8px;
-      background: #101915;
-    }
-
-    .hay-result-card {
-      background: #101915;
-      border: 1px solid #2c4037;
-      border-radius: 14px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hay-main-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hay-main-val {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hay-range-val {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hay-meals-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-    }
-
-    .hay-meal-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid #283b33;
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 0.75rem;
-      line-height: 1.35;
-    }
-
-    .hay-meal-box strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.8rem;
-      margin-bottom: 1px;
-    }
-
-    /* Bodenarbeit & Longieren (30 Übungen + Filter) */
-    .gw-cat-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .gw-cat-btn {
-      font-size: 0.71rem;
-      padding: 4px 8px;
-      background: #101915;
-      border-radius: 999px;
-    }
-
-    .gw-random-btn {
-      font-size: 0.71rem;
-      padding: 4px 9px;
-      background: #1e3128;
-      border-color: var(--accent);
-      color: var(--accent);
-      margin-left: auto;
-    }
-
-    .gw-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      max-height: 132px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .gw-tab-btn {
-      font-size: 0.71rem;
-      padding: 5px 8px;
-      background: #101915;
-    }
-
-    .gw-card {
-      background: #101915;
-      border: 1px solid #2c4037;
-      border-radius: 14px;
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .gw-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .gw-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .gw-goal {
-      font-size: 0.74rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .gw-level-pill {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      white-space: nowrap;
-    }
-
-    .gw-diagram-wrap {
-      width: 100%;
-      background: #14221b;
-      border: 1px solid #2b4237;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .gw-diagram-wrap svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .gw-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.7rem;
-      color: var(--muted);
-      padding: 0 2px;
-    }
-
-    .gw-legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .gw-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .gw-steps {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.79rem;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
-    .gw-steps li {
-      display: flex;
-      gap: 7px;
-      align-items: flex-start;
-    }
-
-    .gw-step-num {
-      background: #22332c;
-      color: var(--accent);
-      border: 1px solid #324a40;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      min-width: 19px;
-      height: 19px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-      flex-shrink: 0;
-    }
-
-    .gw-tip-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed #334d42;
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.38;
-    }
-
-    .gw-tip-box strong {
-      color: var(--text);
-    }
-
-    .plant-list,
-    .disease-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .plant-item,
-    .disease-item {
-      background: #101915;
-      border: 1px solid #2c4037;
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .plant-item.risk-extreme {
-      border-color: rgba(239, 68, 68, 0.65);
-    }
-
-    .plant-item.risk-high {
-      border-color: rgba(234, 179, 8, 0.55);
-    }
-
-    .plant-top,
-    .disease-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.81rem;
-      font-weight: 700;
-    }
-
-    .plant-risk-pill {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .pill-extreme {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-    }
-
-    .pill-high {
-      background: rgba(234, 179, 8, 0.2);
-      color: #fde047;
-    }
-
-    .pill-low {
-      background: rgba(56, 183, 100, 0.18);
-      color: #86efac;
-    }
-
-    .pill-vax-yes {
-      background: rgba(56, 183, 100, 0.2);
-      color: #86efac;
-      border: 1px solid rgba(56, 183, 100, 0.45);
-    }
-
-    .pill-vax-no {
-      background: rgba(158, 178, 168, 0.14);
-      color: #cbd5e1;
-      border: 1px solid rgba(158, 178, 168, 0.3);
-    }
-
-    .plant-sym,
-    .disease-desc {
-      font-size: 0.74rem;
-      color: var(--muted);
-      line-height: 1.38;
-    }
-
-    .disease-protect {
-      font-size: 0.73rem;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .disease-protect strong {
-      color: var(--accent);
-    }
-
-    .core-vax-banner {
-      background: rgba(56, 183, 100, 0.1);
-      border: 1px solid rgba(56, 183, 100, 0.38);
-      border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 0.75rem;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
-    .core-vax-banner strong {
-      color: #86efac;
     }
 
     .hourly-strip {
@@ -1110,20 +806,6 @@
       color: var(--muted);
     }
 
-    .timer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .timer-display {
-      font-size: 1.12rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
     .pest-list {
       display: flex;
       flex-wrap: wrap;
@@ -1155,60 +837,150 @@
       width: 100%;
     }
 
-    .todo-add-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    .todo-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .todo-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #101915;
-      border: 1px solid #2c4037;
-      border-radius: 10px;
-      padding: 6px 9px;
-      font-size: 0.8rem;
-    }
-
-    .todo-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .todo-text.done {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .todo-del {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 2px 6px;
-      font-size: 0.78rem;
-    }
-
-    .todo-del:hover {
-      color: #fca5a5;
-      background: transparent;
-    }
-
     .demo-buttons {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
+    }
+
+    /* Advanced-Module Styling */
+    .adv-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .adv-divider::before,
+    .adv-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--card-border);
+    }
+
+    .timer-display {
+      font-size: 1.7rem;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 12px;
+      padding: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .adv-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .adv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .adv-field label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .adv-input,
+    .adv-select {
+      width: 100%;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+    }
+
+    .result-box {
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .result-box strong {
+      color: var(--accent);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip-btn {
+      font-size: 0.72rem;
+      padding: 5px 8px;
+      background: #101915;
+    }
+
+    .exercise-list,
+    .plant-list,
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exercise-item,
+    .plant-item,
+    .log-item {
+      background: #101915;
+      border: 1px solid #2c4037;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+      line-height: 1.4;
+    }
+
+    .exercise-item.done {
+      opacity: 0.58;
+      border-color: rgba(56, 183, 100, 0.45);
+    }
+
+    .exercise-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .del-btn {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
     .disclaimer {
@@ -1252,12 +1024,17 @@
     }
   </style>
 </head>
-<body class="level-low">
+<body class="level-low mode-lite">
   <main class="app">
     <section class="header">
+      <div class="mode-switcher" role="tablist" aria-label="App-Modus wählen">
+        <button type="button" class="mode-btn active-mode" id="btn-mode-lite" onclick="setAppMode('lite')">🌤️ Lite · Wetter &amp; Ausritt</button>
+        <button type="button" class="mode-btn" id="btn-mode-advanced" onclick="setAppMode('advanced')">🐴 Advanced · Stall &amp; Training</button>
+      </div>
+
       <div class="location-row">
         <div>
-          <div class="location-title">📍 <span id="location-name">Wittingen</span></div>
+          <div class="location-title">📍 <span id="location-name">Wittingen</span> <span class="mode-pill" id="mode-badge">Lite</span></div>
           <div class="timestamp">
             <span id="timestamp">Lade Wetterdaten…</span>
             <span id="place-clock"> · Ortszeit: --:--:-- Uhr</span>
@@ -1466,11 +1243,12 @@
       </div>
     </section>
 
+    <!-- LITE + ADVANCED: Aktuelle Wetterwerte & Ausritt-Zeitplaner -->
     <section class="info-card" data-collapse-id="weather">
       <div class="collapsible-head" onclick="toggleSection('weather')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">🌤️ Aktuelle Wetterwerte</span>
+          <span class="info-title">🌤️ Aktuelle Wetterwerte &amp; Ausritt-Check</span>
         </div>
         <span class="info-badge" id="weather-quick-badge">-- °C</span>
       </div>
@@ -1497,65 +1275,60 @@
             <div class="weather-sub" id="day-phase">Böen: -- · Ortszeit: --:--</div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="info-card" data-collapse-id="hay">
-      <div class="collapsible-head" onclick="toggleSection('hay')">
-        <div class="collapsible-title-wrap">
-          <span class="chevron">▾</span>
-          <span class="info-title">🌾 Heu-Rechner (pro Pferd &amp; Tag)</span>
-        </div>
-        <span class="info-badge state-low" id="hay-badge">6,8 kg / Tag</span>
-      </div>
-      <div class="card-body">
-        <div class="hay-controls">
-          <div class="hay-field">
-            <label for="hay-weight-input">Körpergewicht (kg)</label>
-            <input type="number" id="hay-weight-input" class="hay-input" min="80" max="1200" step="5" value="450" oninput="calculateHay()" />
+        <div class="ride-planner-box">
+          <div class="ride-planner-head">
+            <span class="ride-planner-title">🐎 Wann willst du reiten? (Open-Meteo Check)</span>
+            <span class="info-badge state-low" id="ride-plan-badge">Lade…</span>
           </div>
-          <div class="hay-field">
-            <label for="hay-mode-select">Fütterungsziel</label>
-            <select id="hay-mode-select" class="hay-select" onchange="calculateHay()">
-              <option value="diet">Rehe / EMS / Diät (1,5 kg / 100 kg)</option>
-              <option value="normal">Normal / Erhaltung (1,8 kg / 100 kg)</option>
-              <option value="senior">Senior / Aufbau (2,2 kg / 100 kg)</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="hay-presets">
-          <button type="button" class="hay-preset-btn" onclick="setHayWeight(350)">350 kg (Isländer)</button>
-          <button type="button" class="hay-preset-btn" onclick="setHayWeight(420)">420 kg (Pony)</button>
-          <button type="button" class="hay-preset-btn" onclick="setHayWeight(500)">500 kg (Kleinpferd)</button>
-          <button type="button" class="hay-preset-btn" onclick="setHayWeight(600)">600 kg (Warmblut)</button>
-        </div>
-
-        <div class="hay-result-card">
-          <div class="hay-main-row">
-            <span class="hay-main-val" id="hay-main-result">6,8 kg Heu / Tag</span>
-            <span class="hay-range-val" id="hay-range-result">Spanne: 6,8 – 7,7 kg</span>
-          </div>
-          <div class="hay-meals-grid">
-            <div class="hay-meal-box" id="hay-split-2">
-              <strong>2 Mahlzeiten:</strong>
-              je ca. 3,4 kg pro Fütterung
+          <div class="ride-planner-controls">
+            <div class="ride-planner-field">
+              <label for="ride-plan-day">Tag</label>
+              <select id="ride-plan-day" class="ride-plan-select" onchange="updateRidePlanner()">
+                <option value="today">Heute</option>
+                <option value="tomorrow">Morgen</option>
+              </select>
             </div>
-            <div class="hay-meal-box" id="hay-split-3">
-              <strong>3 Mahlzeiten:</strong>
-              je ca. 2,3 kg pro Fütterung
+            <div class="ride-planner-field">
+              <label for="ride-plan-time">Startzeit</label>
+              <input type="time" id="ride-plan-time" class="ride-plan-input" value="16:00" onchange="updateRidePlanner()" oninput="updateRidePlanner()" />
+            </div>
+            <div class="ride-planner-field">
+              <label for="ride-plan-duration">Dauer</label>
+              <select id="ride-plan-duration" class="ride-plan-select" onchange="updateRidePlanner()">
+                <option value="30">30 Min.</option>
+                <option value="60" selected>1 Std.</option>
+                <option value="90">1,5 Std.</option>
+                <option value="120">2 Std.</option>
+              </select>
             </div>
           </div>
-          <div class="info-note" id="hay-note">Faustwert bei reiner Heufütterung ohne Weidegang. Bei engmaschigen Heunetzen Fresspausen über 4 Stunden vermeiden.</div>
+
+          <div class="ride-planner-quick">
+            <button type="button" class="ride-quick-btn" onclick="setRidePlanPreset('in1h')">In 1 Std.</button>
+            <button type="button" class="ride-quick-btn" onclick="setRidePlanPreset('today10')">Heute 10:00</button>
+            <button type="button" class="ride-quick-btn" onclick="setRidePlanPreset('today16')">Heute 16:00</button>
+            <button type="button" class="ride-quick-btn" onclick="setRidePlanPreset('tomorrow10')">Morgen 10:00</button>
+            <button type="button" class="ride-quick-btn" onclick="setRidePlanPreset('tomorrow16')">Morgen 16:00</button>
+          </div>
+
+          <div class="ride-plan-metrics" id="ride-plan-metrics"></div>
+
+          <div class="ride-plan-verdict verdict-green" id="ride-plan-verdict">
+            <span class="ride-plan-verdict-title">Prüfe Open-Meteo Vorhersage…</span>
+            Wähle oben Tag, Startzeit und Dauer für die Auswertung.
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- LITE + ADVANCED: Ausritt-Empfehlung Jetzt -->
     <section class="info-card" data-collapse-id="ride">
       <div class="collapsible-head" onclick="toggleSection('ride')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">🐎 Ausritt-Empfehlung</span>
+          <span class="info-title">🐎 Ausritt-Empfehlung (Jetzt)</span>
         </div>
         <span class="info-badge state-mid" id="ride-badge">Mitte</span>
       </div>
@@ -1571,21 +1344,7 @@
       </div>
     </section>
 
-    <section class="info-card" data-collapse-id="groundwork">
-      <div class="collapsible-head" onclick="toggleSection('groundwork')">
-        <div class="collapsible-title-wrap">
-          <span class="chevron">▾</span>
-          <span class="info-title">🎯 Bodenarbeit &amp; Longieren</span>
-        </div>
-        <span class="info-badge state-low" id="gw-count-badge">30 Übungen</span>
-      </div>
-      <div class="card-body">
-        <div class="gw-cat-row" id="gw-cat-row"></div>
-        <div class="gw-tabs" id="gw-tabs"></div>
-        <div class="gw-card" id="gw-detail"></div>
-      </div>
-    </section>
-
+    <!-- LITE + ADVANCED: Tagesverlauf & Weide-Check -->
     <section class="info-card" data-collapse-id="hourly">
       <div class="collapsible-head" onclick="toggleSection('hourly')">
         <div class="collapsible-title-wrap">
@@ -1600,6 +1359,7 @@
       </div>
     </section>
 
+    <!-- LITE + ADVANCED: Kolik-Wetter -->
     <section class="info-card" data-collapse-id="colic">
       <div class="collapsible-head" onclick="toggleSection('colic')">
         <div class="collapsible-title-wrap">
@@ -1610,59 +1370,25 @@
       </div>
       <div class="card-body">
         <div class="info-note" id="colic-note">Prüft Temperatursprünge, trockenen Frost und schwüle Kreislaufbelastung.</div>
-
-        <div class="colic-check-box">
-          <div class="colic-check-top">
-            <span class="colic-check-title">🔍 Kolik-Symptome &amp; Risiko-Check (anklicken)</span>
-            <button type="button" onclick="clearColicSelections()" style="padding: 3px 8px; font-size: 0.71rem;">Auswahl leeren</button>
-          </div>
-
-          <div class="colic-sublabel">Starke Schmerz- / Notfallzeichen</div>
-          <div class="colic-symptom-grid" id="colic-red-chips"></div>
-
-          <div class="colic-sublabel">Frühe Verhaltenszeichen &amp; Kolik-Gefahr</div>
-          <div class="colic-symptom-grid" id="colic-yellow-chips"></div>
-
-          <div class="colic-action-banner verdict-green" id="colic-action-banner"></div>
-        </div>
       </div>
     </section>
 
+    <!-- LITE + ADVANCED: Plagegeister -->
     <section class="info-card" data-collapse-id="pests">
       <div class="collapsible-head" onclick="toggleSection('pests')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">🦟 Plagegeister, Krankheiten &amp; Impfschutz</span>
+          <span class="info-title">🦟 Plagegeister &amp; Insektenflug</span>
         </div>
         <span class="info-badge" id="pest-overall">Lade…</span>
       </div>
       <div class="card-body">
         <div class="pest-list" id="pest-tags"></div>
         <div class="info-note" id="pest-note">Wetter- und saisonabhängige Einschätzung für Weide &amp; Ausritt.</div>
-
-        <div class="colic-sublabel" style="margin-top: 2px;">Übertragene Krankheiten &amp; Impf-Check</div>
-        <div class="disease-list" id="pest-disease-list"></div>
-
-        <div class="core-vax-banner">
-          <strong>💉 Pferdesachkunde Core-Impfungen (StIKo Vet):</strong> Unabhängig von Insekten zählen <strong>Tetanus</strong> (Wundstarrkrampf), <strong>Equine Influenza</strong> und <strong>Equine Herpesviren (EHV)</strong> zum Basis-Impfschutz – kleinste Weide- oder Stallverletzungen reichen für Tetanus aus.
-        </div>
       </div>
     </section>
 
-    <section class="info-card" data-collapse-id="plants">
-      <div class="collapsible-head" onclick="toggleSection('plants')">
-        <div class="collapsible-title-wrap">
-          <span class="chevron">▾</span>
-          <span class="info-title">🌿 Saisonale Giftpflanzen (Pferde)</span>
-        </div>
-        <span class="info-badge" id="plant-month-badge">Monat</span>
-      </div>
-      <div class="card-body">
-        <div class="plant-list" id="seasonal-plant-list"></div>
-        <div class="info-note">Gefilterte Auswahl aktueller Pflanzen für Pferde inkl. typischer Vergiftungssymptome.</div>
-      </div>
-    </section>
-
+    <!-- LITE + ADVANCED: Fruktan-Trend -->
     <section class="trend-card" data-collapse-id="chart">
       <div class="collapsible-head" onclick="toggleSection('chart')">
         <div class="collapsible-title-wrap">
@@ -1678,42 +1404,159 @@
       </div>
     </section>
 
-    <section class="info-card" data-collapse-id="timer">
-      <div class="collapsible-head" onclick="toggleSection('timer')">
+    <!-- ADVANCED ONLY SEKTIONEN -->
+    <div class="adv-divider advanced-only">Advanced · Stall, Futter &amp; Training</div>
+
+    <!-- ADVANCED 1: Weidezeit-Timer -->
+    <section class="info-card advanced-only" data-collapse-id="pastureTimer">
+      <div class="collapsible-head" onclick="toggleSection('pastureTimer')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">⏱️ Weidezeit-Timer</span>
+          <span class="info-title">⏱️ Weidezeit-Timer (Anweiden / Portion)</span>
         </div>
-        <span class="info-badge" id="timer-last">Letzte Zeit: --</span>
+        <span class="info-badge" id="timer-badge">Bereit</span>
       </div>
       <div class="card-body">
-        <div class="timer-row">
-          <span class="timer-display" id="timer-display">00:00:00</span>
-          <div class="btn-group">
-            <button type="button" id="timer-toggle-btn">Start</button>
-            <button type="button" id="timer-reset-btn">Reset</button>
+        <div class="timer-display" id="timer-display">00:30:00</div>
+        <div class="chip-row">
+          <button type="button" class="chip-btn" onclick="setPastureMinutes(15)">15 Min.</button>
+          <button type="button" class="chip-btn" onclick="setPastureMinutes(30)">30 Min.</button>
+          <button type="button" class="chip-btn" onclick="setPastureMinutes(45)">45 Min.</button>
+          <button type="button" class="chip-btn" onclick="setPastureMinutes(60)">60 Min.</button>
+          <button type="button" class="chip-btn" onclick="setPastureMinutes(120)">2 Std.</button>
+        </div>
+        <div class="timer-controls">
+          <button type="button" onclick="startPastureTimer()">Start</button>
+          <button type="button" onclick="pausePastureTimer()">Pause</button>
+          <button type="button" onclick="resetPastureTimer()">Reset</button>
+          <button type="button" onclick="addPastureMinutes(10)">+10m</button>
+        </div>
+        <div class="info-note">Läuft auch im Hintergrund weiter (Endzeitpunkt wird gespeichert) und meldet sich bei Ablauf.</div>
+      </div>
+    </section>
+
+    <!-- ADVANCED 2: Heu- & Raufutter-Rechner -->
+    <section class="info-card advanced-only" data-collapse-id="hayCalc">
+      <div class="collapsible-head" onclick="toggleSection('hayCalc')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🌾 Heu- &amp; Raufutter-Rechner</span>
+        </div>
+        <span class="info-badge" id="hay-badge">-- kg/Tag</span>
+      </div>
+      <div class="card-body">
+        <div class="chip-row">
+          <button type="button" class="chip-btn" onclick="setHorsePreset(430, 'normal')">Meppy / Pony (~430 kg)</button>
+          <button type="button" class="chip-btn" onclick="setHorsePreset(480, 'sensitive')">Missy / Reitpony (~480 kg)</button>
+          <button type="button" class="chip-btn" onclick="setHorsePreset(380, 'senior')">Isländer (~380 kg)</button>
+          <button type="button" class="chip-btn" onclick="setHorsePreset(580, 'normal')">Warmblut (~580 kg)</button>
+        </div>
+        <div class="adv-grid-2">
+          <div class="adv-field">
+            <label for="hay-weight">Körpergewicht (kg)</label>
+            <input type="number" id="hay-weight" class="adv-input" value="430" min="150" max="900" step="10" oninput="calcHay()" />
+          </div>
+          <div class="adv-field">
+            <label for="hay-goal">Fütterungsziel</label>
+            <select id="hay-goal" class="adv-select" onchange="calcHay()">
+              <option value="1.5">Diät / EMS (1,5 kg / 100 kg)</option>
+              <option value="1.8" selected>Erhaltung (1,8 kg / 100 kg)</option>
+              <option value="2.0">Aufbau / Winter (2,0 kg / 100 kg)</option>
+              <option value="2.3">Senior / Schwerfuttrig (2,3 kg / 100 kg)</option>
+            </select>
+          </div>
+          <div class="adv-field">
+            <label for="hay-meals">Mahlzeiten pro Tag</label>
+            <select id="hay-meals" class="adv-select" onchange="calcHay()">
+              <option value="2">2 Portionen</option>
+              <option value="3" selected>3 Portionen</option>
+              <option value="4">4 Portionen</option>
+              <option value="5">5 Portionen</option>
+            </select>
+          </div>
+          <div class="adv-field">
+            <label for="hay-water">Trinkbedarf-Faktor</label>
+            <select id="hay-water" class="adv-select" onchange="calcHay()">
+              <option value="5" selected>Normal / Kühle (5 L / 100 kg)</option>
+              <option value="7">Training / Warm (7 L / 100 kg)</option>
+              <option value="9">Hitze / Starke Arbeit (9 L / 100 kg)</option>
+            </select>
           </div>
         </div>
+        <div class="result-box" id="hay-result"></div>
       </div>
     </section>
 
-    <section class="info-card" data-collapse-id="todos">
-      <div class="collapsible-head" onclick="toggleSection('todos')">
+    <!-- ADVANCED 3: Bodenarbeit & Trainings-Planer -->
+    <section class="info-card advanced-only" data-collapse-id="groundwork">
+      <div class="collapsible-head" onclick="toggleSection('groundwork')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">📝 Stall-Merker &amp; Checkliste</span>
+          <span class="info-title">🎯 Bodenarbeit &amp; Jungpferd-Training</span>
         </div>
-        <span class="info-badge" id="todo-count">0 offen</span>
+        <span class="info-badge" id="gw-progress">0/8 erledigt</span>
       </div>
       <div class="card-body">
-        <form class="todo-add-row" id="todo-form">
-          <input type="text" class="note-input" id="todo-input" placeholder="Z. B. Tränke prüfen, Heu nachfüllen, Hufschmied…" />
-          <button type="submit">+</button>
-        </form>
-        <div class="todo-list" id="todo-list"></div>
+        <div class="chip-row">
+          <button type="button" class="chip-btn active-pill" data-gw-filter="all" onclick="filterGroundwork('all')">Alle</button>
+          <button type="button" class="chip-btn" data-gw-filter="trust" onclick="filterGroundwork('trust')">Vertrauen &amp; Ruhe</button>
+          <button type="button" class="chip-btn" data-gw-filter="balance" onclick="filterGroundwork('balance')">Balance &amp; Stangen</button>
+          <button type="button" class="chip-btn" data-gw-filter="trail" onclick="filterGroundwork('trail')">Gelände-Schreck</button>
+        </div>
+        <div class="exercise-list" id="gw-list"></div>
       </div>
     </section>
 
+    <!-- ADVANCED 4: Giftpflanzen-Check -->
+    <section class="info-card advanced-only" data-collapse-id="plants">
+      <div class="collapsible-head" onclick="toggleSection('plants')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">🌿 Giftpflanzen-Check (Weide &amp; Heu)</span>
+        </div>
+        <span class="info-badge state-high">Wichtig</span>
+      </div>
+      <div class="card-body">
+        <input type="text" id="plant-search" class="adv-input" placeholder="Pflanze suchen (z. B. Jakobskreuzkraut, Ahorn, Eibe)…" oninput="renderPlants()" />
+        <div class="plant-list" id="plant-list"></div>
+      </div>
+    </section>
+
+    <!-- ADVANCED 5: Stall- & Gesundheits-Merker -->
+    <section class="info-card advanced-only" data-collapse-id="stallLog">
+      <div class="collapsible-head" onclick="toggleSection('stallLog')">
+        <div class="collapsible-title-wrap">
+          <span class="chevron">▾</span>
+          <span class="info-title">📋 Stall- &amp; Gesundheits-Merker</span>
+        </div>
+        <span class="info-badge" id="log-count">0 Einträge</span>
+      </div>
+      <div class="card-body">
+        <div class="adv-grid-2">
+          <div class="adv-field">
+            <label for="log-cat">Kategorie</label>
+            <select id="log-cat" class="adv-select">
+              <option value="🔨 Hufschmied">🔨 Hufschmied</option>
+              <option value="💉 Impfung / Tierarzt">💉 Impfung / Tierarzt</option>
+              <option value="🪱 Wurmkur / Kotprobe">🪱 Wurmkur / Kotprobe</option>
+              <option value="🦷 Zahnarzt">🦷 Zahnarzt</option>
+              <option value="🐎 Training / Notiz">🐎 Training / Notiz</option>
+            </select>
+          </div>
+          <div class="adv-field">
+            <label for="log-date">Datum</label>
+            <input type="date" id="log-date" class="adv-input" />
+          </div>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="log-note" placeholder="Pferd & Notiz (z. B. Missy & Meppy Hufe)…" />
+          <button type="button" onclick="addStallLog()">+ Merken</button>
+        </div>
+        <div class="log-list" id="log-list"></div>
+      </div>
+    </section>
+
+    <!-- LITE + ADVANCED: 105 Fakten -->
     <section class="info-card" data-collapse-id="fact">
       <div class="collapsible-head" onclick="toggleSection('fact')">
         <div class="collapsible-title-wrap">
@@ -1727,6 +1570,7 @@
       </div>
     </section>
 
+    <!-- LITE + ADVANCED: Vorschau -->
     <section class="info-card" data-collapse-id="preview">
       <div class="collapsible-head" onclick="toggleSection('preview')">
         <div class="collapsible-title-wrap">
@@ -1745,8 +1589,8 @@
     </section>
 
     <p class="disclaimer">
-      <span class="copyright-line">© 2026 Rocco Campagna · Meppy-App · Alle Rechte vorbehalten.</span>
-      Hinweis: Wetterbasierte Orientierungshilfe – ersetzt keine Beurteilung von Grasart, Weidezustand oder individueller Pferdeempfindlichkeit.
+      <span class="copyright-line">© 2026 Rocco Campagna · Meppy-App (Lite &amp; Advanced) · Alle Rechte vorbehalten.</span>
+      Hinweis: Wetter- und Praxis-Orientierungshilfe – ersetzt keine tierärztliche Diagnose oder individuelle Beurteilung vor Ort.
     </p>
   </main>
 
@@ -1756,84 +1600,17 @@
     /* Copyright (c) 2026 Rocco Campagna - Alle Rechte vorbehalten */
     const STORAGE_KEY = "meppy_fruktan_30m_v1";
     const CACHE_KEY = "meppy_weather_cache_v1";
-    const TODOS_KEY = "meppy_stall_todos_v1";
-    const TIMER_KEY = "meppy_pasture_timer_v1";
-    const COLLAPSE_KEY = "meppy_collapsed_sections_v1";
+    const COLLAPSE_KEY = "meppy_collapsed_v1";
     const PROFILE_KEY = "meppy_horse_profile_v1";
-    const GW_KEY = "meppy_groundwork_tab_v2";
-    const GW_CAT_KEY = "meppy_groundwork_cat_v1";
-    const HAY_KEY = "meppy_hay_calc_v1";
-    const COLIC_KEY = "meppy_colic_check_v1";
+    const RIDE_PLAN_KEY = "meppy_ride_planner_v1";
+    const MODE_KEY = "meppy_app_mode_v1";
+    const TIMER_KEY = "meppy_pasture_timer_v1";
+    const GW_DONE_KEY = "meppy_groundwork_done_v1";
+    const STALL_LOG_KEY = "meppy_stall_log_v1";
     const STEP_MS = 30 * 60 * 1000;
 
-    const COLIC_RED_SIGNS = [
-      { id: "rolling", label: "🌀 Starkes Wälzen / Hinwerfen" },
-      { id: "kicking", label: "🦵 Scharren / Schlagen gegen Bauch" },
-      { id: "updown", label: "↕️ Ständiges Aufstehen & Hinlegen" },
-      { id: "sweat", label: "💦 Schweißausbruch / Kreislauf / Puls" },
-      { id: "apathy", label: "😶 Teilnahmslosigkeit / Apathie" },
-      { id: "no_manure", label: "🚫 Kein Kotabsatz / Pressen" }
-    ];
-
-    const COLIC_YELLOW_SIGNS = [
-      { id: "restless", label: "🚶 Unruhe / Hin- & Hertreten" },
-      { id: "flank_look", label: "👀 Umschauen zu Flanke / Bauch" },
-      { id: "flehmen", label: "🐴 Flehmen / Lippe hochziehen" },
-      { id: "off_feed", label: "🍽️ Futter verweigert / weniger getrunken" },
-      { id: "lying_odd", label: "🛌 Unruhiges Liegen ohne Entspannung" },
-      { id: "risk_trigger", label: "❄️ Futterwechsel / Frost / lange Pause" }
-    ];
-
-    const PEST_DISEASES = [
-      {
-        pest: "🦟 Stechmücken (v. a. Culex)",
-        disease: "West-Nil-Virus (WNV)",
-        hasVax: true,
-        vaxBadge: "Impfung verfügbar",
-        desc: "Meist mild, kann aber neurologische Ausfälle (Taumeln/Ataxie, Zittern, Lähmungen, Festliegen) mit teils schwerem Verlauf auslösen.",
-        protect: "WNV-Impfung (StIKo Vet Empfehlung in betroffenen/angrenzenden Regionen; Grundimmunisierung + jährliche Auffrischung im Frühjahr), stehendes Wasser meiden & Fliegenschutz."
-      },
-      {
-        pest: "🦟 Gnitzen / Kriebelmücken",
-        disease: "Sommerekzem & Hautreizungen",
-        hasVax: false,
-        vaxBadge: "Keine Impfung",
-        desc: "Allergische Überempfindlichkeit auf den Speichel der Gnitzen: starker Juckreiz, Scheuern an Mähnenkamm, Schweifrübe und Bauchnaht.",
-        protect: "Ekzemerdecke rechtzeitig vor der Saison, Weidegang in Dämmerung/Windstille anpassen, Hautpflege & Repellentien."
-      },
-      {
-        pest: "🕷️ Zecken",
-        disease: "Anaplasmose & Borreliose (selten Babesiose)",
-        hasVax: false,
-        vaxBadge: "Keine Impfung",
-        desc: "Anaplasmose verursacht Fieber, Mattigkeit, Beinödeme und Bewegungsstörungen; Borreliose zeigt oft unspezifische Steifheit oder Gelenkbeschwerden.",
-        protect: "In Deutschland kein zugelassener Pferde-Impfstoff – tägliches Absuchen nach Weide/Wald, Zecken zeitnah entfernen & Repellentien."
-      },
-      {
-        pest: "🪰 Magendasseln (Gasterophilus)",
-        disease: "Magenschleimhautreizung & Kolikrisiko",
-        hasVax: false,
-        vaxBadge: "Keine Impfung",
-        desc: "Gelbliche Eier an Vorderbeinen/Fell werden abgeleckt; Larven wandern in Maul und Magen-Darm-Trakt und reizen die Schleimhaut.",
-        protect: "Eier regelmäßig mit Dasselmesser/Striegel entfernen und im Spätherbst (nach dem ersten Frost) gezielt entwurmen."
-      },
-      {
-        pest: "🐝 Bremsen, Wadenstecher & Stallfliegen",
-        disease: "Stichreaktionen, Stress & Sekundärinfektionen",
-        hasVax: false,
-        vaxBadge: "Keine Impfung",
-        desc: "Schmerzhafte Bisse an Beinen und Bauch, Unruhe, Blutverlust und Entzündungen/Mauke-Reizung an offenen Stichstellen.",
-        protect: "Schattige Unterstände, Fliegendecke/Beinschutz, sauberes Mistmanagement und Fliegenschutzmittel."
-      },
-      {
-        pest: "🪰 Hirschlausfliegen",
-        disease: "Massiver Abwehrstress & Hautquaddeln",
-        hasVax: false,
-        vaxBadge: "Keine Impfung",
-        desc: "Krallen sich im Spätsommer/Herbst in Waldnähe fest im Fell fest und lösen starkes Scheuen, Kopfschlagen und Juckreiz aus.",
-        protect: "Nach Waldrand-Ritten gründlich ausbürsten, absuchen und Tiere mechanisch absammeln."
-      }
-    ];
+    let latestWeatherPayload = null;
+    let currentAppMode = "lite";
 
     const PRESETS = {
       wittingen: { lat: 52.7286, lon: 10.7414, name: "Wittingen" },
@@ -1870,653 +1647,25 @@
       }
     };
 
-    const HAY_MODES = {
-      diet: {
-        factor: 1.5,
-        minFactor: 1.5,
-        maxFactor: 1.7,
-        note: "Rehe / EMS / Diät: ca. 1,5 kg Heu pro 100 kg Körpergewicht als tägliches Minimum für eine gesunde Verdauung (ggf. Heu wässern und über engmaschige Netze auf mehrere Portionen verteilen)."
-      },
-      normal: {
-        factor: 1.8,
-        minFactor: 1.7,
-        maxFactor: 2.0,
-        note: "Normal / Erhaltung: ca. 1,7–2,0 kg Heu pro 100 kg Körpergewicht pro Tag bei reiner Heufütterung ohne Weidegras."
-      },
-      senior: {
-        factor: 2.2,
-        minFactor: 2.0,
-        maxFactor: 2.5,
-        note: "Senior / Aufbau: ca. 2,0–2,5 kg Heu pro 100 kg Körpergewicht pro Tag. Bei abgenutzten Zähnen einen Teil durch eingeweichte Heucobs ersetzen."
-      }
-    };
-
-    const GW_CATEGORIES = [
-      { id: "all", label: "Alle (30)" },
-      { id: "basis", label: "Basis" },
-      { id: "seitwaerts", label: "Schulter/Seitwärts" },
-      { id: "longieren", label: "Longieren" },
-      { id: "stangen", label: "Stangen" },
-      { id: "gelassenheit", label: "Gelassenheit" }
+    const GROUNDWORK_EXERCISES = [
+      { id: "gw1", cat: "trust", title: "1. Führposition & Anhalten auf Atem", desc: "Auf Schulterhöhe führen, tief ausatmen und ohne Seilzug anhalten. Bei sofortigem Stehenbleiben 10 Sek. Pause." },
+      { id: "gw2", cat: "trust", title: "2. Vorhand & Hinterhand weichen", desc: "Mit feiner Körpersprache und leichtem Impuls erst die Hinterhand, dann die Vorhand kreuzen lassen – sofortiges Nachgeben bei kleinster Reaktion." },
+      { id: "gw3", cat: "trust", title: "3. Rückwärtsrichten auf Fingerzeig", desc: "3–4 ruhige, gerade Schritte rückwärts auf rhythmische Körpersprache, danach kurz entspannen lassen." },
+      { id: "gw4", cat: "balance", title: "4. Stangen-Mikado im Schritt", desc: "3–4 Stangen leicht versetzt im Abstand von ca. 80–90 cm legen; Pferd im ruhigen Schritt selbst sortieren lassen." },
+      { id: "gw5", cat: "balance", title: "5. Enges Gassen-Labyrinth & Halten", desc: "Zwei parallel liegende Stangen (ca. 90 cm Abstand) durchschreiten, in der Mitte 5 Sekunden ruhig stehen bleiben." },
+      { id: "gw6", cat: "balance", title: "6. Seitwärts über eine Stange", desc: "Mit den Vorderbeinen vor der Stange, Hinterbeinen dahinter stehen und 3–4 Schritte seitwärts treten (schult Koordination & Schulterfreiheit)." },
+      { id: "gw7", cat: "trail", title: "7. Plane / Raschelsack-Begegnung", desc: "Plane ruhig am Boden auslegen, Pferd erst schnuppern und selbst entscheiden lassen, wann es einen Huf darauf setzt." },
+      { id: "gw8", cat: "trail", title: "8. Regenschirm / Flatterband-Desensibilisierung", desc: "Reiz erst im Abstand bewegen, erst aufhören wenn das Pferd entspannt kaut oder den Kopf senkt (Rückzug = Entspannung)." }
     ];
 
-    const SVG_TEMPLATES = {
-      lead: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <line x1="56" y1="95" x2="262" y2="95" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
-          <polygon points="268,95 258,90 258,100" fill="#38b764" />
-          <g transform="translate(146,95)">
-            <ellipse cx="0" cy="0" rx="23" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-            <circle cx="24" cy="0" r="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-          </g>
-          <circle cx="152" cy="70" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <path d="M156 75 Q163 86 170 93" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Mensch auf Schulterhöhe · Seil hängt locker durch</text>
-          <text x="16" y="164" fill="#86efac" font-size="9">Ausatmen &amp; Körperspannung = ruhiges Anhalten ohne Zug</text>
-        </svg>`,
-      backup: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <rect x="68" y="64" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <rect x="68" y="114" width="165" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <line x1="145" y1="91" x2="218" y2="91" stroke="#eab308" stroke-width="2.6" stroke-dasharray="5 4" />
-          <polygon points="224,91 214,86 214,96" fill="#eab308" />
-          <g transform="translate(132,91)">
-            <ellipse cx="0" cy="0" rx="24" ry="8.5" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-            <ellipse cx="-26" cy="0" rx="8.5" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-          </g>
-          <circle cx="82" cy="91" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <line x1="90" y1="91" x2="104" y2="91" stroke="#e2e8f0" stroke-width="1.5" />
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Gerade Linie / Gasse · Feine Körpersprache</text>
-          <text x="72" y="150" fill="#86efac" font-size="9">1. Ausatmen &amp; aufrichten · 2. Seil-Schwingung · 3. Pause</text>
-        </svg>`,
-      cloverleaf: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <path d="M160 92 C110 35, 55 45, 72 86 C88 122, 145 100, 160 92 C175 84, 232 62, 248 98 C265 139, 210 149, 160 92 Z"
-                fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
-          <polygon points="96,54 89,69 103,69" fill="#f97316" stroke="#fff" stroke-width="1" />
-          <polygon points="224,54 217,69 231,69" fill="#f97316" stroke="#fff" stroke-width="1" />
-          <polygon points="96,122 89,137 103,137" fill="#f97316" stroke="#fff" stroke-width="1" />
-          <polygon points="224,122 217,137 231,137" fill="#f97316" stroke="#fff" stroke-width="1" />
-          <g transform="translate(115,44) rotate(18)">
-            <ellipse cx="0" cy="0" rx="14" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-            <circle cx="14" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-          </g>
-          <circle cx="110" cy="64" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Pylonen-Parcours · Biegung &amp; Richtungswechsel</text>
-          <text x="16" y="170" fill="#86efac" font-size="9">Blick voraus · Mensch bleibt auf der inneren Spur</text>
-        </svg>`,
-      forehand: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <path d="M128 84 A 62 62 0 0 1 196 138" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
-          <polygon points="198,142 190,134 201,132" fill="#eab308" />
-          <circle cx="128" cy="84" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
-          <g transform="translate(152,84)">
-            <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-            <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-          </g>
-          <circle cx="148" cy="55" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <line x1="152" y1="60" x2="174" y2="78" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Vorderhand bleibt fast auf der Stelle · Hinterhand kreuzt</text>
-          <text x="72" y="112" fill="#86efac" font-size="9">Drehpunkt</text>
-        </svg>`,
-      hindquarter: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <path d="M188 94 A 62 62 0 0 0 116 44" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5 4" />
-          <polygon points="113,41 122,42 116,50" fill="#eab308" />
-          <circle cx="188" cy="94" r="11" fill="rgba(56, 183, 100, 0.22)" stroke="#38b764" stroke-width="1.6" />
-          <g transform="translate(162,94)">
-            <ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-            <ellipse cx="-24" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-          </g>
-          <circle cx="118" cy="126" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <line x1="123" y1="121" x2="140" y2="104" stroke="#f97316" stroke-width="2" stroke-dasharray="3 2" />
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Hinterhand ruht · Schulter tritt seitlich herum</text>
-          <text x="196" y="114" fill="#86efac" font-size="9">Drehpunkt</text>
-        </svg>`,
-      sideways: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <rect x="55" y="96" width="210" height="6" rx="2.5" fill="#f97316" stroke="#fff" stroke-width="0.9" />
-          <g transform="translate(158,76)">
-            <ellipse cx="0" cy="0" rx="23" ry="8" fill="#f5ead0" stroke="#111827" stroke-width="1.5" />
-            <ellipse cx="-25" cy="0" rx="8" ry="5.5" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-          </g>
-          <line x1="120" y1="84" x2="120" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
-          <polygon points="120,116 116,109 124,109" fill="#eab308" />
-          <line x1="194" y1="84" x2="194" y2="112" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
-          <polygon points="194,116 190,109 198,109" fill="#eab308" />
-          <circle cx="158" cy="52" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Seitwärts / Schulter- &amp; Kruppekontrolle</text>
-          <text x="64" y="164" fill="#86efac" font-size="9">Vorhand &amp; Hinterhand gleichmäßig führen</text>
-        </svg>`,
-      lunging: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <circle cx="160" cy="94" r="66" fill="none" stroke="#38b764" stroke-width="2.2" stroke-dasharray="5 4" />
-          <path d="M160 28 C184 58, 136 130, 160 160" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3" />
-          <rect x="210" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <rect x="78" y="91" width="32" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <circle cx="160" cy="94" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <line x1="160" y1="94" x2="160" y2="28" stroke="#e2e8f0" stroke-width="1.4" />
-          <g transform="translate(160,28)">
-            <ellipse cx="0" cy="0" rx="15" ry="6" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-            <circle cx="15" cy="0" r="4.5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-          </g>
-          <text x="16" y="21" fill="#9eb2a8" font-size="9.5" font-weight="700">Großer Zirkel (14–18 m) · Takt &amp; Übergänge</text>
-          <text x="172" y="109" fill="#fde047" font-size="8.8">Regelmäßiger Handwechsel</text>
-        </svg>`,
-      circleSize: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <circle cx="160" cy="96" r="64" fill="none" stroke="#38b764" stroke-width="2" stroke-dasharray="5 4" />
-          <circle cx="160" cy="96" r="34" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4 4" />
-          <line x1="160" y1="62" x2="160" y2="34" stroke="#eab308" stroke-width="2" />
-          <polygon points="160,30 156,37 164,37" fill="#eab308" />
-          <circle cx="160" cy="96" r="6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
-          <text x="16" y="22" fill="#9eb2a8" font-size="9.5" font-weight="700">Spiralen: innen enger führen · außen wieder weiten</text>
-          <text x="172" y="100" fill="#fde047" font-size="8.8">Mensch geht leicht mit</text>
-        </svg>`,
-      poles: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <rect x="52" y="42" width="110" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <rect x="52" y="76" width="76" height="5" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <rect x="157" y="42" width="5" height="98" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <rect x="123" y="76" width="5" height="64" rx="2" fill="#f97316" stroke="#fff" stroke-width="0.8" />
-          <path d="M44 61 L142 61 L142 146" fill="none" stroke="#38b764" stroke-width="2.4" stroke-dasharray="5 4" />
-          <polygon points="142,152 137,143 147,143" fill="#38b764" />
-          <g transform="translate(226,118)">
-            <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(-28)" />
-            <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(0)" />
-            <rect x="0" y="-58" width="5" height="52" rx="2" fill="#eab308" transform="rotate(28)" />
-            <path d="M-32 -32 Q0 -44 34 -30" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
-          </g>
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Stangenarbeit · Takt, Koordination &amp; Trittsicherheit</text>
-          <text x="16" y="166" fill="#86efac" font-size="9">Ruhiges Tempo · Erst gucken lassen, dann locker übertreten</text>
-        </svg>`,
-      desensitize: `
-        <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="6" width="308" height="173" rx="10" fill="#172820" stroke="#2c4438" stroke-width="1.5" />
-          <rect x="122" y="76" width="76" height="46" rx="4" fill="rgba(56, 189, 248, 0.24)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 2" />
-          <line x1="78" y1="46" x2="242" y2="46" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4" />
-          <g transform="translate(88,100)">
-            <ellipse cx="0" cy="0" rx="18" ry="7" fill="#f5ead0" stroke="#111827" stroke-width="1.4" />
-            <circle cx="18" cy="0" r="5" fill="#f5ead0" stroke="#111827" stroke-width="1.3" />
-          </g>
-          <circle cx="66" cy="100" r="5.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4" />
-          <line x1="72" y1="100" x2="82" y2="100" stroke="#e2e8f0" stroke-width="1.3" />
-          <path d="M112 100 L122 100" stroke="#38b764" stroke-width="2.2" />
-          <polygon points="126,100 119,96 119,104" fill="#38b764" />
-          <text x="16" y="23" fill="#9eb2a8" font-size="9.5" font-weight="700">Reize dosiert anbieten · Neugier &amp; Ruhe belohnen</text>
-          <text x="16" y="164" fill="#86efac" font-size="9">Kein Zwingen – Abstand vergrößern, wenn das Pferd sich spannt</text>
-        </svg>`
-    };
-
-    const GROUNDWORK_EXERCISES = [
-      // 1. Basis, Vertrauen & Führarbeit (Nr. 1–6)
-      {
-        id: "ex1",
-        cat: "basis",
-        tab: "1. Führen & Halt",
-        title: "1. Führen auf Schulterhöhe & Anhalten ohne Zug",
-        goal: "Respektvoller Abstand, Fokus auf Körpersprache & feines Anhalten",
-        level: "Basis · 8–10 Min.",
-        svgKey: "lead",
-        steps: [
-          "Stelle dich auf Schulterhöhe neben dein Pferd; das Führseil hängt locker in einem Bogen durch.",
-          "Gehe mit klarer, ruhiger Energie los. Zum Anhalten atmest du tief aus, spannst den Bauch leicht an und bleibst stehen – ohne am Strick zu ziehen.",
-          "Steht das Pferd ruhig neben dir, folgt sofort ein Lob oder eine kurze Pause."
-        ],
-        tip: "Läuft dein Pferd einen Schritt an dir vorbei, korrigiere sanft mit einem Schritt rückwärts, statt dauerhaft gegen das Halfter zu ziehen."
-      },
-      {
-        id: "ex2",
-        cat: "basis",
-        tab: "2. Rückwärtsrichten",
-        title: "2. Rückwärtsrichten & gerades Anhalten",
-        goal: "Feine Hilfen, Lastaufnahme hinten & Aufmerksamkeit",
-        level: "Basis · 5–8 Min.",
-        svgKey: "backup",
-        steps: [
-          "Pferd gerade hinstellen und anhalten. Du stehst mit Abstand vor oder schräg vor der Brust.",
-          "Erst nur deine eigene Körperspannung aufrichten und ausatmen; reagiert es nicht, das Seil leicht schwingen lassen oder sanft auf die Brust zeigen.",
-          "Nach 3–4 geraden Schritten rückwärts sofort entspannen, streicheln und anschließend ruhig wieder vorwärts treten."
-        ],
-        tip: "Immer erst mit der kleinstmöglichen Hilfe beginnen – weicht das Pferd schon auf deine Körpersprache zurück, sofort loben."
-      },
-      {
-        id: "ex3",
-        cat: "basis",
-        tab: "3. Parken / Stehen",
-        title: "3. Parken / Ruhiges Stehenbleiben (auch mit Abstand)",
-        goal: "Geduld, innere Ruhe & Verlässlichkeit beim Warten",
-        level: "Basis · 5–10 Min.",
-        svgKey: "lead",
-        steps: [
-          "Halte dein Pferd auf einem festen Punkt an und gib ihm ein ruhiges Stimm- oder Handsignal zum Stehenbleiben.",
-          "Entferne dich zunächst nur ein bis zwei Schritte auf Seillänge, atme ruhig und kehre nach 10–15 Sekunden wieder zur Schulter zurück.",
-          "Steigere Dauer und Abstand langsam; macht das Pferd einen Schritt nach vorn, führe es ruhig auf exakt denselben Punkt zurück."
-        ],
-        tip: "Besonders wertvoll für Jungpferde vor dem Aufsteigen, Satteln oder Hufschmied."
-      },
-      {
-        id: "ex4",
-        cat: "basis",
-        tab: "4. Hufe & Berührung",
-        title: "4. Hufe geben & Berührung am ganzen Körper",
-        goal: "Vertrauen, Balance & Entspannung bei Pflege und Ausrüstung",
-        level: "Basis · 8–10 Min.",
-        svgKey: "desensitize",
-        steps: [
-          "Streiche mit ruhiger Hand oder dem Ende des Führseils von Hals und Schulter über Rücken und Flanke bis zur Kruppe.",
-          "Bitte jedes Bein einzeln um kurzes Anheben, halte den Huf ruhig auf geringer Höhe und setze ihn kontrolliert wieder ab.",
-          "Bleibt das Pferd bei einer Stelle angespannt, verweile dort ruhig, bis es abschnaubt oder den Hals senkt, und nimm erst dann die Hand weg."
-        ],
-        tip: "Erst wenn das Pferd entspannt ist, aufhören – so lernt es, dass Ruhe die Situation auflöst."
-      },
-      {
-        id: "ex5",
-        cat: "basis",
-        tab: "5. Tempowechsel",
-        title: "5. Tempowechsel an der Hand (Schritt – flott – Halt)",
-        goal: "Synchronisation zwischen Mensch und Pferd ohne Drängeln",
-        level: "Basis · 8–12 Min.",
-        svgKey: "lead",
-        steps: [
-          "Starte im ruhigen Schlenderschritt und beschleunige dann über deine eigene Schrittlänge in ein fleißiges, aktives Gehen.",
-          "Dein Pferd passt sein Tempo deinem Körper an, ohne die Schulter zu überholen oder zurückzubleiben.",
-          "Wechsle alle 10–15 Meter zwischen langsamem Schritt, flottem Schritt und komplettem Halt."
-        ],
-        tip: "Deine eigene Schrittfrequenz gibt den Takt vor – nicht das Ziehen am Strick."
-      },
-      {
-        id: "ex6",
-        cat: "basis",
-        tab: "6. Pylonen-Slalom",
-        title: "6. Slalom & Kleeblatt um Pylonen führen",
-        goal: "Biegung, Aufmerksamkeit & Richtungswechsel an der Hand",
-        level: "Basis · 10–15 Min.",
-        svgKey: "cloverleaf",
-        steps: [
-          "Stelle 4–5 Pylonen in einer Reihe oder im Quadrat (ca. 4–6 m Abstand) auf und führe dein Pferd in weichen Bögen hindurch.",
-          "Schau immer schon zur nächsten Lücke, damit deine Schulter und Blickrichtung den Weg klar vorgeben.",
-          "Wechsle die Führseite (links und rechts führen), damit dein Pferd auf beiden Händen gleich sicher folgt."
-        ],
-        tip: "Mensch geht auf der engeren Innenspur, damit das Pferd außen Platz für eine weiche Biegung hat."
-      },
-
-      // 2. Schulter-, Hinterhand- & Körperkontrolle (Nr. 7–12)
-      {
-        id: "ex7",
-        cat: "seitwaerts",
-        tab: "7. Vorderhandwendung",
-        title: "7. Vorderhandwendung",
-        goal: "Weichen der Hinterhand & Vorbereitung auf Schenkelhilfen",
-        level: "Basis · 5–10 Min.",
-        svgKey: "forehand",
-        steps: [
-          "Pferd gerade hinstellen. Du stehst auf Höhe der Schulter/Gurtlage seitlich neben dem Pferd.",
-          "Kopf minimal zu dir stellen, dann mit der Hand oder dem Stick rhythmisch Richtung Hinterhand/Flanke zeigen.",
-          "Sobald das innere Hinterbein vor dem äußeren vorbeikreuzt: Druck sofort wegnehmen, 2–3 Schritte loben."
-        ],
-        tip: "Läuft das Pferd nach vorn weg, kurz über das Halfter sanft nach oben/hinten begrenzen, bis die Vorderhand ruht."
-      },
-      {
-        id: "ex8",
-        cat: "seitwaerts",
-        tab: "8. Hinterhandwendung",
-        title: "8. Hinterhandwendung",
-        goal: "Schulterkontrolle, Balance & Vorbereitung auf Wendungen / Spin",
-        level: "Aufbau · 5–10 Min.",
-        svgKey: "hindquarter",
-        steps: [
-          "Du stehst schräg vor der Schulter deines Pferdes und gibst mit deiner Körperenergie ein sanftes Signal auf Schulterhöhe.",
-          "Die Hinterhand bildet den Ruhepunkt, während das Pferd mit dem inneren Vorderbein vor dem äußeren übertritt.",
-          "Nach einer Vierteldrehung (90°) sofort Pause geben, loben und durchatmen lassen."
-        ],
-        tip: "Achte darauf, dass dein Pferd nicht rückwärts ausweicht – der Impuls geht seitwärts durch die Schulter."
-      },
-      {
-        id: "ex9",
-        cat: "seitwaerts",
-        tab: "9. Seitwärts an Stange",
-        title: "9. Seitwärts entlang der Bodenstange",
-        goal: "Gleichmäßiges Kreuzen von Vor- und Hinterhand",
-        level: "Aufbau · 8–12 Min.",
-        svgKey: "sideways",
-        steps: [
-          "Lege eine Bodenstange gerade aus und stelle dein Pferd parallel daneben (ca. 30–50 cm Abstand).",
-          "Gib mit deiner Position auf Höhe der Gurtlage ein Signal, sodass Vor- und Hinterhand gleichzeitig seitwärts zur Stange treten.",
-          "Nach 2–3 sauberen Kreuzschritten anhalten, loben und anschließend zur anderen Seite üben."
-        ],
-        tip: "Eilt nur die Vorhand oder nur die Hinterhand voraus, kurz anhalten, ausrichten und neu ansetzen."
-      },
-      {
-        id: "ex10",
-        cat: "seitwaerts",
-        tab: "10. Seitwärts über Stange",
-        title: "10. Seitwärts über die Bodenstange",
-        goal: "Koordination, Achtsamkeit für die Hufe & Körperbewusstsein",
-        level: "Fortgeschritten · 8–10 Min.",
-        svgKey: "sideways",
-        steps: [
-          "Sobald das Seitwärts entlang der Stange ruhig klappt, positionierst du dein Pferd direkt parallel über oder knapp vor der Stange.",
-          "Führe einen ruhigen Seitwärtsschritt nach dem anderen über die Stange hinweg – erst die Vorderbeine, dann die Hinterbeine.",
-          "Jeden kontrollierten Schritt ohne Hektik mit Stimme und Pause belohnen."
-        ],
-        tip: "Mit einer einzelnen flachen Stange beginnen, niemals mit hohen Cavalettis."
-      },
-      {
-        id: "ex11",
-        cat: "seitwaerts",
-        tab: "11. Schulter vor / herein",
-        title: "11. Schulter vor / Schulter herein an der Hand",
-        goal: "Biegung im Brustkorb, Geraderichten & Lastaufnahme",
-        level: "Fortgeschritten · 8–12 Min.",
-        svgKey: "sideways",
-        steps: [
-          "Führe dein Pferd an der Bande oder entlang einer geraden Linie im ruhigen Schritt.",
-          "Führe die Schulter leicht nach innen (ca. 1 Hufschlag breit), während die Hinterhand auf der äußeren Linie bleibt.",
-          "Nach wenigen Metern wieder geradeaus richten und das Pferd locker vorwärts schreiten lassen."
-        ],
-        tip: "Nicht nur den Hals abknicken – die ganze Schulterpartie soll leicht nach innen geführt werden."
-      },
-      {
-        id: "ex12",
-        cat: "seitwaerts",
-        tab: "12. Kruppe herein",
-        title: "12. Kruppe herein / Hinterhand nach innen führen",
-        goal: "Aktivierung des inneren Hinterbeins & Geschmeidigkeit",
-        level: "Fortgeschritten · 8–10 Min.",
-        svgKey: "forehand",
-        steps: [
-          "Gehe auf einer großen Zirkellinie oder an der Bande und behalte die Vorhand auf der Spur.",
-          "Gib mit dem Stick oder der Hand einen sanften Impuls auf Höhe der Flanke/Kruppe, sodass die Hinterhand leicht nach innen tritt.",
-          "Nach 3–4 Schritten wieder auf die normale Spur entlassen und loben."
-        ],
-        tip: "Kleine Dosierung reicht völlig – schon ein leichtes Nach-innen-Treten gymnastiziert spürbar."
-      },
-
-      // 3. Longieren & Zirkelarbeit (Nr. 13–18)
-      {
-        id: "ex13",
-        cat: "longieren",
-        tab: "13. Handwechsel Zirkel",
-        title: "13. Longieren mit Handwechsel durch den Zirkel",
-        goal: "Gleichmäßige Gymnastizierung beider Seiten & Zuhören",
-        level: "Basis · 15–20 Min.",
-        svgKey: "lunging",
-        steps: [
-          "Auf großem Zirkel (14–18 m) im ruhigen Takt longieren; Longe und Peitsche bilden ein ruhiges Dreieck.",
-          "Zum Handwechsel das Pferd auf die Mitte einladen, in der Zirkelmitte kurz anhalten oder durchparieren und die Longe umsortieren.",
-          "Danach ruhig auf die neue Hand hinausschicken – alle 4–5 Minuten wechseln."
-        ],
-        tip: "Saubere Handwechsel verhindern einseitiges Kreisen und halten die Aufmerksamkeit wach."
-      },
-      {
-        id: "ex14",
-        cat: "longieren",
-        tab: "14. Zirkel-Spiralen",
-        title: "14. Zirkel verkleinern & vergrößern (Spiralen)",
-        goal: "Durchlässigkeit, Balance & Lastaufnahme der Hinterhand",
-        level: "Aufbau · 10–12 Min.",
-        svgKey: "circleSize",
-        steps: [
-          "Auf dem großen Zirkel im ruhigen Takt beginnen und über 2–3 Runden spiralförmig auf ca. 8–10 m verkleinern.",
-          "Beim Verkleinern den Takt halten und das Pferd durch ruhige Körperhaltung leicht gebogen lassen.",
-          "Danach wieder auf den großen Zirkel vergrößern und das Pferd vorwärts-abwärts dehnen lassen."
-        ],
-        tip: "Zu enge Kreise auf Dauer vermeiden – immer nur kurz verkleinern und bald wieder weiten."
-      },
-      {
-        id: "ex15",
-        cat: "longieren",
-        tab: "15. Zirkel-Übergänge",
-        title: "15. Übergänge auf dem Zirkel (Schritt – Trab – Galopp)",
-        goal: "Feine Stimm- und Körpersignale statt Dauerkreisen",
-        level: "Basis · 12–15 Min.",
-        svgKey: "lunging",
-        steps: [
-          "Lege dir klare Stimmkommandos für Schritt, Trab, Galopp und Halt zurecht und kombiniere sie mit deiner Körperspannung.",
-          "Reite/longiere alle halbe bis ganze Runde einen sauberen Übergang (z. B. Schritt – Trab – Schritt).",
-          "Beim Durchparieren zuerst deine eigene Körperspannung herausnehmen und tief ausatmen, bevor du an der Longe zupfst."
-        ],
-        tip: "Viele Übergänge stärken die Hinterhand weit mehr als 15 Minuten eintöniges Traben."
-      },
-      {
-        id: "ex16",
-        cat: "longieren",
-        tab: "16. Stangen 3 & 9 Uhr",
-        title: "16. Longieren mit zwei Stangen auf 3 und 9 Uhr",
-        goal: "Taktgefühl, Aufmerksamkeit & Aufwölben des Rückens",
-        level: "Basis · 12–15 Min.",
-        svgKey: "lunging",
-        steps: [
-          "Lege zwei Bodenstangen gegenüberliegend auf die Zirkellinie (3 Uhr und 9 Uhr).",
-          "Führe dein Pferd zunächst im Schritt darüber, damit es die Stangen in Ruhe taxieren kann.",
-          "Longiere anschließend im lockeren Trab darüber – das Pferd hebt die Beine bewusster und schwingt im Rücken."
-        ],
-        tip: "Die Stangen mittig überqueren lassen, nicht an den spitzen Enden."
-      },
-      {
-        id: "ex17",
-        cat: "longieren",
-        tab: "17. V-Gasse / Tunnel",
-        title: "17. Longieren mit V-Gasse / Stangentunnel",
-        goal: "Geraderichten auf dem Zirkel & Spurtreue",
-        level: "Aufbau · 12–15 Min.",
-        svgKey: "poles",
-        steps: [
-          "Lege zwei Stangen auf der Zirkellinie parallel oder leicht V-förmig (ca. 1,20 m Abstand) als Spur-Tunnel aus.",
-          "Lass dein Pferd mittig durch diese Gasse schreiten oder traben, ohne nach innen oder außen auszubrechen.",
-          "Nach 3–4 Durchgängen Hand wechseln und beide Richtungen gleichmäßig arbeiten."
-        ],
-        tip: "Hilft besonders Pferden, die auf dem Zirkel gern über die Schulter nach außen driften."
-      },
-      {
-        id: "ex18",
-        cat: "longieren",
-        tab: "18. Kappzaum & Dehnung",
-        title: "18. Longieren am Kappzaum (Vorwärts-Abwärts)",
-        goal: "Lockeres Genick, Dehnungshaltung & Losgelassenheit",
-        level: "Aufbau · 12–15 Min.",
-        svgKey: "lunging",
-        steps: [
-          "Longe mittig am Nasenring des Kappzaums einschnallen, damit keine einseitige Hebelwirkung entsteht.",
-          "Im ruhigen Arbeitstempo longieren und jede Tendenz, den Hals locker fallen zu lassen, mit ruhiger Stimme bestätigen.",
-          "Einheit beenden, sobald das Pferd zufrieden abschnaubt und sich über den Rücken dehnt."
-        ],
-        tip: "Ein entspanntes Vorwärts-Abwärts entsteht über Takt und Ruhe, nicht über enges Zusammenschnüren."
-      },
-
-      // 4. Stangen-, Cavaletti- & Balance-Übungen (Nr. 19–24)
-      {
-        id: "ex19",
-        cat: "stangen",
-        tab: "19. Stangen-L (90°)",
-        title: "19. Stangen-L (90°-Winkel)",
-        goal: "Präzise Führung, Wendung & Körperkontrolle",
-        level: "Basis · 10–12 Min.",
-        svgKey: "poles",
-        steps: [
-          "Lege zwei Stangen-Paare im rechten Winkel (90°) mit ca. 1,00–1,20 m Gassenbreite.",
-          "Führe dein Pferd im langsamen Schritt hinein, bereite die Ecke kurz vorher mit leichter Stellung vor und wende ruhig herum.",
-          "Nach dem Durchqueren kurz anhalten, loben und anschließend andersherum durch das L gehen."
-        ],
-        tip: "Je langsamer der Schritt, desto besser lernt das Pferd, seine Hinterhand sauber nachzuführen."
-      },
-      {
-        id: "ex20",
-        cat: "stangen",
-        tab: "20. Mikado-Fächer",
-        title: "20. Mikado- / Stangen-Fächer",
-        goal: "Schrittlänge variieren, Biegung & Koordination",
-        level: "Alle Stufen · 10–15 Min.",
-        svgKey: "poles",
-        steps: [
-          "Lege 3–4 Stangen fächerförmig aus (innen ca. 60 cm, Mitte ca. 85 cm, außen ca. 110 cm Abstand).",
-          "Führe oder longiere dein Pferd darüber: Innen geht es kürzer und biegt sich, außen tritt es fleißiger vor.",
-          "Variiere den Weg (mal weiter innen, mal weiter außen) und wechsle regelmäßig die Hand."
-        ],
-        tip: "Schaut das Pferd die Stangen erst genau an: kurz stehen lassen, schnuppern erlauben und dann ruhig weitergehen."
-      },
-      {
-        id: "ex21",
-        cat: "stangen",
-        tab: "21. Stangen in Reihe",
-        title: "21. Schritt- & Trabstangen in Reihe",
-        goal: "Rhythmus, Trittsicherheit & gleichmäßige Fußfolge",
-        level: "Basis · 10–15 Min.",
-        svgKey: "poles",
-        steps: [
-          "Lege 3–4 Stangen parallel in gleichmäßigem Abstand (ca. 75–85 cm im Schritt, ca. 1,20–1,35 m im Trab – an Stockmaß anpassen).",
-          "Führe dein Pferd gerade und mittig im ruhigen Takt über alle Stangen hinweg.",
-          "Nach 3–4 Durchgängen eine Pause einlegen, damit die Konzentration hoch bleibt."
-        ],
-        tip: "Stößt das Pferd an, Abstand an seine natürliche Schrittlänge anpassen statt zu treiben."
-      },
-      {
-        id: "ex22",
-        cat: "stangen",
-        tab: "22. Stangen-Engpass",
-        title: "22. Engpass & Rückwärts durch die Stangengasse",
-        goal: "Geraderichten, Vertrauen & präzise Rückwärtskontrolle",
-        level: "Aufbau · 8–10 Min.",
-        svgKey: "backup",
-        steps: [
-          "Lege zwei Stangen parallel als schmale Gasse (ca. 90–100 cm breit) und führe dein Pferd gerade hindurch.",
-          "Halte mittig in der Gasse an, warte einen ruhigen Atemzug ab und richte 3–4 Schritte gerade rückwärts.",
-          "Danach ruhig wieder vorwärts heraustreten und loben."
-        ],
-        tip: "Sobald ein Huf an die Stange tippt, kurz anhalten und sanft korrigieren, statt hastig durchzulaufen."
-      },
-      {
-        id: "ex23",
-        cat: "stangen",
-        tab: "23. Wippe / Balance",
-        title: "23. Wippe / Weicher Boden / Balance-Pads",
-        goal: "Tiefenmuskulatur, Körpergefühl & Vertrauen in den Untergrund",
-        level: "Fortgeschritten · 8–10 Min.",
-        svgKey: "desensitize",
-        steps: [
-          "Nutze ausschließlich eine stabile, rutschfeste Konstruktion auf ebenem Boden und lass dein Pferd den Untergrund erst beschnuppern.",
-          "Erst einen Vorderhuf aufsetzen lassen, Ruhe belohnen, dann Schritt für Schritt weitergehen.",
-          "Sobald das Pferd ruhig steht oder den Kipppunkt gelassen meistert, Pause machen und absteigen/herunterführen."
-        ],
-        tip: "Sicherheit geht immer vor: nur mit passendem, rutschfestem Equipment und ohne Zeitdruck üben."
-      },
-      {
-        id: "ex24",
-        cat: "stangen",
-        tab: "24. Kleine Cavaletti",
-        title: "24. Kleine Cavaletti / erhöhte Bodenstangen im Trab",
-        goal: "Kraft, Koordination & aktive Hinterhand",
-        level: "Fortgeschritten · 10–12 Min.",
-        svgKey: "poles",
-        steps: [
-          "Stelle 2–3 niedrige Cavaletti (ca. 15–25 cm) im passenden Trababstand auf (nur für ausgewachsene, gesunde Pferde).",
-          "Wärme dein Pferd vorher gründlich im Schritt und Trab an der Longe oder Hand auf.",
-          "Führe/longiere im lockeren, gleichmäßigen Trab darüber – nach wenigen Wiederholungen mit Schrittpause belohnen."
-        ],
-        tip: "Bei 3-jährigen Jungpferden lieber bei flachen Bodenstangen bleiben, um Sehnen und Gelenke zu schonen."
-      },
-
-      // 5. Gelassenheit & Umweltreize (Nr. 25–30)
-      {
-        id: "ex25",
-        cat: "gelassenheit",
-        tab: "25. Plane erkunden",
-        title: "25. Plane auf dem Boden erkunden",
-        goal: "Neugier statt Flucht & Vertrauen in unbekannte Flächen",
-        level: "Alle Stufen · 8–12 Min.",
-        svgKey: "desensitize",
-        steps: [
-          "Lege eine feste, rutschfeste Plane flach und faltenarm auf den Boden und führe dein Pferd in weitem Bogen heran.",
-          "Lass dein Pferd stehen bleiben, gucken und schnuppern; jede entspannte Bewegung nach vorn wird sofort mit Pause belohnt.",
-          "Erst einen Vorderhuf aufsetzen lassen, dann Schritt für Schritt über die Plane gehen und dahinter ruhig anhalten."
-        ],
-        tip: "Niemals ein Pferd mit Zug am Halfter auf die Plane zerren – Geduld am Rand spart später viel Stress."
-      },
-      {
-        id: "ex26",
-        cat: "gelassenheit",
-        tab: "26. Flatterband-Vorhang",
-        title: "26. Flatterband / Vorhang aus Bändern durchqueren",
-        goal: "Gelassenheit bei Berührung an Kopf, Hals und Rücken",
-        level: "Alle Stufen · 8–12 Min.",
-        svgKey: "desensitize",
-        steps: [
-          "Befestige breite Bänder oder Streifen hoch genug, sodass das Pferd sie erst seitlich am Hals und an der Schulter spürt.",
-          "Geh selbst ruhig voran, halte den Kontakt zu deinem Pferd und lass es die Bänder in Ruhe beschnuppern.",
-          "Erst wenn es entspannt bleibt, langsam hindurchgehen und auf der anderen Seite sofort loben."
-        ],
-        tip: "Bei windigem Wetter lieber mit einer einzelnen Schnur oder im windgeschützten Bereich starten."
-      },
-      {
-        id: "ex27",
-        cat: "gelassenheit",
-        tab: "27. Regenschirm",
-        title: "27. Regenschirm öffnen & bewegen",
-        goal: "Umgang mit plötzlichen Bewegungen & optischen Reizen",
-        level: "Alle Stufen · 8–10 Min.",
-        svgKey: "desensitize",
-        steps: [
-          "Zeige den geschlossenen Regenschirm zunächst ruhig in einigen Metern Abstand und öffne ihn langsam seitlich vom Pferd weg.",
-          "Weicht das Pferd zurück, halte den Abstand stabil, bis es stehen bleibt und neugierig schaut – erst dann Schirm kurz schließen.",
-          "In kleinen Schritten näher herangehen, bis das Pferd auch ein ruhiges Bewegen neben sich gelassen akzeptiert."
-        ],
-        tip: "Der entscheidende Lernmoment ist das Wegnehmen des Reizes, sobald das Pferd ruhig stehen bleibt."
-      },
-      {
-        id: "ex28",
-        cat: "gelassenheit",
-        tab: "28. Geräusche & Bälle",
-        title: "28. Klappernde Gegenstände / Eimer / Bälle",
-        goal: "Geräusch-Sicherheit für Gelände und Stallalltag",
-        level: "Alle Stufen · 8–10 Min.",
-        svgKey: "desensitize",
-        steps: [
-          "Stelle einen Eimer mit Steinchen oder einen großen Gymnastikball zunächst ruhig auf den Platz.",
-          "Lass dein Pferd die Objekte mit der Nase anstupsen; mache erst danach leise, rhythmische Geräusche.",
-          "Beende die Übung, sobald das Pferd entspannt kaut oder die Ohren locker zu dir dreht."
-        ],
-        tip: "Geräusche nie hinter dem blinden Fleck der Kruppe starten, sondern immer im Blickfeld des Pferdes."
-      },
-      {
-        id: "ex29",
-        cat: "gelassenheit",
-        tab: "29. Holzpodest / Brücke",
-        title: "29. Brücke / Holzpodest überqueren",
-        goal: "Trittsicherheit auf hohlem/klingendem Untergrund",
-        level: "Aufbau · 8–12 Min.",
-        svgKey: "desensitize",
-        steps: [
-          "Prüfe vorher, dass das Podest absolut kippsicher und rutschfest liegt.",
-          "Lass dein Pferd die Kante beschnuppern und einen Vorderhuf aufsetzen, damit es das andere Geräusch unter dem Huf kennenlernt.",
-          "Ruhig Schritt für Schritt hinüberführen und am Ende kurz anhalten, bevor es weitergeht."
-        ],
-        tip: "Hilft optimal als Vorbereitung für Holzbrücken im Gelände oder die Hänger-Rampe."
-      },
-      {
-        id: "ex30",
-        cat: "gelassenheit",
-        tab: "30. GHP-Parcours",
-        title: "30. Gelassenheits-Parcours (2–3 Stationen kombiniert)",
-        goal: "Konzentration, Teamarbeit & souveränes Meistern mehrerer Reize",
-        level: "Alle Stufen · 12–15 Min.",
-        svgKey: "cloverleaf",
-        steps: [
-          "Kombiniere 2–3 bekannte Aufgaben (z. B. Pylonen-Slalom → Stangengasse → Plane) mit ausreichend Platz dazwischen.",
-          "Gehe den Parcours im ruhigen Schritt durch und lege nach jeder Station einen bewussten Atem- und Ruhepunkt ein.",
-          "Wechsle die Reihenfolge oder Richtung und beende das Training nach einem besonders gelassenen Durchgang."
-        ],
-        tip: "Qualität und Ruhe schlagen Tempo – ein souverän gemeisterter Parcours stärkt das Vertrauen enorm."
-      }
+    const TOXIC_PLANTS = [
+      { name: "Jakobskreuzkraut (JKK)", risk: "Hoch (Lebergift, kumulativ)", detail: "Gelbe Korbblüten, bitterer Geschmack – wird frisch oft gemieden, im Heu aber mitgefressen und bleibt hochgiftig!" },
+      { name: "Bergahorn (Samen & Keimlinge)", risk: "Sehr hoch (Atypische Weidemyopathie)", detail: "Flügelsamen im Herbst und Keimlinge im Frühjahr enthalten Hypoglycin A – besonders auf abgefressenen Weiden gefährlich." },
+      { name: "Eibe", risk: "Extrem hoch (schon kleine Mengen tödlich)", detail: "Immergrüne Nadeln, rote Samenmäntel – niemals Heckenabschnitt auf Weide oder Paddock werfen!" },
+      { name: "Herbstzeitlose", risk: "Sehr hoch (auch im Heu giftig)", detail: "Blüht im Herbst rosa-violett, treibt im Frühjahr breite Blätter ohne Blüte. Colchicin bleibt beim Trocknen stabil." },
+      { name: "Weißklee / Schwedenklee (Übermaß)", risk: "Mäßig (Photosensibilität / Speicheln)", detail: "Bei großem Anteil auf der Weide oder Pilzbefall kann es zu starkem Speicheln und Sonnenbrand an hellen Abzeichen kommen." },
+      { name: "Eicheln & grünes Eichenlaub", risk: "Mäßig bis hoch (Gerbsäure)", detail: "Unreife grüne Eicheln und junge Blätter im Herbst schädigen Nieren und Darm – mancher Pferde entwickeln eine Sucht danach." },
+      { name: "Johannisbeere / Thuja / Buchsbaum", risk: "Hoch (Ziersträucher an Zäunen)", detail: "Garten- und Heckenpflanzen entlang von Ausreitwegen oder Paddocks nie anknabbern lassen." }
     ];
 
     const HORSE_FACTS = [
@@ -2627,60 +1776,12 @@
       "Wusstest du, dass echtes Vertrauen zwischen Mensch und Pferd Zeit und Konsequenz braucht? Es wächst durch faire Signale, klare Grenzen und verlässliche Ruhe."
     ];
 
-    const HORSE_PLANTS = [
-      { name: "Eibe", months: [1,2,3,4,5,6,7,8,9,10,11,12], risk: "extreme", riskLabel: "Extrem", symptoms: "Unruhe, Zittern, Taumeln, Pulsabfall, Atemnot, Kreislaufversagen" },
-      { name: "Bergahorn (Samen / Keimlinge)", months: [1,2,3,4,5,9,10,11,12], risk: "extreme", riskLabel: "Extrem", symptoms: "Muskelschwäche, steifer Gang, Zittern, Schwitzen, dunkler Urin, Festliegen" },
-      { name: "Herbstzeitlose", months: [8,9,10,11], risk: "extreme", riskLabel: "Extrem", symptoms: "Speicheln, Schluckbeschwerden, heftige Kolik, blutiger Durchfall, Kreislauf" },
-      { name: "Jakobskreuzkraut", months: [6,7,8,9], risk: "extreme", riskLabel: "Extrem", symptoms: "Fressunlust, Abmagerung, Gelbsucht, Lichtempfindlichkeit, Leber-/ZNS-Symptome" },
-      { name: "Goldregen", months: [4,5,6], risk: "extreme", riskLabel: "Extrem", symptoms: "Speicheln, Aufregung, Zittern, Schwitzen, Kolik, Lähmungen, Atemnot" },
-      { name: "Robinie / Scheinakazie", months: [5,6,7,8], risk: "extreme", riskLabel: "Extrem", symptoms: "Mattigkeit, Kolik, Durchfall, schwacher/rasender Puls, Taumeln, Lähmung" },
-      { name: "Fingerhut", months: [5,6,7], risk: "extreme", riskLabel: "Extrem", symptoms: "Herzrhythmusstörungen, langsamer/unregelmäßiger Puls, Kolik, Durchfall" },
-      { name: "Eisenhut", months: [7,8], risk: "extreme", riskLabel: "Extrem", symptoms: "Unruhe, Speicheln, Kolik, Schwitzen, Zittern, Untertemperatur, Atemnot" },
-      { name: "Tollkirsche", months: [7,8], risk: "extreme", riskLabel: "Extrem", symptoms: "Weite Pupillen, trockene Schleimhäute, Herzrasen, Unruhe, Lähmungen" },
-      { name: "Gefleckter / Wasser-Schierling", months: [5,6,7], risk: "extreme", riskLabel: "Extrem", symptoms: "Speicheln, Zähneknirschen, Zittern, Krämpfe bzw. aufsteigende Lähmungen" },
-      { name: "Seidelbast", months: [2,3], risk: "extreme", riskLabel: "Extrem", symptoms: "Brennen/Blasen im Maul, Speicheln, Schluckbeschwerden, Kolik, Durchfall" },
-      { name: "Lebensbaum (Thuja)", months: [1,2,3,4,5,6,7,8,9,10,11,12], risk: "high", riskLabel: "Hoch", symptoms: "Schleimhautreizung, Speicheln, Kolik, Durchfall, Nieren-/Leberreizung" },
-      { name: "Buchsbaum", months: [1,2,3,4,5,6,7,8,9,10,11,12], risk: "high", riskLabel: "Hoch", symptoms: "Speicheln, Kolik, starker Durchfall, Taumeln, Zittern, Atemnot" },
-      { name: "Kirschlorbeer", months: [1,2,3,4,5,6,7,8,9,10,11,12], risk: "high", riskLabel: "Hoch", symptoms: "Hellrote Schleimhäute, Atemnot, Zittern, Taumeln, Krämpfe (Blausäure)" },
-      { name: "Scheinzypresse & Wacholder", months: [1,2,3,4,5,10,11,12], risk: "high", riskLabel: "Hoch", symptoms: "Maul-/Magen-Darm-Reizung, Kolik, Durchfall, Nieren-/Leberbelastung" },
-      { name: "Christrose", months: [1,2,11,12], risk: "high", riskLabel: "Hoch", symptoms: "Speicheln, Kolik, blutiger Durchfall, Taumeln, Herz-Kreislauf-Störung" },
-      { name: "Narzisse / Osterglocke", months: [3,4], risk: "high", riskLabel: "Hoch", symptoms: "Speicheln, Kolik, Durchfall, Zittern, Kreislaufbeschwerden" },
-      { name: "Maiglöckchen & Aronstab", months: [4,5], risk: "high", riskLabel: "Hoch", symptoms: "Brennen/Speicheln, Kolik, Durchfall, Herzrhythmus-/Kreislaufstörungen" },
-      { name: "Adlerfarn & Sumpfschachtelhalm", months: [6,7,8,9], risk: "high", riskLabel: "Hoch", symptoms: "Schwankender Gang, Zittern, Schreckhaftigkeit, Abmagerung (B1-Mangel)" },
-      { name: "Eicheln & grünes Eichenlaub", months: [9,10,11], risk: "high", riskLabel: "Hoch", symptoms: "Fressunlust, Verstopfung/dunkler Durchfall, Kolik, Nierenschäden, Ödeme" },
-      { name: "Efeu & Stechpalme (Ilex)", months: [1,2,3,4,5,6,7,8,9,10,11,12], risk: "low", riskLabel: "Mittel/Gering", symptoms: "Speicheln, Schleimhautreizung, leichte Kolik, Durchfall (meist bei größeren Mengen)" },
-      { name: "Kiefer & Fichte", months: [1,2,3,4,5,10,11,12], risk: "low", riskLabel: "Mittel/Gering", symptoms: "Bei größeren Mengen Magen-Darm-Reizung, Kolik, Durchfall, Nierenreizung" },
-      { name: "Schneeglöckchen & Winterling", months: [1,2,12], risk: "low", riskLabel: "Mittel/Gering", symptoms: "Speicheln, leichte Kolik, Durchfall; bei großen Mengen Kreislaufprobleme" },
-      { name: "Buschwindröschen & Scharbockskraut", months: [3,4], risk: "low", riskLabel: "Mittel/Gering", symptoms: "Frisch: Brennen im Maul, Speicheln, Kolik, Durchfall (im Heu meist harmlos)" },
-      { name: "Kastanien", months: [10], risk: "low", riskLabel: "Mittel/Gering", symptoms: "Speicheln, Unruhe, leichte Kolik, Durchfall" }
-    ];
-
-    const MONTH_NAMES = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-
     let currentCoords = { ...PRESETS.wittingen };
     let currentTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin";
     let currentProfile = "sensitive";
     try {
       const savedProfile = localStorage.getItem(PROFILE_KEY);
       if (savedProfile && PROFILES[savedProfile]) currentProfile = savedProfile;
-    } catch (e) {}
-
-    let currentGwCat = "all";
-    try {
-      const savedCat = localStorage.getItem(GW_CAT_KEY);
-      if (savedCat && GW_CATEGORIES.some((c) => c.id === savedCat)) currentGwCat = savedCat;
-    } catch (e) {}
-
-    let currentGwId = "ex1";
-    try {
-      const savedGw = localStorage.getItem(GW_KEY);
-      if (savedGw && GROUNDWORK_EXERCISES.some((ex) => ex.id === savedGw)) currentGwId = savedGw;
-    } catch (e) {}
-
-    let selectedColicSigns = [];
-    try {
-      const savedColic = JSON.parse(localStorage.getItem(COLIC_KEY) || "[]");
-      if (Array.isArray(savedColic)) selectedColicSigns = savedColic;
     } catch (e) {}
 
     let collapsedSections = {};
@@ -2707,18 +1808,6 @@
       isFrost: false
     };
 
-    let timerState = { running: false, startedAt: null, elapsedMs: 0, lastFinishedMs: 0 };
-    try {
-      const savedTimer = JSON.parse(localStorage.getItem(TIMER_KEY) || "null");
-      if (savedTimer && typeof savedTimer === "object") timerState = { ...timerState, ...savedTimer };
-    } catch (e) {}
-
-    let todos = [];
-    try {
-      const savedTodos = JSON.parse(localStorage.getItem(TODOS_KEY) || "[]");
-      if (Array.isArray(savedTodos)) todos = savedTodos;
-    } catch (e) {}
-
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -2737,230 +1826,541 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderPestDiseases() {
-      const el = document.getElementById("pest-disease-list");
-      if (!el) return;
-      el.innerHTML = PEST_DISEASES
-        .map((item) => {
-          const pillCls = item.hasVax ? "plant-risk-pill pill-vax-yes" : "plant-risk-pill pill-vax-no";
-          return `
-            <div class="disease-item">
-              <div class="disease-top">
-                <span>${escapeHtml(item.pest)} → ${escapeHtml(item.disease)}</span>
-                <span class="${pillCls}">${escapeHtml(item.vaxBadge)}</span>
-              </div>
-              <div class="disease-desc">${escapeHtml(item.desc)}</div>
-              <div class="disease-protect"><strong>Schutz &amp; Vorsorge:</strong> ${escapeHtml(item.protect)}</div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function saveColicSelections() {
+    /* Modus Umschalter: Lite vs Advanced */
+    function setAppMode(mode) {
+      currentAppMode = mode === "advanced" ? "advanced" : "lite";
+      document.body.classList.toggle("mode-lite", currentAppMode === "lite");
+      document.body.classList.toggle("mode-advanced", currentAppMode === "advanced");
+      document.getElementById("btn-mode-lite").classList.toggle("active-mode", currentAppMode === "lite");
+      document.getElementById("btn-mode-advanced").classList.toggle("active-mode", currentAppMode === "advanced");
+      document.getElementById("mode-badge").textContent = currentAppMode === "advanced" ? "Advanced" : "Lite";
       try {
-        localStorage.setItem(COLIC_KEY, JSON.stringify(selectedColicSigns));
+        localStorage.setItem(MODE_KEY, currentAppMode);
       } catch (e) {}
     }
 
-    function toggleColicSign(id) {
-      if (selectedColicSigns.includes(id)) {
-        selectedColicSigns = selectedColicSigns.filter((x) => x !== id);
-      } else {
-        selectedColicSigns.push(id);
-      }
-      saveColicSelections();
-      renderColicSymptomChecker();
-    }
+    /* Ausritt-Zeitplaner mit Open-Meteo Abgleich */
+    function initRidePlanner() {
+      const placeTime = getPlaceTimeParts(currentTimezone);
+      const nextHour = (placeTime.hour + 1) % 24;
+      let defaultDay = "today";
+      let defaultTime = `${String(nextHour).padStart(2, "0")}:00`;
+      let defaultDur = "60";
 
-    function clearColicSelections() {
-      selectedColicSigns = [];
-      saveColicSelections();
-      renderColicSymptomChecker();
-    }
-
-    function renderColicSymptomChecker() {
-      const redIds = new Set(COLIC_RED_SIGNS.map((s) => s.id));
-      const redEl = document.getElementById("colic-red-chips");
-      const yellowEl = document.getElementById("colic-yellow-chips");
-      const bannerEl = document.getElementById("colic-action-banner");
-
-      redEl.innerHTML = COLIC_RED_SIGNS
-        .map((s) => {
-          const active = selectedColicSigns.includes(s.id) ? "selected-red" : "";
-          return `<button type="button" class="colic-chip ${active}" onclick="toggleColicSign('${s.id}')">${escapeHtml(s.label)}</button>`;
-        })
-        .join("");
-
-      yellowEl.innerHTML = COLIC_YELLOW_SIGNS
-        .map((s) => {
-          const active = selectedColicSigns.includes(s.id) ? "selected-yellow" : "";
-          return `<button type="button" class="colic-chip ${active}" onclick="toggleColicSign('${s.id}')">${escapeHtml(s.label)}</button>`;
-        })
-        .join("");
-
-      const activeRed = selectedColicSigns.filter((id) => redIds.has(id));
-      const activeYellow = selectedColicSigns.filter((id) => !redIds.has(id));
-
-      bannerEl.className = "colic-action-banner";
-
-      if (activeRed.length > 0) {
-        bannerEl.classList.add("verdict-red");
-        bannerEl.innerHTML = `
-          <span class="colic-action-title">🚨 SOFORT TIERARZT RUFEN (Notfall-Anzeichen erkannt)</span>
-          Starke Schmerz-, Kreislauf- oder Notfallzeichen (z. B. Wälzen, Schlagen, Kreislauf/Schweiß, Apathie) sind bei Kolik ein Alarmzeichen. Pferd sichern, ruhig im Blick behalten (falls möglich und sicher locker im Schritt führen, nicht hetzen) und keine Eigenmedikation ohne Tierarzt geben.
-        `;
-      } else if (activeYellow.length >= 2) {
-        bannerEl.classList.add("verdict-yellow");
-        bannerEl.innerHTML = `
-          <span class="colic-action-title">⚠️ TIERARZT INFORMIEREN &amp; ENG OBSERVIEREN</span>
-          Mehrere frühe Verhaltenshinweise bzw. Kolik-Auslöser (z. B. Unruhe, Umschauen/Flehmen, Futterverweigerung, Frost/Trinkmangel) liegen vor. Tierarzt telefonisch abklären, engmaschig beobachten und bei Schmerzzeichen sofort holen.
-        `;
-      } else if (activeYellow.length === 1) {
-        bannerEl.classList.add("verdict-yellow");
-        bannerEl.innerHTML = `
-          <span class="colic-action-title">👀 BEOBACHTEN &amp; URSACHE PRÜFEN</span>
-          Ein einzelner Hinweis oder Kolik-Risikofaktor ist markiert. Wasser/Tränke, Raufutter, Kotabsatz und Verhalten in kurzen Abständen kontrollieren – bei Verschlechterung oder weiteren Symptomen Tierarzt rufen.
-        `;
-      } else {
-        bannerEl.classList.add("verdict-green");
-        bannerEl.innerHTML = `
-          <span class="colic-action-title">✅ KEINE SYMPTOME ANGEWÄHLT – BEOBACHTEN</span>
-          Wähle oben an, was du am Pferd siehst (z. B. Wälzen, Scharren, Umschauen, Flehmen, Futterverweigerung oder Risikofaktoren wie Frost/Futterwechsel), um eine sofortige Einschätzung zu erhalten.
-        `;
-      }
-    }
-
-    function formatKg(val) {
-      return val.toFixed(1).replace(".", ",");
-    }
-
-    function initHayCalculator() {
-      let savedWeight = 450;
-      let savedMode = currentProfile === "sensitive" ? "diet" : currentProfile === "senior" ? "senior" : "normal";
       try {
-        const saved = JSON.parse(localStorage.getItem(HAY_KEY) || "null");
+        const saved = JSON.parse(localStorage.getItem(RIDE_PLAN_KEY) || "null");
         if (saved && typeof saved === "object") {
-          if (Number(saved.weight) >= 50 && Number(saved.weight) <= 1500) savedWeight = Number(saved.weight);
-          if (saved.mode && HAY_MODES[saved.mode]) savedMode = saved.mode;
-        }
-      } catch (e) {}
-      document.getElementById("hay-weight-input").value = savedWeight;
-      document.getElementById("hay-mode-select").value = savedMode;
-      calculateHay();
-    }
-
-    function setHayWeight(kg) {
-      document.getElementById("hay-weight-input").value = kg;
-      calculateHay();
-    }
-
-    function calculateHay() {
-      const weightInput = document.getElementById("hay-weight-input");
-      const modeSelect = document.getElementById("hay-mode-select");
-      let weight = parseFloat(weightInput.value);
-      if (Number.isNaN(weight) || weight <= 0) {
-        weight = 0;
-      }
-      const modeKey = HAY_MODES[modeSelect.value] ? modeSelect.value : "diet";
-      const cfg = HAY_MODES[modeKey];
-
-      try {
-        if (weight > 0) {
-          localStorage.setItem(HAY_KEY, JSON.stringify({ weight, mode: modeKey }));
+          if (saved.day === "today" || saved.day === "tomorrow") defaultDay = saved.day;
+          if (typeof saved.time === "string" && /^\d{2}:\d{2}$/.test(saved.time)) defaultTime = saved.time;
+          if (["30", "60", "90", "120"].includes(String(saved.duration))) defaultDur = String(saved.duration);
         }
       } catch (e) {}
 
-      const targetKg = (weight / 100) * cfg.factor;
-      const minKg = (weight / 100) * cfg.minFactor;
-      const maxKg = (weight / 100) * cfg.maxFactor;
-
-      document.getElementById("hay-badge").textContent = `${formatKg(targetKg)} kg / Tag`;
-      document.getElementById("hay-main-result").textContent = `${formatKg(targetKg)} kg Heu / Tag`;
-      document.getElementById("hay-range-result").textContent = `Spanne: ${formatKg(minKg)} – ${formatKg(maxKg)} kg`;
-
-      const per2 = targetKg / 2;
-      const per3 = targetKg / 3;
-      document.getElementById("hay-split-2").innerHTML = `<strong>2 Mahlzeiten:</strong> je ca. ${formatKg(per2)} kg pro Fütterung`;
-      document.getElementById("hay-split-3").innerHTML = `<strong>3 Mahlzeiten:</strong> je ca. ${formatKg(per3)} kg pro Fütterung`;
-      document.getElementById("hay-note").textContent = cfg.note;
+      document.getElementById("ride-plan-day").value = defaultDay;
+      document.getElementById("ride-plan-time").value = defaultTime;
+      document.getElementById("ride-plan-duration").value = defaultDur;
     }
 
-    function selectGwCategory(catId) {
-      currentGwCat = catId;
-      try {
-        localStorage.setItem(GW_CAT_KEY, currentGwCat);
-      } catch (e) {}
-      const filtered = currentGwCat === "all"
-        ? GROUNDWORK_EXERCISES
-        : GROUNDWORK_EXERCISES.filter((ex) => ex.cat === currentGwCat);
-      const nextEx = filtered.some((ex) => ex.id === currentGwId) ? currentGwId : (filtered[0] ? filtered[0].id : "ex1");
-      renderGroundwork(nextEx);
-    }
-
-    function pickRandomGroundwork() {
-      const filtered = currentGwCat === "all"
-        ? GROUNDWORK_EXERCISES
-        : GROUNDWORK_EXERCISES.filter((ex) => ex.cat === currentGwCat);
-      if (!filtered.length) return;
-      let candidate = filtered[Math.floor(Math.random() * filtered.length)];
-      if (filtered.length > 1 && candidate.id === currentGwId) {
-        const others = filtered.filter((ex) => ex.id !== currentGwId);
-        candidate = others[Math.floor(Math.random() * others.length)];
+    function setRidePlanPreset(preset) {
+      const dayEl = document.getElementById("ride-plan-day");
+      const timeEl = document.getElementById("ride-plan-time");
+      if (preset === "in1h") {
+        const pt = getPlaceTimeParts(currentTimezone);
+        if (pt.hour >= 23) {
+          dayEl.value = "tomorrow";
+          timeEl.value = "08:00";
+        } else {
+          dayEl.value = "today";
+          timeEl.value = `${String(pt.hour + 1).padStart(2, "0")}:00`;
+        }
+      } else if (preset === "today10") {
+        dayEl.value = "today";
+        timeEl.value = "10:00";
+      } else if (preset === "today16") {
+        dayEl.value = "today";
+        timeEl.value = "16:00";
+      } else if (preset === "tomorrow10") {
+        dayEl.value = "tomorrow";
+        timeEl.value = "10:00";
+      } else if (preset === "tomorrow16") {
+        dayEl.value = "tomorrow";
+        timeEl.value = "16:00";
       }
-      renderGroundwork(candidate.id);
-      showToast(`🎲 Übung des Tages: ${candidate.tab}`);
+      updateRidePlanner();
     }
 
-    function renderGroundwork(gwId = currentGwId) {
-      const filtered = currentGwCat === "all"
-        ? GROUNDWORK_EXERCISES
-        : GROUNDWORK_EXERCISES.filter((ex) => ex.cat === currentGwCat);
+    function formatMinutesToHHMM(totalMin) {
+      const wrapped = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      const h = String(Math.floor(wrapped / 60)).padStart(2, "0");
+      const m = String(wrapped % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
 
-      const selected = filtered.find((ex) => ex.id === gwId)
-        || GROUNDWORK_EXERCISES.find((ex) => ex.id === gwId)
-        || filtered[0]
-        || GROUNDWORK_EXERCISES[0];
+    function updateRidePlanner() {
+      const dayKey = document.getElementById("ride-plan-day").value === "tomorrow" ? "tomorrow" : "today";
+      const timeVal = document.getElementById("ride-plan-time").value || "16:00";
+      const durationMin = parseInt(document.getElementById("ride-plan-duration").value, 10) || 60;
 
-      currentGwId = selected.id;
       try {
-        localStorage.setItem(GW_KEY, currentGwId);
+        localStorage.setItem(RIDE_PLAN_KEY, JSON.stringify({ day: dayKey, time: timeVal, duration: durationMin }));
       } catch (e) {}
 
-      document.getElementById("gw-count-badge").textContent = `${filtered.length} / ${GROUNDWORK_EXERCISES.length} Übungen`;
+      const badgeEl = document.getElementById("ride-plan-badge");
+      const metricsEl = document.getElementById("ride-plan-metrics");
+      const verdictEl = document.getElementById("ride-plan-verdict");
 
-      const catRowEl = document.getElementById("gw-cat-row");
-      catRowEl.innerHTML = GW_CATEGORIES
-        .map((c) => `<button type="button" class="gw-cat-btn ${c.id === currentGwCat ? "active-pill" : ""}" onclick="selectGwCategory('${c.id}')">${escapeHtml(c.label)}</button>`)
-        .join("") + `<button type="button" class="gw-random-btn" onclick="pickRandomGroundwork()" title="Zufällige Übung aus aktueller Auswahl">🎲 Zufall</button>`;
+      if (!latestWeatherPayload || !latestWeatherPayload.hourly || !latestWeatherPayload.daily) {
+        badgeEl.textContent = "Warte auf Daten";
+        badgeEl.className = "info-badge state-mid";
+        return;
+      }
 
-      const tabsEl = document.getElementById("gw-tabs");
-      tabsEl.innerHTML = filtered
-        .map((ex) => `<button type="button" class="gw-tab-btn ${ex.id === selected.id ? "active-pill" : ""}" onclick="renderGroundwork('${ex.id}')">${escapeHtml(ex.tab)}</button>`)
-        .join("");
+      const data = latestWeatherPayload;
+      const dailyTimes = data.daily.time || [];
+      const todayIsoDate = data.current && data.current.time ? data.current.time.slice(0, 10) : dailyTimes[dailyTimes.length - 2];
+      const todayDailyIdx = dailyTimes.indexOf(todayIsoDate);
+      const targetDailyIdx = dayKey === "tomorrow"
+        ? (todayDailyIdx >= 0 && todayDailyIdx + 1 < dailyTimes.length ? todayDailyIdx + 1 : dailyTimes.length - 1)
+        : (todayDailyIdx >= 0 ? todayDailyIdx : Math.max(0, dailyTimes.length - 2));
 
-      const svgMarkup = SVG_TEMPLATES[selected.svgKey] || SVG_TEMPLATES.lead;
-      const detailEl = document.getElementById("gw-detail");
-      detailEl.innerHTML = `
-        <div class="gw-header">
-          <div>
-            <div class="gw-title">${escapeHtml(selected.title)}</div>
-            <div class="gw-goal">Ziel: ${escapeHtml(selected.goal)}</div>
-          </div>
-          <span class="gw-level-pill">${escapeHtml(selected.level)}</span>
-        </div>
-        <div class="gw-diagram-wrap">${svgMarkup}</div>
-        <div class="gw-legend">
-          <span><i class="gw-dot" style="background:#f5ead0;"></i> Pferd</span>
-          <span><i class="gw-dot" style="background:#38bdf8;"></i> Mensch</span>
-          <span><i class="gw-dot" style="background:#f97316;"></i> Pylone / Stange</span>
-          <span><i class="gw-dot" style="background:#38b764;"></i> Weg / Drehpunkt</span>
-        </div>
-        <ul class="gw-steps">
-          ${selected.steps.map((st, idx) => `<li><span class="gw-step-num">${idx + 1}</span><span>${escapeHtml(st)}</span></li>`).join("")}
-        </ul>
-        <div class="gw-tip-box"><strong>Worauf achten:</strong> ${escapeHtml(selected.tip)}</div>
+      const targetDateStr = dailyTimes[targetDailyIdx] || todayIsoDate;
+      const [startH, startM] = timeVal.split(":").map((n) => parseInt(n, 10) || 0);
+      const startMinOfDay = startH * 60 + startM;
+      const endMinOfDay = startMinOfDay + durationMin;
+      const endTimeStr = formatMinutesToHHMM(endMinOfDay);
+
+      const startHourFloor = Math.floor(startMinOfDay / 60);
+      const endHourCeil = Math.min(23, Math.floor(Math.max(startMinOfDay, endMinOfDay - 1) / 60));
+
+      const hourly = data.hourly;
+      const indices = [];
+      for (let h = startHourFloor; h <= endHourCeil; h++) {
+        const prefix = `${targetDateStr}T${String(h).padStart(2, "0")}`;
+        const idx = hourly.time.findIndex((t) => t.startsWith(prefix));
+        if (idx >= 0) indices.push(idx);
+      }
+
+      if (!indices.length) {
+        badgeEl.textContent = "Keine Stundendaten";
+        badgeEl.className = "info-badge state-mid";
+        verdictEl.className = "ride-plan-verdict verdict-yellow";
+        verdictEl.innerHTML = `<span class="ride-plan-verdict-title">Keine Vorhersage für dieses Fenster</span>Bitte aktualisiere die Wetterdaten oder wähle eine Uhrzeit zwischen 00:00 und 23:00 Uhr.`;
+        return;
+      }
+
+      let minTemp = Infinity;
+      let maxTemp = -Infinity;
+      let maxPrecip = 0;
+      let sumPrecip = 0;
+      let maxWind = 0;
+      let maxGusts = 0;
+      let maxHumidity = 0;
+      const codes = [];
+
+      for (const idx of indices) {
+        const t = Number(hourly.temperature_2m[idx]);
+        const p = Number(hourly.precipitation && hourly.precipitation[idx] != null ? hourly.precipitation[idx] : 0);
+        const w = Number(hourly.wind_speed_10m && hourly.wind_speed_10m[idx] != null ? hourly.wind_speed_10m[idx] : 0);
+        const g = Number(hourly.wind_gusts_10m && hourly.wind_gusts_10m[idx] != null ? hourly.wind_gusts_10m[idx] : w);
+        const hum = Number(hourly.relative_humidity_2m && hourly.relative_humidity_2m[idx] != null ? hourly.relative_humidity_2m[idx] : 60);
+        const c = Number(hourly.weather_code && hourly.weather_code[idx] != null ? hourly.weather_code[idx] : 0);
+
+        if (t < minTemp) minTemp = t;
+        if (t > maxTemp) maxTemp = t;
+        if (p > maxPrecip) maxPrecip = p;
+        sumPrecip += p;
+        if (w > maxWind) maxWind = w;
+        if (g > maxGusts) maxGusts = g;
+        if (hum > maxHumidity) maxHumidity = hum;
+        codes.push(c);
+      }
+
+      const sunriseMin = data.daily.sunrise && data.daily.sunrise[targetDailyIdx]
+        ? parseMinutesFromIso(data.daily.sunrise[targetDailyIdx])
+        : null;
+      const sunsetMin = data.daily.sunset && data.daily.sunset[targetDailyIdx]
+        ? parseMinutesFromIso(data.daily.sunset[targetDailyIdx])
+        : null;
+
+      let lightStatus = "Helles Tageslicht";
+      let lightSeverity = 0;
+      if (sunriseMin != null && sunsetMin != null) {
+        const sunriseStr = formatMinutesToHHMM(sunriseMin);
+        const sunsetStr = formatMinutesToHHMM(sunsetMin);
+        if (endMinOfDay > sunsetMin + 25 || startMinOfDay < sunriseMin - 25) {
+          lightStatus = `Dunkelheit (SU ${sunsetStr} / SA ${sunriseStr})`;
+          lightSeverity = 2;
+        } else if (endMinOfDay > sunsetMin - 15 || startMinOfDay < sunriseMin + 15) {
+          lightStatus = `Dämmerung beim Ritt (SU ${sunsetStr})`;
+          lightSeverity = 1;
+        } else {
+          lightStatus = `Tageslicht bis ${sunsetStr}`;
+        }
+      }
+
+      const month = parseInt(targetDateStr.slice(5, 7), 10) || getPlaceTimeParts(currentTimezone).month;
+      const effectiveMonth = currentCoords.lat < 0 ? ((month + 5) % 12) + 1 : month;
+      const isTwilightWindow = sunriseMin != null && sunsetMin != null && (Math.abs(startMinOfDay - sunsetMin) <= 60 || Math.abs(endMinOfDay - sunsetMin) <= 60 || Math.abs(startMinOfDay - sunriseMin) <= 60);
+
+      let insectLabel = "Insekten ruhig";
+      let insectSeverity = 0;
+      if (maxTemp >= 22 && effectiveMonth >= 5 && effectiveMonth <= 9 && maxWind < 22 && maxPrecip < 1.5) {
+        insectLabel = maxHumidity >= 60 ? "Viele Bremsen / Fliegen" : "Bremsen aktiv";
+        insectSeverity = 1;
+      } else if (maxTemp >= 12 && effectiveMonth >= 4 && effectiveMonth <= 10 && maxWind < 16 && isTwilightWindow) {
+        insectLabel = "Gnitzen / Mücken (Dämmerung)";
+        insectSeverity = 1;
+      } else if (maxTemp >= 16 && effectiveMonth >= 4 && effectiveMonth <= 10 && maxWind < 20) {
+        insectLabel = "Mäßiger Insektenflug";
+      }
+
+      const hasThunder = codes.some((c) => [95, 96, 99].includes(c));
+      const hasSnow = codes.some((c) => [71, 73, 75, 77, 85, 86].includes(c));
+      const hasFog = codes.some((c) => [45, 48].includes(c));
+      const effectiveWind = Math.max(maxWind, maxGusts);
+
+      const redReasons = [];
+      const yellowReasons = [];
+
+      if (hasThunder) redReasons.push("Gewittergefahr im Zeitfenster (Lebensgefahr im offenen Gelände & Wald)");
+      if (maxGusts >= 55 || maxWind >= 42) {
+        redReasons.push(`Sturm / schwere Böen bis ${Math.round(maxGusts)} km/h (Gefahr durch fallende Äste & scheuende Pferde)`);
+      } else if (maxGusts >= 35 || maxWind >= 26) {
+        yellowReasons.push(`Spürbarer Wind / Böen bis ${Math.round(maxGusts)} km/h (im Wald und mit Jungpferden aufmerksam bleiben)`);
+      }
+
+      if (maxPrecip >= 3.0 || sumPrecip >= 5.0) {
+        redReasons.push(`Starkregen (${sumPrecip.toFixed(1)} mm im Zeitfenster – schlechte Sicht & rutschige Böden)`);
+      } else if (maxPrecip >= 0.3 || sumPrecip >= 0.5) {
+        yellowReasons.push(`Regenschauer (${sumPrecip.toFixed(1)} mm) – Nässeschutz einplanen`);
+      }
+
+      if (minTemp <= -8) {
+        redReasons.push(`Strenger Frost (${minTemp.toFixed(1)} °C) – steinharte Böden & Atemwegsbelastung`);
+      } else if (minTemp <= 1 && (sumPrecip >= 0.2 || maxHumidity >= 85)) {
+        yellowReasons.push(`Frost-/Glättegefahr (${minTemp.toFixed(1)} °C bei Feuchtigkeit) – Wege auf Reif/Eis prüfen`);
+      } else if (minTemp <= 0) {
+        yellowReasons.push(`Frost (${minTemp.toFixed(1)} °C) – gefrorener, unebener Boden`);
+      }
+
+      if (maxTemp >= 30) {
+        redReasons.push(`Große Hitze (${maxTemp.toFixed(1)} °C) – hohes Überhitzungs- und Kreislaufrisiko`);
+      } else if (maxTemp >= 25) {
+        yellowReasons.push(`Warm (${maxTemp.toFixed(1)} °C) – ruhiges Tempo, Schatten & Wasser einplanen`);
+      }
+
+      if (hasSnow) yellowReasons.push("Schneefall / Winterwetter – Stollenbildung & Rutschgefahr beachten");
+      if (hasFog) yellowReasons.push("Nebel / eingeschränkte Sicht – Warnweste & Reflektoren anlegen");
+
+      if (lightSeverity === 2) {
+        yellowReasons.push(`Ritt reicht in die Dunkelheit (${timeVal}–${endTimeStr} Uhr, ${lightStatus}) – Beleuchtung & Reflektoren Pflicht`);
+      } else if (lightSeverity === 1) {
+        yellowReasons.push(`Rückweg in der Dämmerung (${timeVal}–${endTimeStr} Uhr, ${lightStatus}) – Reflektoren mitnehmen`);
+      }
+
+      if (insectSeverity === 1) {
+        yellowReasons.push(`${insectLabel} – Fliegenspray/Maske empfohlen`);
+      }
+
+      const windPillCls = (maxGusts >= 55 || maxWind >= 42) ? "warn-red" : (maxGusts >= 35 || maxWind >= 26) ? "warn-yellow" : "";
+      const rainPillCls = (maxPrecip >= 3.0 || sumPrecip >= 5.0 || hasThunder) ? "warn-red" : (maxPrecip >= 0.3 || sumPrecip >= 0.5) ? "warn-yellow" : "";
+      const tempPillCls = (minTemp <= -8 || maxTemp >= 30) ? "warn-red" : (minTemp <= 1 || maxTemp >= 25) ? "warn-yellow" : "";
+      const lightPillCls = lightSeverity > 0 ? "warn-yellow" : "";
+
+      const tempDisplay = Math.abs(maxTemp - minTemp) < 0.6
+        ? `${maxTemp.toFixed(1)} °C`
+        : `${minTemp.toFixed(0)}–${maxTemp.toFixed(0)} °C`;
+
+      metricsEl.innerHTML = `
+        <span class="ride-metric-pill ${tempPillCls}">🌡️ ${escapeHtml(tempDisplay)}</span>
+        <span class="ride-metric-pill ${windPillCls}">💨 Wind ${Math.round(maxWind)} / Böen ${Math.round(maxGusts)} km/h</span>
+        <span class="ride-metric-pill ${rainPillCls}">🌧️ ${sumPrecip.toFixed(1)} mm</span>
+        <span class="ride-metric-pill ${lightPillCls}">🌅 ${escapeHtml(lightStatus)}</span>
+        <span class="ride-metric-pill ${insectSeverity > 0 ? "warn-yellow" : ""}">🦟 ${escapeHtml(insectLabel)}</span>
       `;
+
+      const dayText = dayKey === "tomorrow" ? "Morgen" : "Heute";
+      const windowLabel = `${dayText}, ${timeVal}–${endTimeStr} Uhr`;
+
+      verdictEl.className = "ride-plan-verdict";
+      if (redReasons.length > 0) {
+        badgeEl.textContent = "Nicht reiten";
+        badgeEl.className = "info-badge state-high";
+        verdictEl.classList.add("verdict-red");
+        verdictEl.innerHTML = `
+          <span class="ride-plan-verdict-title">🚫 Abraten (${escapeHtml(windowLabel)}) – Erhöhte Gefahr!</span>
+          ${escapeHtml(redReasons.join(" · "))}.${yellowReasons.length ? " Zusätzlich: " + escapeHtml(yellowReasons.join(" · ")) + "." : ""}
+        `;
+      } else if (yellowReasons.length > 0) {
+        badgeEl.textContent = "Mit Vorsicht";
+        badgeEl.className = "info-badge state-mid";
+        verdictEl.classList.add("verdict-yellow");
+        verdictEl.innerHTML = `
+          <span class="ride-plan-verdict-title">⚠️ Bedingt geeignet (${escapeHtml(windowLabel)}) – Hinweise beachten</span>
+          ${escapeHtml(yellowReasons.join(" · "))}.
+        `;
+      } else {
+        badgeEl.textContent = "Gute Zeit";
+        badgeEl.className = "info-badge state-low";
+        verdictEl.classList.add("verdict-green");
+        verdictEl.innerHTML = `
+          <span class="ride-plan-verdict-title">✅ Gute Ausritt-Zeit (${escapeHtml(windowLabel)})</span>
+          Laut Open-Meteo kein Sturm, kein störender Niederschlag, gute Sicht und angenehme Bedingungen (${escapeHtml(tempDisplay)}, Böen max. ${Math.round(effectiveWind)} km/h).
+        `;
+      }
+    }
+
+    /* ADVANCED 1: Weidezeit-Timer */
+    let timerState = { durationSec: 1800, remainingSec: 1800, endTimeMs: null, running: false, alerted: false };
+    try {
+      const savedT = JSON.parse(localStorage.getItem(TIMER_KEY) || "null");
+      if (savedT && typeof savedT === "object") timerState = { ...timerState, ...savedT };
+    } catch (e) {}
+
+    function saveTimerState() {
+      try {
+        localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
+      } catch (e) {}
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function tickPastureTimer() {
+      let rem = timerState.remainingSec;
+      if (timerState.running && timerState.endTimeMs) {
+        rem = Math.max(0, Math.round((timerState.endTimeMs - Date.now()) / 1000));
+        timerState.remainingSec = rem;
+        if (rem === 0) {
+          timerState.running = false;
+          timerState.endTimeMs = null;
+          saveTimerState();
+          if (!timerState.alerted) {
+            timerState.alerted = true;
+            saveTimerState();
+            showToast("⏰ Weidezeit abgelaufen! Pferde reinholen.");
+          }
+        }
+      }
+      const disp = document.getElementById("timer-display");
+      const badge = document.getElementById("timer-badge");
+      if (disp) disp.textContent = formatDuration(rem);
+      if (badge) {
+        if (timerState.running) {
+          badge.textContent = "Läuft";
+          badge.className = "info-badge state-low";
+        } else if (rem === 0) {
+          badge.textContent = "Abgelaufen!";
+          badge.className = "info-badge state-high";
+        } else {
+          badge.textContent = "Bereit";
+          badge.className = "info-badge";
+        }
+      }
+    }
+
+    function setPastureMinutes(min) {
+      timerState.durationSec = min * 60;
+      timerState.remainingSec = min * 60;
+      timerState.running = false;
+      timerState.endTimeMs = null;
+      timerState.alerted = false;
+      saveTimerState();
+      tickPastureTimer();
+    }
+
+    function startPastureTimer() {
+      if (timerState.remainingSec <= 0) timerState.remainingSec = timerState.durationSec || 1800;
+      timerState.running = true;
+      timerState.endTimeMs = Date.now() + timerState.remainingSec * 1000;
+      timerState.alerted = false;
+      saveTimerState();
+      tickPastureTimer();
+    }
+
+    function pausePastureTimer() {
+      if (timerState.running && timerState.endTimeMs) {
+        timerState.remainingSec = Math.max(0, Math.round((timerState.endTimeMs - Date.now()) / 1000));
+      }
+      timerState.running = false;
+      timerState.endTimeMs = null;
+      saveTimerState();
+      tickPastureTimer();
+    }
+
+    function resetPastureTimer() {
+      timerState.remainingSec = timerState.durationSec || 1800;
+      timerState.running = false;
+      timerState.endTimeMs = null;
+      timerState.alerted = false;
+      saveTimerState();
+      tickPastureTimer();
+    }
+
+    function addPastureMinutes(min) {
+      const addSec = min * 60;
+      timerState.remainingSec += addSec;
+      if (timerState.running && timerState.endTimeMs) {
+        timerState.endTimeMs += addSec * 1000;
+      }
+      timerState.alerted = false;
+      saveTimerState();
+      tickPastureTimer();
+    }
+
+    setInterval(tickPastureTimer, 1000);
+
+    /* ADVANCED 2: Heu- & Wasser-Rechner */
+    function setHorsePreset(kg, profileKey) {
+      document.getElementById("hay-weight").value = kg;
+      if (profileKey === "sensitive") document.getElementById("hay-goal").value = "1.5";
+      else if (profileKey === "senior") document.getElementById("hay-goal").value = "2.3";
+      else document.getElementById("hay-goal").value = "1.8";
+      calcHay();
+    }
+
+    function calcHay() {
+      const weight = Math.max(100, Number(document.getElementById("hay-weight").value) || 430);
+      const factor = Number(document.getElementById("hay-goal").value) || 1.8;
+      const meals = Math.max(1, Number(document.getElementById("hay-meals").value) || 3);
+      const waterFactor = Number(document.getElementById("hay-water").value) || 5;
+
+      const totalHay = (weight / 100) * factor;
+      const perMeal = totalHay / meals;
+      const waterLiters = (weight / 100) * waterFactor;
+
+      document.getElementById("hay-badge").textContent = `${totalHay.toFixed(1)} kg/Tag`;
+      document.getElementById("hay-result").innerHTML = `
+        <div><strong>Tagesmenge Heu:</strong> ${totalHay.toFixed(1)} kg (bei ${weight} kg Körpergewicht)</div>
+        <div><strong>Pro Mahlzeit (${meals}× täglich):</strong> ca. ${perMeal.toFixed(2)} kg</div>
+        <div><strong>Wasserbedarf (Richtwert):</strong> ca. ${Math.round(waterLiters)} Liter / Tag</div>
+      `;
+    }
+
+    /* ADVANCED 3: Bodenarbeit */
+    let currentGwFilter = "all";
+    let gwDoneMap = {};
+    try {
+      gwDoneMap = JSON.parse(localStorage.getItem(GW_DONE_KEY) || "{}") || {};
+    } catch (e) {}
+
+    function filterGroundwork(cat) {
+      currentGwFilter = cat;
+      document.querySelectorAll("[data-gw-filter]").forEach((btn) => {
+        btn.classList.toggle("active-pill", btn.getAttribute("data-gw-filter") === cat);
+      });
+      renderGroundwork();
+    }
+
+    function toggleGroundworkDone(id) {
+      gwDoneMap[id] = !gwDoneMap[id];
+      try {
+        localStorage.setItem(GW_DONE_KEY, JSON.stringify(gwDoneMap));
+      } catch (e) {}
+      renderGroundwork();
+    }
+
+    function renderGroundwork() {
+      const doneCount = GROUNDWORK_EXERCISES.filter((x) => gwDoneMap[x.id]).length;
+      document.getElementById("gw-progress").textContent = `${doneCount}/${GROUNDWORK_EXERCISES.length} erledigt`;
+
+      const filtered = currentGwFilter === "all"
+        ? GROUNDWORK_EXERCISES
+        : GROUNDWORK_EXERCISES.filter((x) => x.cat === currentGwFilter);
+
+      document.getElementById("gw-list").innerHTML = filtered.map((ex) => {
+        const done = Boolean(gwDoneMap[ex.id]);
+        return `
+          <div class="exercise-item ${done ? "done" : ""}">
+            <div class="exercise-head">
+              <span>${escapeHtml(ex.title)}</span>
+              <button type="button" style="padding:3px 8px;font-size:0.71rem;" onclick="toggleGroundworkDone('${ex.id}')">${done ? "✓ Erledigt" : "Abhaken"}</button>
+            </div>
+            <div style="color:var(--muted);">${escapeHtml(ex.desc)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ADVANCED 4: Giftpflanzen */
+    function renderPlants() {
+      const q = (document.getElementById("plant-search").value || "").trim().toLowerCase();
+      const filtered = q
+        ? TOXIC_PLANTS.filter((p) => p.name.toLowerCase().includes(q) || p.detail.toLowerCase().includes(q))
+        : TOXIC_PLANTS;
+
+      document.getElementById("plant-list").innerHTML = filtered.map((p) => `
+        <div class="plant-item">
+          <div style="font-weight:700;color:#fca5a5;">⚠️ ${escapeHtml(p.name)} <span style="font-weight:500;color:var(--muted);">(${escapeHtml(p.risk)})</span></div>
+          <div style="color:var(--muted);margin-top:2px;">${escapeHtml(p.detail)}</div>
+        </div>
+      `).join("");
+    }
+
+    /* ADVANCED 5: Stall-Merker */
+    let stallLogs = [];
+    try {
+      stallLogs = JSON.parse(localStorage.getItem(STALL_LOG_KEY) || "[]") || [];
+    } catch (e) {}
+
+    function initStallLog() {
+      const dateInput = document.getElementById("log-date");
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+      renderStallLogs();
+    }
+
+    function addStallLog() {
+      const cat = document.getElementById("log-cat").value;
+      const date = document.getElementById("log-date").value || new Date().toISOString().slice(0, 10);
+      const note = document.getElementById("log-note").value.trim();
+      if (!note) {
+        showToast("Bitte eine kurze Notiz eingeben");
+        return;
+      }
+      stallLogs.unshift({ id: Date.now(), cat, date, note });
+      stallLogs = stallLogs.slice(0, 30);
+      try {
+        localStorage.setItem(STALL_LOG_KEY, JSON.stringify(stallLogs));
+      } catch (e) {}
+      document.getElementById("log-note").value = "";
+      renderStallLogs();
+      showToast("Eintrag gespeichert");
+    }
+
+    function deleteStallLog(id) {
+      stallLogs = stallLogs.filter((item) => item.id !== id);
+      try {
+        localStorage.setItem(STALL_LOG_KEY, JSON.stringify(stallLogs));
+      } catch (e) {}
+      renderStallLogs();
+    }
+
+    function renderStallLogs() {
+      document.getElementById("log-count").textContent = `${stallLogs.length} Einträge`;
+      const list = document.getElementById("log-list");
+      if (!stallLogs.length) {
+        list.innerHTML = `<div class="info-note">Noch keine Einträge gespeichert.</div>`;
+        return;
+      }
+      list.innerHTML = stallLogs.map((item) => {
+        const formattedDate = item.date.split("-").reverse().join(".");
+        return `
+          <div class="log-item">
+            <div>
+              <div style="font-weight:700;">${escapeHtml(item.cat)} · <span style="color:var(--accent);">${escapeHtml(formattedDate)}</span></div>
+              <div style="color:var(--muted);">${escapeHtml(item.note)}</div>
+            </div>
+            <button type="button" class="del-btn" onclick="deleteStallLog(${item.id})">✕</button>
+          </div>
+        `;
+      }).join("");
     }
 
     function applyCollapsedState() {
@@ -3001,14 +2401,6 @@
       } catch (e) {}
       syncProfileButtons();
       renderAdviceBox();
-
-      const hayModeMap = { sensitive: "diet", normal: "normal", senior: "senior" };
-      const haySelect = document.getElementById("hay-mode-select");
-      if (haySelect && hayModeMap[profileKey]) {
-        haySelect.value = hayModeMap[profileKey];
-        calculateHay();
-      }
-
       showToast(`Profil: ${PROFILES[currentProfile].label}`);
     }
 
@@ -3161,33 +2553,6 @@
       const badge = document.getElementById("ride-badge");
       badge.textContent = ride.badge;
       badge.className = `info-badge ${ride.badgeClass}`;
-    }
-
-    function renderSeasonalPlants(month) {
-      document.getElementById("plant-month-badge").textContent = MONTH_NAMES[month] || "";
-      const listEl = document.getElementById("seasonal-plant-list");
-      const matches = HORSE_PLANTS.filter((p) => p.months.includes(month));
-
-      if (!matches.length) {
-        listEl.innerHTML = `<div class="info-note">Keine Einträge für diesen Monat hinterlegt.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = matches
-        .map((p) => {
-          const itemClass = p.risk === "extreme" ? "plant-item risk-extreme" : p.risk === "high" ? "plant-item risk-high" : "plant-item";
-          const pillClass = p.risk === "extreme" ? "plant-risk-pill pill-extreme" : p.risk === "high" ? "plant-risk-pill pill-high" : "plant-risk-pill pill-low";
-          return `
-            <div class="${itemClass}">
-              <div class="plant-top">
-                <span>${escapeHtml(p.name)}</span>
-                <span class="${pillClass}">${escapeHtml(p.riskLabel)}</span>
-              </div>
-              <div class="plant-sym">Symptome: ${escapeHtml(p.symptoms)}</div>
-            </div>
-          `;
-        })
-        .join("");
     }
 
     function evaluateBlanket({ tempNow, tempMin, precip, wind, gusts, weatherCode }) {
@@ -3528,7 +2893,8 @@
       lastBlanketAdvice = blanketText;
       lastWeatherFlags = flags;
 
-      document.body.className = `level-${safeLevel}`;
+      document.body.classList.remove("level-low", "level-mid", "level-high");
+      document.body.classList.add(`level-${safeLevel}`);
       applyWeatherFlags(flags);
 
       document.getElementById("risk-label").textContent = label;
@@ -3688,110 +3054,6 @@
       }
     }
 
-    function formatDuration(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
-    }
-
-    function saveTimer() {
-      try {
-        localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
-      } catch (e) {}
-    }
-
-    function renderTimer() {
-      const currentMs = timerState.running && timerState.startedAt
-        ? timerState.elapsedMs + (Date.now() - timerState.startedAt)
-        : timerState.elapsedMs;
-      document.getElementById("timer-display").textContent = formatDuration(currentMs);
-      document.getElementById("timer-toggle-btn").textContent = timerState.running ? "Stopp" : "Start";
-      document.getElementById("timer-last").textContent = timerState.lastFinishedMs > 0
-        ? `Letzte Zeit: ${formatDuration(timerState.lastFinishedMs)}`
-        : "Letzte Zeit: --";
-    }
-
-    document.getElementById("timer-toggle-btn").addEventListener("click", () => {
-      if (!timerState.running) {
-        timerState.running = true;
-        timerState.startedAt = Date.now();
-      } else {
-        if (timerState.startedAt) {
-          timerState.elapsedMs += Date.now() - timerState.startedAt;
-        }
-        timerState.running = false;
-        timerState.startedAt = null;
-        timerState.lastFinishedMs = timerState.elapsedMs;
-      }
-      saveTimer();
-      renderTimer();
-    });
-
-    document.getElementById("timer-reset-btn").addEventListener("click", () => {
-      timerState.running = false;
-      timerState.startedAt = null;
-      timerState.elapsedMs = 0;
-      saveTimer();
-      renderTimer();
-    });
-
-    setInterval(renderTimer, 1000);
-    renderTimer();
-
-    function saveTodos() {
-      try {
-        localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
-      } catch (e) {}
-    }
-
-    function renderTodos() {
-      const listEl = document.getElementById("todo-list");
-      const openCount = todos.filter((t) => !t.done).length;
-      document.getElementById("todo-count").textContent = `${openCount} offen`;
-
-      if (!todos.length) {
-        listEl.innerHTML = `<div class="info-note">Noch keine Stall-Merker eingetragen.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = todos
-        .map((t) => `
-          <div class="todo-item">
-            <div class="todo-left" onclick="toggleTodo('${escapeHtml(t.id)}')">
-              <span>${t.done ? "☑️" : "⬜"}</span>
-              <span class="todo-text ${t.done ? "done" : ""}">${escapeHtml(t.text)}</span>
-            </div>
-            <button type="button" class="todo-del" onclick="deleteTodo('${escapeHtml(t.id)}')" title="Löschen">✕</button>
-          </div>
-        `)
-        .join("");
-    }
-
-    function toggleTodo(id) {
-      todos = todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
-      saveTodos();
-      renderTodos();
-    }
-
-    function deleteTodo(id) {
-      todos = todos.filter((t) => t.id !== id);
-      saveTodos();
-      renderTodos();
-    }
-
-    document.getElementById("todo-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("todo-input");
-      const text = input.value.trim();
-      if (!text) return;
-      todos.unshift({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, text, done: false });
-      input.value = "";
-      saveTodos();
-      renderTodos();
-    });
-
     function selectPreset(key) {
       if (PRESETS[key]) {
         currentCoords = { ...PRESETS[key] };
@@ -3803,7 +3065,7 @@
       const shareUrl = window.location.href;
       try {
         if (navigator.share) {
-          await navigator.share({ title: "Meppy-App · Fruktan & Wetter", url: shareUrl });
+          await navigator.share({ title: "Meppy-App · Lite & Advanced", url: shareUrl });
           return;
         }
       } catch (e) {}
@@ -3818,6 +3080,7 @@
     });
 
     function applyWeatherData(data, fromCache = false, cacheTime = null) {
+      latestWeatherPayload = data;
       if (data.timezone) {
         currentTimezone = data.timezone;
       }
@@ -3825,11 +3088,16 @@
       const cur = data.current;
       const tempNow = cur.temperature_2m;
       const apparentTemp = cur.apparent_temperature != null ? cur.apparent_temperature : tempNow;
-      const todayIdx = data.daily.temperature_2m_min.length - 1;
+
+      const dailyTimes = data.daily.time || [];
+      const todayIsoDate = cur.time ? cur.time.slice(0, 10) : dailyTimes[dailyTimes.length - 2];
+      const foundTodayIdx = dailyTimes.indexOf(todayIsoDate);
+      const todayIdx = foundTodayIdx >= 0 ? foundTodayIdx : Math.max(0, dailyTimes.length - 2);
+
       const tempMin = data.daily.temperature_2m_min[todayIdx];
       const tempMaxToday = data.daily.temperature_2m_max[todayIdx];
       const tempMaxYesterday = todayIdx > 0 ? data.daily.temperature_2m_max[todayIdx - 1] : null;
-      const precipSums = data.daily.precipitation_sum || [];
+      const precipSums = (data.daily.precipitation_sum || []).slice(0, todayIdx + 1);
       const recentPrecipSum = precipSums.reduce((acc, val) => acc + (val || 0), 0);
 
       const cloudCover = cur.cloud_cover;
@@ -3915,7 +3183,7 @@
         weatherCode: cur.weather_code,
         month
       }));
-      renderSeasonalPlants(month);
+      updateRidePlanner();
 
       renderHourly(data.hourly, cur.time);
       renderGroundAndWind({ tempNow, precip, recentPrecipSum, wind, gusts });
@@ -3957,7 +3225,7 @@
       ts.textContent = "Aktualisiere Wetterdaten…";
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day&hourly=temperature_2m,precipitation,wind_speed_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_sum,sunrise,sunset&past_days=4&forecast_days=1&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day&hourly=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m&daily=temperature_2m_min,temperature_2m_max,precipitation_sum,sunrise,sunset&past_days=4&forecast_days=2&timezone=auto`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -4018,15 +3286,23 @@
       }
     });
 
+    try {
+      const savedMode = localStorage.getItem(MODE_KEY);
+      if (savedMode === "advanced" || savedMode === "lite") setAppMode(savedMode);
+      else setAppMode("lite");
+    } catch (e) {
+      setAppMode("lite");
+    }
+
     applyCollapsedState();
     syncProfileButtons();
-    initHayCalculator();
-    renderColicSymptomChecker();
-    renderPestDiseases();
-    renderGroundwork(currentGwId);
+    initRidePlanner();
+    tickPastureTimer();
+    calcHay();
+    renderGroundwork();
+    renderPlants();
+    initStallLog();
     showRandomFact();
-    renderTodos();
-    renderSeasonalPlants(getPlaceTimeParts(currentTimezone).month);
     loadWeather();
     setInterval(loadWeather, STEP_MS);
   </script>
