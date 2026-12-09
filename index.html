@@ -70,7 +70,6 @@
       gap: 12px;
     }
 
-    /* Modus-Steuerung: Lite vs Advanced */
     body.mode-lite .advanced-only {
       display: none !important;
     }
@@ -528,7 +527,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Ausritt-Zeitplaner */
     .ride-planner-box {
       background: #101915;
       border: 1px solid #2c4037;
@@ -806,7 +804,6 @@
       color: var(--muted);
     }
 
-    /* Plagegeister & Krankheiten Karten */
     .pest-list {
       display: flex;
       flex-direction: column;
@@ -879,7 +876,6 @@
       gap: 6px;
     }
 
-    /* Advanced-Module Styling */
     .adv-divider {
       display: flex;
       align-items: center;
@@ -976,7 +972,7 @@
     .log-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .exercise-item,
@@ -984,14 +980,14 @@
     .log-item {
       background: #101915;
       border: 1px solid #2c4037;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 9px 10px;
       font-size: 0.78rem;
       line-height: 1.42;
     }
 
     .exercise-item.done {
-      opacity: 0.62;
+      opacity: 0.65;
       border-color: rgba(56, 183, 100, 0.45);
     }
 
@@ -1007,12 +1003,28 @@
     .exercise-meta {
       font-size: 0.71rem;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       font-weight: 600;
     }
 
+    .exercise-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #283d34;
+      background: #14221c;
+      margin-bottom: 6px;
+    }
+
+    .exercise-img-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .exercise-example {
-      margin-top: 5px;
+      margin-top: 6px;
       padding: 6px 8px;
       border-radius: 8px;
       background: rgba(56, 183, 100, 0.08);
@@ -1296,7 +1308,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Aktuelle Wetterwerte & Ausritt-Zeitplaner -->
     <section class="info-card" data-collapse-id="weather">
       <div class="collapsible-head" onclick="toggleSection('weather')">
         <div class="collapsible-title-wrap">
@@ -1376,7 +1387,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Ausritt-Empfehlung Jetzt -->
     <section class="info-card" data-collapse-id="ride">
       <div class="collapsible-head" onclick="toggleSection('ride')">
         <div class="collapsible-title-wrap">
@@ -1397,7 +1407,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Tagesverlauf & Weide-Check -->
     <section class="info-card" data-collapse-id="hourly">
       <div class="collapsible-head" onclick="toggleSection('hourly')">
         <div class="collapsible-title-wrap">
@@ -1412,7 +1421,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Kolik-Wetter -->
     <section class="info-card" data-collapse-id="colic">
       <div class="collapsible-head" onclick="toggleSection('colic')">
         <div class="collapsible-title-wrap">
@@ -1426,7 +1434,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Plagegeister & Übertragbare Krankheiten -->
     <section class="info-card" data-collapse-id="pests">
       <div class="collapsible-head" onclick="toggleSection('pests')">
         <div class="collapsible-title-wrap">
@@ -1441,7 +1448,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Fruktan-Trend -->
     <section class="trend-card" data-collapse-id="chart">
       <div class="collapsible-head" onclick="toggleSection('chart')">
         <div class="collapsible-title-wrap">
@@ -1457,10 +1463,8 @@
       </div>
     </section>
 
-    <!-- ADVANCED ONLY SEKTIONEN -->
     <div class="adv-divider advanced-only">Advanced · Stall, Futter &amp; Training</div>
 
-    <!-- ADVANCED 1: Weidezeit-Timer -->
     <section class="info-card advanced-only" data-collapse-id="pastureTimer">
       <div class="collapsible-head" onclick="toggleSection('pastureTimer')">
         <div class="collapsible-title-wrap">
@@ -1488,7 +1492,6 @@
       </div>
     </section>
 
-    <!-- ADVANCED 2: Heu- & Raufutter-Rechner -->
     <section class="info-card advanced-only" data-collapse-id="hayCalc">
       <div class="collapsible-head" onclick="toggleSection('hayCalc')">
         <div class="collapsible-title-wrap">
@@ -1540,28 +1543,27 @@
       </div>
     </section>
 
-    <!-- ADVANCED 3: Bodenarbeit & Trainings-Planer mit Praxis-Beispielen -->
     <section class="info-card advanced-only" data-collapse-id="groundwork">
       <div class="collapsible-head" onclick="toggleSection('groundwork')">
         <div class="collapsible-title-wrap">
           <span class="chevron">▾</span>
-          <span class="info-title">🎯 Bodenarbeit &amp; Training (mit Beispielen)</span>
+          <span class="info-title">🎯 Bodenarbeit &amp; Training (50 Skizzen &amp; Beispiele)</span>
         </div>
-        <span class="info-badge" id="gw-progress">0/10 erledigt</span>
+        <span class="info-badge" id="gw-progress">0/50 erledigt</span>
       </div>
       <div class="card-body">
-        <div class="chip-row">
-          <button type="button" class="chip-btn active-pill" data-gw-filter="all" onclick="filterGroundwork('all')">Alle (10)</button>
-          <button type="button" class="chip-btn" data-gw-filter="trust" onclick="filterGroundwork('trust')">Vertrauen &amp; Ruhe</button>
-          <button type="button" class="chip-btn" data-gw-filter="balance" onclick="filterGroundwork('balance')">Balance &amp; Stangen</button>
-          <button type="button" class="chip-btn" data-gw-filter="trail" onclick="filterGroundwork('trail')">Gelände-Schreck</button>
-          <button type="button" class="chip-btn" data-gw-filter="young" onclick="filterGroundwork('young')">Jungpferd &amp; Reitstart</button>
+        <div class="chip-row" id="gw-filter-row">
+          <button type="button" class="chip-btn active-pill" data-gw-filter="all" onclick="filterGroundwork('all')">Alle (50)</button>
+          <button type="button" class="chip-btn" data-gw-filter="trust" onclick="filterGroundwork('trust')">Vertrauen &amp; Ruhe (10)</button>
+          <button type="button" class="chip-btn" data-gw-filter="balance" onclick="filterGroundwork('balance')">Balance &amp; Stangen (10)</button>
+          <button type="button" class="chip-btn" data-gw-filter="trail" onclick="filterGroundwork('trail')">Gelände-Schreck (10)</button>
+          <button type="button" class="chip-btn" data-gw-filter="young" onclick="filterGroundwork('young')">Jungpferd &amp; Reitstart (10)</button>
+          <button type="button" class="chip-btn" data-gw-filter="fitness" onclick="filterGroundwork('fitness')">Aufbau &amp; Rittigkeit (10)</button>
         </div>
         <div class="exercise-list" id="gw-list"></div>
       </div>
     </section>
 
-    <!-- ADVANCED 4: Giftpflanzen-Check -->
     <section class="info-card advanced-only" data-collapse-id="plants">
       <div class="collapsible-head" onclick="toggleSection('plants')">
         <div class="collapsible-title-wrap">
@@ -1576,7 +1578,6 @@
       </div>
     </section>
 
-    <!-- ADVANCED 5: Stall- & Gesundheits-Merker -->
     <section class="info-card advanced-only" data-collapse-id="stallLog">
       <div class="collapsible-head" onclick="toggleSection('stallLog')">
         <div class="collapsible-title-wrap">
@@ -1610,7 +1611,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: 105 Fakten -->
     <section class="info-card" data-collapse-id="fact">
       <div class="collapsible-head" onclick="toggleSection('fact')">
         <div class="collapsible-title-wrap">
@@ -1624,7 +1624,6 @@
       </div>
     </section>
 
-    <!-- LITE + ADVANCED: Vorschau -->
     <section class="info-card" data-collapse-id="preview">
       <div class="collapsible-head" onclick="toggleSection('preview')">
         <div class="collapsible-title-wrap">
@@ -1701,86 +1700,382 @@
       }
     };
 
+    const GW_CATEGORY_META = {
+      trust: { tag: "VERTRAUEN & RUHE", badge: "RUHE · FOKUS", color: "#38b764" },
+      balance: { tag: "BALANCE & STANGEN", badge: "KOORDINATION", color: "#eab308" },
+      trail: { tag: "GELÄNDE-SCHRECK", badge: "GELASSENHEIT", color: "#f97316" },
+      young: { tag: "JUNGPFERD & REITSTART", badge: "GEDULD · AUFBAU", color: "#38bdf8" },
+      fitness: { tag: "AUFBAU & RITTIGKEIT", badge: "RÜCKEN · TAKT", color: "#a78bfa" }
+    };
+
+    function renderExerciseSvg(id, cat = "trust", num = 1) {
+      const meta = GW_CATEGORY_META[cat] || GW_CATEGORY_META.trust;
+      const ground = `<rect x="0" y="72" width="320" height="28" fill="#1e352a" /><line x1="0" y1="72" x2="320" y2="72" stroke="#38b764" stroke-width="1.5" stroke-opacity="0.45" />`;
+      const miniHorse = (x, y, flip = false) => `
+        <g transform="translate(${x},${y}) ${flip ? "scale(-1,1)" : ""}">
+          <path d="M-24 -12 Q-38 -4 -35 16 Q-29 10 -27 18 Q-21 6 -20 -6 Z" fill="#d6c5a5" />
+          <rect x="-18" y="4" width="4" height="16" rx="2" fill="#2c3531" />
+          <rect x="-11" y="5" width="4" height="16" rx="2" fill="#3a4640" />
+          <rect x="6" y="5" width="4" height="16" rx="2" fill="#2c3531" />
+          <rect x="13" y="4" width="4" height="16" rx="2" fill="#3a4640" />
+          <ellipse cx="0" cy="-2" rx="20" ry="10" fill="#37413c" stroke="#9eb2a8" stroke-width="1" />
+          <path d="M13 -6 L22 -24 L30 -20 L21 -2 Z" fill="#37413c" stroke="#9eb2a8" stroke-width="1" />
+          <polygon points="22,-25 23,-32 27,-25" fill="#37413c" />
+          <path d="M21 -24 Q31 -25 36 -15 Q38 -10 33 -8 L24 -13 Z" fill="#37413c" stroke="#9eb2a8" stroke-width="1" />
+          <circle cx="29" cy="-18" r="1.4" fill="#f2f6f4" />
+        </g>`;
+      const miniPerson = (x, y) => `
+        <g transform="translate(${x},${y})">
+          <circle cx="0" cy="-24" r="4.2" fill="#f2f6f4" />
+          <line x1="0" y1="-19" x2="0" y2="-6" stroke="#38b764" stroke-width="2.6" stroke-linecap="round" />
+          <line x1="0" y1="-6" x2="-4" y2="8" stroke="#9eb2a8" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="0" y1="-6" x2="4" y2="8" stroke="#9eb2a8" stroke-width="2.2" stroke-linecap="round" />
+        </g>`;
+      const headerBar = (label) => `
+        <text x="12" y="18" fill="#9eb2a8" font-size="9.5" font-weight="700">#${num} · ${escapeHtml(label)}</text>
+        <rect x="226" y="8" width="82" height="17" rx="6" fill="rgba(255,255,255,0.06)" stroke="${meta.color}" stroke-width="1" />
+        <text x="267" y="20" text-anchor="middle" fill="${meta.color}" font-size="8.5" font-weight="700">${escapeHtml(meta.badge)}</text>`;
+
+      switch (id) {
+        case "gw1":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${miniHorse(185, 52)}${miniPerson(130, 64)}<path d="M130 48 Q148 44 162 42" fill="none" stroke="#eab308" stroke-width="1.8" stroke-dasharray="3,2" />${headerBar("FÜHREN & ATEM-STOPP")}</svg>`;
+        case "gw2":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${miniHorse(160, 52)}${miniPerson(108, 64)}<path d="M132 58 Q145 76 165 72" fill="none" stroke="#eab308" stroke-width="2" /><polygon points="165,72 159,68 160,75" fill="#eab308" />${headerBar("HINTERHAND WEICHEN")}</svg>`;
+        case "gw3":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${miniHorse(195, 52)}${miniPerson(125, 64)}<path d="M175 68 L145 68" stroke="#eab308" stroke-width="2.2" /><polygon points="145,68 151,64 151,72" fill="#eab308" />${headerBar("RÜCKWÄRTSRICHTEN")}</svg>`;
+        case "gw4":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${miniHorse(175, 50)}<line x1="95" y1="76" x2="155" y2="85" stroke="#eab308" stroke-width="4" stroke-linecap="round" /><line x1="145" y1="88" x2="205" y2="74" stroke="#facc15" stroke-width="4" stroke-linecap="round" /><line x1="185" y1="79" x2="245" y2="86" stroke="#eab308" stroke-width="4" stroke-linecap="round" />${headerBar("STANGEN-MIKADO")}</svg>`;
+        case "gw5":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${miniHorse(160, 50)}<line x1="85" y1="74" x2="235" y2="74" stroke="#eab308" stroke-width="3.5" stroke-linecap="round" /><line x1="85" y1="88" x2="235" y2="88" stroke="#eab308" stroke-width="3.5" stroke-linecap="round" /><circle cx="160" cy="81" r="4" fill="#38b764" />${headerBar("STANGENGASSE & STOPP")}</svg>`;
+        case "gw6":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${miniHorse(160, 48)}<line x1="70" y1="76" x2="250" y2="76" stroke="#facc15" stroke-width="4" stroke-linecap="round" /><path d="M160 58 L160 88" stroke="#38b764" stroke-width="2" stroke-dasharray="3,2" />${headerBar("SEITWÄRTS STANGE")}</svg>`;
+        case "gw7":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}<polygon points="130,74 220,74 235,88 115,88" fill="#3b82f6" fill-opacity="0.45" stroke="#93c5fd" stroke-width="1.5" />${miniHorse(155, 50)}${miniPerson(92, 64)}${headerBar("PLANE ERKUNDEN")}</svg>`;
+        case "gw8":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${miniHorse(205, 52)}${miniPerson(105, 64)}<path d="M122 44 Q134 32 146 44 Z" fill="#ef4444" fill-opacity="0.7" /><line x1="134" y1="44" x2="134" y2="56" stroke="#f2f6f4" stroke-width="1.5" />${headerBar("SCHIRM / REIZ")}</svg>`;
+        case "gw9":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}<rect x="102" y="54" width="24" height="18" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.2" />${miniHorse(170, 52)}<path d="M166 42 Q170 36 175 42" fill="#92400e" stroke="#facc15" stroke-width="1.4" />${headerBar("AUFSTEIGHILFE")}</svg>`;
+        case "gw10":
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}<path d="M40 72 L75 38 L105 72 Z" fill="#166534" opacity="0.65" /><path d="M235 72 L272 34 L305 72 Z" fill="#166534" opacity="0.65" />${miniHorse(135, 52)}${miniHorse(195, 54)}${headerBar("BEGLEITPFERD")}</svg>`;
+        default: {
+          const variant = num % 5;
+          let extraSketch = "";
+          if (variant === 1) {
+            extraSketch = `<circle cx="110" cy="80" r="5" fill="#eab308" /><circle cx="160" cy="80" r="5" fill="#38b764" /><circle cx="210" cy="80" r="5" fill="#eab308" /><path d="M110 80 Q160 66 210 80" fill="none" stroke="#eab308" stroke-width="1.6" stroke-dasharray="3,2" />`;
+          } else if (variant === 2) {
+            extraSketch = `<line x1="90" y1="78" x2="140" y2="78" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" /><line x1="165" y1="78" x2="215" y2="78" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" /><line x1="240" y1="78" x2="290" y2="78" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" />`;
+          } else if (variant === 3) {
+            extraSketch = `<rect x="135" y="75" width="75" height="11" rx="3" fill="rgba(234,179,8,0.22)" stroke="#eab308" stroke-width="1.2" /><line x1="172" y1="75" x2="172" y2="86" stroke="#eab308" stroke-width="1.2" />`;
+          } else if (variant === 4) {
+            extraSketch = `<path d="M95 82 Q160 68 225 82" fill="none" stroke="${meta.color}" stroke-width="2" /><polygon points="225,82 218,78 219,85" fill="${meta.color}" />`;
+          } else {
+            extraSketch = `<circle cx="160" cy="81" r="14" fill="none" stroke="${meta.color}" stroke-width="1.6" stroke-dasharray="4,3" />`;
+          }
+          return `<svg viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">${ground}${extraSketch}${miniHorse(175, 52)}${miniPerson(118, 64)}${headerBar(meta.tag)}</svg>`;
+        }
+      }
+    }
+
     const GROUNDWORK_EXERCISES = [
       {
-        id: "gw1",
-        cat: "trust",
-        title: "1. Führposition & Anhalten auf Atem",
+        id: "gw1", cat: "trust", title: "1. Führposition & Anhalten auf Atem",
         meta: "Ziel: Aufmerksamkeit & Respekt vor dem Individualraum · Dauer: 5–8 Min.",
         desc: "Auf Schulterhöhe mit lockerem Strick führen, tief ausatmen und ohne Seilzug anhalten. Bleibt das Pferd sofort stehen, folgt eine ruhige Pause.",
         example: "Praxis-Beispiel: Du gehst im Schritt los, nach 10 Schritten atmest du hörbar aus, bleibst stehen und hebst nur leicht die Hand vor die Brust. Läuft dein Pferd weiter, tippst du kurz mit der Gerte vor die Brust, bis es 1 Schritt zurücktritt – danach 10 Sek. loben."
       },
       {
-        id: "gw2",
-        cat: "trust",
-        title: "2. Vorhand & Hinterhand weichen lassen",
+        id: "gw2", cat: "trust", title: "2. Vorhand & Hinterhand weichen lassen",
         meta: "Ziel: Körpersprache verstehen & Nachgeben lernen · Dauer: 8–10 Min.",
         desc: "Mit klarer Blickrichtung und feinem Impuls erst die Hinterhand um die Vorhand kreuzen lassen, danach die Vorhand Schritt für Schritt versetzen.",
         example: "Praxis-Beispiel: Du stehst seitlich auf Schulterhöhe, schaust zur Kruppe und hebst rhythmisch das Seilende Richtung Hinterbein. Sobald der innere Hinterhuf unter den Schwerpunkt tritt, nimmst du sofort jeden Druck weg und streichelst den Hals."
       },
       {
-        id: "gw3",
-        cat: "trust",
-        title: "3. Rückwärtsrichten auf Fingerzeig / Energie",
+        id: "gw3", cat: "trust", title: "3. Rückwärtsrichten auf Fingerzeig / Energie",
         meta: "Ziel: Balance & feine Reaktion vor dem Sattel · Dauer: 5–7 Min.",
         desc: "3–4 gerade, ruhige Schritte rückwärts auf Körperspannung und leichtes Seilschwingen abfragen, danach kurz abschnauben lassen.",
         example: "Praxis-Beispiel: Stelle dich schräg vor die Schulter, richte dich auf und bewege den Zeigefinger rhythmisch Richtung Brust. Reagiert dein Pferd schon auf das Aufrichten ohne Seilzug, sofort aufhören und loben."
       },
       {
-        id: "gw4",
-        cat: "balance",
-        title: "4. Stangen-Mikado im Schritt",
+        id: "gw4", cat: "balance", title: "4. Stangen-Mikado im Schritt",
         meta: "Ziel: Trittsicherheit, Blick nach unten & Koordination · Dauer: 10 Min.",
         desc: "4–5 Stangen unregelmäßig wie ein Mikado auslegen. Das Pferd im ruhigen Schritt am langen Strick selbst sortieren lassen.",
         example: "Praxis-Beispiel: Lege 4 Stangen leicht überkreuzt und schräg (Abstand ca. 80–95 cm). Führe dein Pferd im Bummeltempo darüber – nicht ziehen, wenn es guckt! Sobald es den Kopf senkt und die Füße sortiert, entsteht perfekte Balance fürs Gelände."
       },
       {
-        id: "gw5",
-        cat: "balance",
-        title: "5. Stangengasse & 5-Sekunden-Stopp",
+        id: "gw5", cat: "balance", title: "5. Stangengasse & 5-Sekunden-Stopp",
         meta: "Ziel: Geraderichten & Impulskontrolle · Dauer: 8–10 Min.",
         desc: "Zwei parallel liegende Stangen (Abstand ca. 90 cm) gerade durchschreiten, genau in der Mitte anhalten und 5 Sekunden ruhig stehen.",
         example: "Praxis-Beispiel: Im Schritt in die Gasse einreiten/einführen, auf Höhe der Stangenmitte ausatmen und anhalten. Nach 5 ruhigen Sekunden wieder anmarschieren – als Steigerung 2 Schritte in der Gasse rückwärtsrichten."
       },
       {
-        id: "gw6",
-        cat: "balance",
-        title: "6. Seitwärts über eine Stange",
+        id: "gw6", cat: "balance", title: "6. Seitwärts über eine Stange",
         meta: "Ziel: Schulterfreiheit & Koordination aller 4 Beine · Dauer: 8 Min.",
         desc: "Vorderbeine stehen vor der Stange, Hinterbeine dahinter. Das Pferd tritt 3–4 Schritte seitwärts entlang der Stange.",
         example: "Praxis-Beispiel: Stelle dein Pferd mittig über eine lange Bodenstange. Stehe vor ihm und weise mit der Gerte rhythmisch Richtung Schulter und Flanke, sodass Vorder- und Hinterhand gleichmäßig über die Stange kreuzen."
       },
       {
-        id: "gw7",
-        cat: "trail",
-        title: "7. Plane, Brücke oder Raschelsack erkunden",
+        id: "gw7", cat: "trail", title: "7. Plane, Brücke oder Raschelsack erkunden",
         meta: "Ziel: Neugier statt Fluchtreflex · Dauer: 10–12 Min.",
         desc: "Plane flach am Boden auslegen, nicht hinzerren! Das Pferd darf schnuppern, anstoßen und im eigenen Tempo einen Huf darauf setzen.",
         example: "Praxis-Beispiel: Bleibe 2 Meter vor der Plane stehen und lasse das Seil locker. Sobald dein Pferd den Hals senkt und schnuppert, gehst du einen Schritt zurück (= Belohnung!). Nach 2–3 Wiederholungen läuft es meist freiwillig drüber."
       },
       {
-        id: "gw8",
-        cat: "trail",
-        title: "8. Regenschirm / Flatterband (Annäherung & Rückzug)",
+        id: "gw8", cat: "trail", title: "8. Regenschirm / Flatterband (Annäherung & Rückzug)",
         meta: "Ziel: Gelassenheit bei plötzlich bewegten Reizen · Dauer: 8–10 Min.",
         desc: "Den Reiz im sicheren Abstand ruhig bewegen und erst dann stoppen/wegnehmen, wenn das Pferd entspannt kaut oder den Kopf senkt.",
         example: "Praxis-Beispiel: Öffne einen Regenschirm in 5 m Abstand. Schaut dein Pferd groß, bleibe ruhig auf derselben Stelle (nicht weggehen, sonst lernt es: Schreck = Schirm verschwindet). Erst wenn es blinzelt oder kaut, legst du den Schirm ab."
       },
       {
-        id: "gw9",
-        cat: "young",
-        title: "9. Aufsteighilfe & Sattelgurt-Ritual",
+        id: "gw9", cat: "young", title: "9. Aufsteighilfe & Sattelgurt-Ritual",
         meta: "Ziel: Ruhiges Stehen beim Aufsteigen & Nachgurten · Dauer: 6–8 Min.",
         desc: "An der Aufsteighilfe parken, Sattel/Pad auflegen, in 3 Etappen sanft gurten und von beiden Seiten mit Gewicht in den Bügel lehnen.",
         example: "Praxis-Beispiel: Parke dein Jungpferd neben dem Podest. Steige hoch, streichle den Rücken, lehne dich kurz über den Sattel und steige wieder ab – ohne loszureiten. So lernt es, dass Aufsteigen immer mit Ruhe und Kraulen verbunden ist."
       },
       {
-        id: "gw10",
-        cat: "young",
-        title: "10. Handpferd- / Begleitpferd-Runde im Gelände",
+        id: "gw10", cat: "young", title: "10. Handpferd- / Begleitpferd-Runde im Gelände",
         meta: "Ziel: Sicherheit draußen durch souveränen Herdenpartner · Dauer: 20–30 Min.",
         desc: "Kurze, bekannte Schritt-Runde zusammen mit einem ruhigen, geländesicheren älteren Pferd vorweg oder nebenher.",
         example: "Praxis-Beispiel: Gehe zuerst 15 Min. zu Fuß oder mit einem coolen Begleitpferd voraus durch Pfützen, vorbei an Holzstapeln und Bäumen. Sobald dein Jungpferd locker im Takt schnaubt, drehst du noch vor jeder Müdigkeit wieder Richtung Stall."
+      },
+      {
+        id: "gw11", cat: "trust", title: "11. Halfter- & Kopf-Entspannung (Ohren & Genick)",
+        meta: "Ziel: Berührbarkeit am empfindlichen Kopf · Dauer: 6 Min.",
+        desc: "Sanftes Streichen an Stirn, Ohrenansatz und Genick – erst aufhören, wenn das Pferd den Kopf tief lässt oder leckt/kaut.",
+        example: "Praxis-Beispiel: Streiche langsam mit der flachen Hand entlang der Mähne bis zum Genick. Zieht dein Pferd den Kopf hoch, bleibe weich dran, bis ein kleines Senken kommt – dann sofort pause machen."
+      },
+      {
+        id: "gw12", cat: "trust", title: "12. Warte-Insel / Standplatz-Ruhe",
+        meta: "Ziel: Selbstständiges Stehenbleiben ohne Anbinden · Dauer: 5–8 Min.",
+        desc: "Das Pferd auf einer markierten Stelle (z. B. Matte oder Stangenquadrat) anhalten, 2 Schritte weggehen und ruhig zurückkehren.",
+        example: "Praxis-Beispiel: Stelle dein Pferd an eine Matte, sage ‚Steh‘, gehe 1 Meter zur Seite und warte 5 Sekunden. Geht es mit, bringst du es ruhig zurück und lobst das Stehen auf der Matte."
+      },
+      {
+        id: "gw13", cat: "trust", title: "13. Freies Folgen im Schritt",
+        meta: "Ziel: Freiwillige Verbindung ohne Zug am Strick · Dauer: 7 Min.",
+        desc: "Den Strick locker in der Hand halten oder abnehmen – dein Pferd folgt deinem Tempo und deiner Richtung im sicheren Bereich.",
+        example: "Praxis-Beispiel: Gehe im Bummeltempo eine Schlangenlinie. Bleibt dein Pferd auf Schulterhöhe bei dir, wechsele sanft in ein kurzes Stehen und kraule die Brust."
+      },
+      {
+        id: "gw14", cat: "trust", title: "14. Spaziergang mit Anhalte-Check an Kreuzungen",
+        meta: "Ziel: Aufmerksamkeit vor Wegkreuzungen & Einfahrten · Dauer: 15 Min.",
+        desc: "Vor jedem Abbiegen oder jeder Wegkreuzung kurz anhalten, durchatmen und erst auf Signal weitergehen.",
+        example: "Praxis-Beispiel: Vor dem Waldweg anhalten, kurz nach links und rechts schauen, dann mit lockerem Strick losgehen – so wird Anhalten draußen zur Routine."
+      },
+      {
+        id: "gw15", cat: "trust", title: "15. Hufe geben & ruhiges Halten",
+        meta: "Ziel: Balance auf drei Beinen & Vertrauen · Dauer: 6 Min.",
+        desc: "Jeden Huf einzeln kurz anheben, abstellen und erst bei ruhigem Stehen loben – nicht am Bein zerren.",
+        example: "Praxis-Beispiel: Streiche am Vorderbein hinab bis zur Fessel, warte auf das leichte Entlasten und hebe den Huf für 3 Sekunden an, bevor du ihn sanft absetzt."
+      },
+      {
+        id: "gw16", cat: "trust", title: "16. Körpersprache-Spiegel (Vorwärts / Stopp)",
+        meta: "Ziel: Feine Reaktion auf Körperenergie · Dauer: 6–8 Min.",
+        desc: "Mit aufrechter Haltung vorwärts einladen, durch Ausatmen und Schulter-Sinkenlassen abbremsen.",
+        example: "Praxis-Beispiel: Du gehst zügig neben der Schulter, nimmst dann plötzlich die Energie raus und bleibst stehen – hält dein Pferd sofort mit an, lobst du ausgiebig."
+      },
+      {
+        id: "gw17", cat: "trust", title: "17. Seitwärtstreten auf Kommando",
+        meta: "Ziel: Nachgiebigkeit auf seitliche Hilfen · Dauer: 8 Min.",
+        desc: "Auf sanften Impuls an Schulter oder Rippenbogen 2–3 Schritte seitwärts treten lassen.",
+        example: "Praxis-Beispiel: Tippe leicht mit dem Finger oder Gertenspitze an die Rippen – sobald das Pferd einen Schritt zur Seite weicht, sofort aufhören."
+      },
+      {
+        id: "gw18", cat: "trust", title: "18. Abschnauben & Tief-Entspannung am Ende",
+        meta: "Ziel: Ruhiger Abschluss jeder Einheit · Dauer: 5 Min.",
+        desc: "Am Ende des Trainings im Schritt am langen Strick gehen, Hals tief lassen und auf das Abschnauben warten.",
+        example: "Praxis-Beispiel: Nach einer konzentrierten Stangen-Einheit 3 Minuten im Schritt bummeln und den Hals tief anbieten – erst dann abhalftern."
+      },
+      {
+        id: "gw19", cat: "trust", title: "19. Wasser- & Pfützen-Check an der Hand",
+        meta: "Ziel: Neugier statt Scheuen vor Wasserflächen · Dauer: 8 Min.",
+        desc: "An Pfützen oder Tränken herangehen, schnuppern lassen und ohne Druck hindurchführen.",
+        example: "Praxis-Beispiel: Bleibe vor einer flachen Pfütze stehen, lass das Pferd schauen und führe es mit ruhigem Schritt einmal mitten hindurch."
+      },
+      {
+        id: "gw20", cat: "trust", title: "20. Pause im Stehen (Nicht-Tun lernen)",
+        meta: "Ziel: Reizverarbeitung & Ruhe ohne Aktion · Dauer: 5 Min.",
+        desc: "Einfach zusammen stehen, nichts verlangen und das Pferd zur Ruhe kommen lassen.",
+        example: "Praxis-Beispiel: Nach zwei Übungen 2 Minuten stehen bleiben, die Hand locker lassen und abwarten, bis das Pferd ein Ohr sinken lässt."
+      },
+      {
+        id: "gw21", cat: "balance", title: "21. Trab-Stangen auf dem Zirkel",
+        meta: "Ziel: Gleichmäßiger Rhythmus & Trittverlängerung · Dauer: 10 Min.",
+        desc: "3–4 Stangen im Bogen auf dem Zirkel legen (Abstand ca. 1,10–1,30 m im Trab) und gleichmäßig durchqueren.",
+        example: "Praxis-Beispiel: Im ruhigen Trab auf die Stangen zuführen, gleichmäßiges Tempo halten und nach den Stangen sofort wieder weich durchparieren."
+      },
+      {
+        id: "gw22", cat: "balance", title: "22. Fächer-Stangen (innen eng, außen weit)",
+        meta: "Ziel: Anpassung der Schrittlänge je nach Linie · Dauer: 10 Min.",
+        desc: "4 Stangen fächerförmig auslegen: innen kurze Schritte, außen größere Schritte im selben Rhythmus.",
+        example: "Praxis-Beispiel: Gehe zuerst innen nah am Mittelpunkt entlang, danach weiter außen – dein Pferd lernt, die Trittlänge selbst anzupassen."
+      },
+      {
+        id: "gw23", cat: "balance", title: "23. Slalom um Pylonen oder Stangenenden",
+        meta: "Ziel: Biegung & Geschmeidigkeit · Dauer: 10 Min.",
+        desc: "In weiten Bögen um 3–4 Markierungen schlängeln, ohne das Pferd in die Kurve zu ziehen.",
+        example: "Praxis-Beispiel: Führe auf Schulterhöhe und richte deinen Blick in die nächste Kurve – dein Pferd folgt der Linie mit weicher Biegung."
+      },
+      {
+        id: "gw24", cat: "balance", title: "24. Rückwärts durch das L (Stangenwinkel)",
+        meta: "Ziel: Präzision & Hinterhand-Kontrolle · Dauer: 8 Min.",
+        desc: "Zwei Stangen im rechten Winkel legen und 3 Schritte gerade rückwärts aus dem Winkel herausgehen.",
+        example: "Praxis-Beispiel: In den Winkel hineinführen, anhalten und 3 ruhige Schritte gerade nach hinten treten lassen."
+      },
+      {
+        id: "gw25", cat: "balance", title: "25. Erhöhte Bodenstangen (10–15 cm)",
+        meta: "Ziel: Mehr Hufhebung & Rückenaktivität · Dauer: 8–10 Min.",
+        desc: "Stangenenden auf kleine Unterlagen legen und im Schritt oder ruhigen Trab drübergehen lassen.",
+        example: "Praxis-Beispiel: Lege 3 Stangen leicht erhöht im Schritt-Abstand aus – dein Pferd hebt die Füße bewusster und arbeitet über den Rücken."
+      },
+      {
+        id: "gw26", cat: "balance", title: "26. Übergänge Schritt – Halt – Schritt an Stangen",
+        meta: "Ziel: Durchlässigkeit & Aufmerksamkeit · Dauer: 8 Min.",
+        desc: "Vor einer Stange anhalten, 2 Sekunden warten und direkt über die Stange anmarschieren.",
+        example: "Praxis-Beispiel: 1 Meter vor der Stange anhalten, kurz durchatmen und dann mit ruhigem Impuls über die Stange gehen."
+      },
+      {
+        id: "gw27", cat: "balance", title: "27. Wippe / Holzbrücke im Schritt",
+        meta: "Ziel: Tiefenmuskulatur & Gleichgewicht · Dauer: 8–10 Min.",
+        desc: "Langsam und kontrolliert über eine stabile Holzbrücke oder flache Rampe gehen lassen.",
+        example: "Praxis-Beispiel: Das Pferd schnuppern lassen, dann mit ruhigem, gleichmäßigem Schritt ohne Hast über die Brücke führen."
+      },
+      {
+        id: "gw28", cat: "balance", title: "28. Achter-Bogen um zwei Stangen",
+        meta: "Ziel: Handwechsel & Gleichgewicht beider Seiten · Dauer: 10 Min.",
+        desc: "Eine weite Acht um zwei Stangen gehen und nach jeder Runde sauber die Hand wechseln.",
+        example: "Praxis-Beispiel: Fahre eine große Acht – achte darauf, dass dein Pferd nicht über die innere Schulter wegläuft."
+      },
+      {
+        id: "gw29", cat: "balance", title: "29. Langsames Gehen (Zeitlupe-Schritt)",
+        meta: "Ziel: Selbstbeherrschung & Balance · Dauer: 6–8 Min.",
+        desc: "Bewusst extrem langsam im Schritt gehen, ohne zu trippeln oder stehenzubleiben.",
+        example: "Praxis-Beispiel: Gehe so langsam, dass jeder Schritt deutlich abgezählt ist – das fordert Ruhe und Körperkontrolle."
+      },
+      {
+        id: "gw30", cat: "balance", title: "30. Stangen-Parcours mit Pause dazwischen",
+        meta: "Ziel: Kombination & Konzentration · Dauer: 12 Min.",
+        desc: "Kombiniere Gasse, Mikado und eine Bodenstange mit je einer kurzen Stehpause dazwischen.",
+        example: "Praxis-Beispiel: Nach der Stangengasse 10 Sekunden stehen und loben, bevor es weiter zum Mikado geht."
+      },
+      {
+        id: "gw31", cat: "trail", title: "31. Klackerndes Tor / Stangen-Vorhang",
+        meta: "Ziel: Unempfindlichkeit gegen Geräusche & Berührung · Dauer: 8–10 Min.",
+        desc: "Hängende Bänder oder leichte Vorhänge im ruhigen Tempo durchschreiten lassen.",
+        example: "Praxis-Beispiel: Führe dein Pferd langsam an das Flatterband heran, lass es berühren und gehe dann entspannt hindurch."
+      },
+      {
+        id: "gw32", cat: "trail", title: "32. Ball / Gymnastikball rollen lassen",
+        meta: "Ziel: Gelassenheit bei rollenden Objekten · Dauer: 8 Min.",
+        desc: "Einen großen Ball sanft über den Boden rollen – das Pferd darf beobachten oder ihn mit der Nase anstoßen.",
+        example: "Praxis-Beispiel: Rolle den Ball in 3 m Abstand langsam vorbei; bleibt das Pferd ruhig, lobst du die Gelassenheit."
+      },
+      {
+        id: "gw33", cat: "trail", title: "33. Knisternde Folie / Zweige am Weg",
+        meta: "Ziel: Typische Wald- & Wegeräusche entschärfen · Dauer: 8 Min.",
+        desc: "Raschelnde Zweige oder Folie am Boden auslegen und im Schritt daran vorbeiführen.",
+        example: "Praxis-Beispiel: Gehe mit ruhigem Tempo vorbei – schaut dein Pferd, bleibe gelassen und gib ihm 2 Sekunden Zeit zum Einordnen."
+      },
+      {
+        id: "gw34", cat: "trail", title: "34. Enge Gasse zwischen zwei Hindernissen",
+        meta: "Ziel: Vertrauen in enge Durchgänge (z. B. Tore/Wege) · Dauer: 8 Min.",
+        desc: "Zwei Ständer oder Stangen im Abstand von ca. 1,20 m aufstellen und gerade hindurchführen.",
+        example: "Praxis-Beispiel: Gehe mittig voran und führe dein Pferd ruhig durch den Durchgang – kein Zerren am Strick."
+      },
+      {
+        id: "gw35", cat: "trail", title: "35. Jacke / Decke über den Rücken legen",
+        meta: "Ziel: Berührung mit bewegtem Stoff · Dauer: 6–8 Min.",
+        desc: "Eine leichte Jacke oder Decke erst am Hals zeigen, dann sanft über Widerrist und Rücken legen und wieder abnehmen.",
+        example: "Praxis-Beispiel: Lege die Jacke für 3 Sekunden auf den Rücken, nimm sie ruhig ab und lobe, sobald das Pferd entspannt bleibt."
+      },
+      {
+        id: "gw36", cat: "trail", title: "36. Unbekannter Gegenstand als ‚Insel‘",
+        meta: "Ziel: Selbstständiges Erkunden ohne Flucht · Dauer: 10 Min.",
+        desc: "Einen Eimer, Kegel oder Rucksack in der Mitte ablegen und in Kreisen darum herumgehen.",
+        example: "Praxis-Beispiel: Gehe in 3 m Abstand um den Kegel und verenge den Kreis langsam, solange dein Pferd locker bleibt."
+      },
+      {
+        id: "gw37", cat: "trail", title: "37. Plötzliches Geräusch im Abstand (Klatschen/Rufen)",
+        meta: "Ziel: Schnelles Wieder-Runterkommen nach Schreck · Dauer: 6 Min.",
+        desc: "In moderatem Abstand ein kurzes Geräusch machen, ruhig bleiben und das Pferd sofort wieder ansprechen.",
+        example: "Praxis-Beispiel: Klatsche einmal kurz – zuckt dein Pferd, bleibe selbst völlig ruhig und atme tief aus, damit es sich an dir orientiert."
+      },
+      {
+        id: "gw38", cat: "trail", title: "38. Steigung & Gefälle an der Hand",
+        meta: "Ziel: Trittsicherheit & Gleichgewicht am Hang · Dauer: 10 Min.",
+        desc: "Leichte Steigungen und Gefälle im ruhigen Schritt bergauf und bergab gehen.",
+        example: "Praxis-Beispiel: Bergab nicht vorrennen lassen – gehe seitlich auf Schulterhöhe und halte ein ruhiges, gleichmäßiges Tempo."
+      },
+      {
+        id: "gw39", cat: "trail", title: "39. Enges Wenden auf kleinem Raum",
+        meta: "Ziel: Wendigkeit auf schmalen Waldwegen · Dauer: 8 Min.",
+        desc: "Auf einem schmalen Weg anhalten und in Ruhe um 180 Grad wenden.",
+        example: "Praxis-Beispiel: Übe die Wendung so, dass das Pferd nicht nach außen drängt – wichtig für schmale Pfade im Gelände."
+      },
+      {
+        id: "gw40", cat: "trail", title: "40. Gelassenheits-Zirkel mit 3 Stationen",
+        meta: "Ziel: Reizwechsel im kontrollierten Rahmen · Dauer: 12 Min.",
+        desc: "Plane, Stange und Kegel als kleine Runde aufbauen und jede Station ruhig abarbeiten.",
+        example: "Praxis-Beispiel: Plane überqueren, 5 Schritte gehen, um den Kegel biegen – immer mit ruhigen Übergängen."
+      },
+      {
+        id: "gw41", cat: "young", title: "41. Gurtzeug / Satteldecke anlegen & lösen",
+        meta: "Ziel: Gewöhnung an Ausrüstung ohne Stress · Dauer: 8 Min.",
+        desc: "Satteldecke oder Pad auflegen, Gurt locker schließen, kurz gehen und wieder abnehmen.",
+        example: "Praxis-Beispiel: Gurte erst nur ganz lose, gehe 10 Schritte und mache den Gurt wieder auf – so bleibt das Gefühl positiv."
+      },
+      {
+        id: "gw42", cat: "young", title: "42. Trensen-Gewöhnung ohne Druck",
+        meta: "Ziel: Ruhiges Annehmen von Kopfstück & Gebiss/Bitless · Dauer: 6–8 Min.",
+        desc: "Kopfstück ruhig über die Ohren streifen und sofort wieder abnehmen, bevor Unruhe entsteht.",
+        example: "Praxis-Beispiel: Halte das Kopfstück geduldig, bis das Pferd den Kopf senkt, ziehe es sanft über und lobe sofort."
+      },
+      {
+        id: "gw43", cat: "young", title: "43. Über den Sattel lehnen (beidseitig)",
+        meta: "Ziel: Symmetrische Gewöhnung an Reitergewicht · Dauer: 6 Min.",
+        desc: "Von links und rechts vorsichtig Gewicht über den Sattel verlagern, während ein Helfer ruhig führt.",
+        example: "Praxis-Beispiel: Lehne dich nur für 2 Sekunden über den Sattel, richte dich auf und streichle den Hals – beidseitig üben."
+      },
+      {
+        id: "gw44", cat: "young", title: "44. Erste Schritte mit Reiter im Schritt",
+        meta: "Ziel: Balance unter dem Reiter im ruhigen Tempo · Dauer: 10–15 Min.",
+        desc: "Nur wenige Runden im Schritt geradeaus und auf großen Bögen gehen, dann früh beenden.",
+        example: "Praxis-Beispiel: Nach 8 Minuten im Schritt mit lockerem Zügel anhalten, loben und absteigen, solange alles gut lief."
+      },
+      {
+        id: "gw45", cat: "young", title: "45. Anhalten & Losgehen unter dem Sattel",
+        meta: "Ziel: Feine Hilfen statt Ziehen oder Treiben · Dauer: 10 Min.",
+        desc: "Aus dem Schritt durch Sitz und Ausatmen anhalten und weich wieder antraben/angehen.",
+        example: "Praxis-Beispiel: Vor dem Anhalten 3 Schritte lang mit dem Sitz ruhiger werden – schon ein leichtes Nachgeben loben."
+      },
+      {
+        id: "gw46", cat: "young", title: "46. Große Zirkel & Handwechsel unter dem Sattel",
+        meta: "Ziel: Gleichgewicht in beiden Richtungen · Dauer: 12 Min.",
+        desc: "Weite Bögen reiten und frühzeitig die Hand wechseln, damit das Jungpferd nicht ermüdet.",
+        example: "Praxis-Beispiel: Alle 2–3 Runden über die Bahnmitte wechseln und kurz den Zügel aus der Hand kauen lassen."
+      },
+      {
+        id: "gw47", cat: "young", title: "47. Erster Trab unter dem Sattel (kurze Sets)",
+        meta: "Ziel: Takt & Balance im Trab aufbauen · Dauer: 12–15 Min.",
+        desc: "Nur 20–40 Tritte im ruhigen Trab ansetzen, dann wieder in den Schritt parieren und loben.",
+        example: "Praxis-Beispiel: Lieber 4 kurze Trab-Abschnitte à 30 Sekunden mit Schrittpausen als einmal zu lang."
+      },
+      {
+        id: "gw48", cat: "young", title: "48. Geländeeinführung auf bekanntem Weg",
+        meta: "Ziel: Positives erstes Draußen-Erlebnis · Dauer: 15–20 Min.",
+        desc: "Auf einem vertrauten, ebenen Weg im Schritt hinausgehen – idealerweise mit Begleitung.",
+        example: "Praxis-Beispiel: Nur bis zum nächsten Wendepunkt reiten, dort kurz anhalten und entspannt zurückkehren."
+      },
+      {
+        id: "gw49", cat: "young", title: "49. Zügel-Nachgeben & Hals-Dehnung",
+        meta: "Ziel: Losgelassenheit & Vertrauen in die Reiterhand · Dauer: 8 Min.",
+        desc: "Den Zügel langsam etwas länger lassen und dem Pferd erlauben, den Hals vorwärts-abwärts zu dehnen.",
+        example: "Praxis-Beispiel: Nach einer Arbeitsphase den Zügel 10 cm länger lassen und das Abschnauben loben."
+      },
+      {
+        id: "gw50", cat: "young", title: "50. Kurze Einheit mit klarem Erfolg",
+        meta: "Ziel: Mentale Frische & Motivation erhalten · Dauer: 10–15 Min.",
+        desc: "Aufhören, wenn die Übung klappt – nicht erst, wenn das Pferd müde oder unkonzentriert wird.",
+        example: "Praxis-Beispiel: Klappt das ruhige Anhalten und Rückwärtsrichten super, ist heute Schluss – mit Lob und Pause."
       }
     ];
 
@@ -1865,7 +2160,7 @@
       "Wusstest du, dass Vorder- und Hinterhufe unterschiedliche Formen haben? Vorderhufe sind oft eher rundlich, Hinterhufe meist etwas ovaler und spitzer.",
       "Wusstest du, dass das Hufhorn im Inneren an der weißen Linie weicher ist als außen an der Wand? Genau dort setzen Hufnägel an oder können bei Rehe Spannungen entstehen.",
       "Wusstest du, dass Pferde nicht gleichzeitig schlucken und einatmen können? Das schützt die Luftröhre – macht aber Schlundverstopfungen umso kritischer.",
-      "Wusstest du, dass hastiges Fressen das Risiko für eine Schlundverstopfung erhöhen kann? Raufutter-Zugang und ein ruhiges Umfeld helfen beim langsamen Kauen.",
+      "Wusstest du, dass hastiges Fressen das Risiko für eine Schlundverstopfungen erhöhen kann? Raufutter-Zugang und ein ruhiges Umfeld helfen beim langsamen Kauen.",
       "Wusstest du, dass Pferde Wolfszähne haben können, die beim Gebiss stören können? Ein Blick ins Maul durch Tierarzt oder Pferdedentist schafft Klarheit.",
       "Wusstest du, dass Pferdeaugen seitlich am Kopf sitzen und so ein großes Blickfeld ermöglichen? Dafür müssen sie für scharfes Sehen in der Ferne oder Nähe den Kopf leicht heben oder senken.",
       "Wusstest du, dass Pferde direkt vor der Nase (ca. 1 bis 1,5 m) und direkt hinter dem Schweif schlecht oder gar nicht sehen? Darum sind ruhige Bewegungen in diesen Bereichen wichtig.",
@@ -1952,7 +2247,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    /* Modus Umschalter: Lite vs Advanced */
     function setAppMode(mode) {
       currentAppMode = mode === "advanced" ? "advanced" : "lite";
       document.body.classList.toggle("mode-lite", currentAppMode === "lite");
@@ -1965,7 +2259,6 @@
       } catch (e) {}
     }
 
-    /* Ausritt-Zeitplaner mit Open-Meteo Abgleich */
     function initRidePlanner() {
       const placeTime = getPlaceTimeParts(currentTimezone);
       const nextHour = (placeTime.hour + 1) % 24;
@@ -2236,7 +2529,6 @@
       }
     }
 
-    /* ADVANCED 1: Weidezeit-Timer */
     let timerState = { durationSec: 1800, remainingSec: 1800, endTimeMs: null, running: false, alerted: false };
     try {
       const savedT = JSON.parse(localStorage.getItem(TIMER_KEY) || "null");
@@ -2341,7 +2633,6 @@
 
     setInterval(tickPastureTimer, 1000);
 
-    /* ADVANCED 2: Heu- & Wasser-Rechner */
     function setHorsePreset(kg, profileKey) {
       document.getElementById("hay-weight").value = kg;
       if (profileKey === "sensitive") document.getElementById("hay-goal").value = "1.5";
@@ -2368,7 +2659,6 @@
       `;
     }
 
-    /* ADVANCED 3: Bodenarbeit & Training mit Beispielen */
     let currentGwFilter = "all";
     let gwDoneMap = {};
     try {
@@ -2392,15 +2682,17 @@
     }
 
     function renderGroundwork() {
+      const totalExercises = GROUNDWORK_EXERCISES.length;
       const doneCount = GROUNDWORK_EXERCISES.filter((x) => gwDoneMap[x.id]).length;
-      document.getElementById("gw-progress").textContent = `${doneCount}/${GROUNDWORK_EXERCISES.length} erledigt`;
+      document.getElementById("gw-progress").textContent = `${doneCount}/${totalExercises} erledigt`;
 
       const filtered = currentGwFilter === "all"
         ? GROUNDWORK_EXERCISES
         : GROUNDWORK_EXERCISES.filter((x) => x.cat === currentGwFilter);
 
-      document.getElementById("gw-list").innerHTML = filtered.map((ex) => {
+      document.getElementById("gw-list").innerHTML = filtered.map((ex, idx) => {
         const done = Boolean(gwDoneMap[ex.id]);
+        const num = GROUNDWORK_EXERCISES.findIndex((item) => item.id === ex.id) + 1 || (idx + 1);
         return `
           <div class="exercise-item ${done ? "done" : ""}">
             <div class="exercise-head">
@@ -2408,6 +2700,7 @@
               <button type="button" style="padding:3px 8px;font-size:0.71rem;flex-shrink:0;" onclick="toggleGroundworkDone('${ex.id}')">${done ? "✓ Erledigt" : "Abhaken"}</button>
             </div>
             <div class="exercise-meta">${escapeHtml(ex.meta)}</div>
+            <div class="exercise-img-wrap">${renderExerciseSvg(ex.id, ex.cat, num)}</div>
             <div style="color:var(--muted);">${escapeHtml(ex.desc)}</div>
             <div class="exercise-example">💡 ${escapeHtml(ex.example)}</div>
           </div>
@@ -2415,7 +2708,6 @@
       }).join("");
     }
 
-    /* ADVANCED 4: Giftpflanzen */
     function renderPlants() {
       const q = (document.getElementById("plant-search").value || "").trim().toLowerCase();
       const filtered = q
@@ -2430,7 +2722,6 @@
       `).join("");
     }
 
-    /* ADVANCED 5: Stall-Merker */
     let stallLogs = [];
     try {
       stallLogs = JSON.parse(localStorage.getItem(STALL_LOG_KEY) || "[]") || [];
